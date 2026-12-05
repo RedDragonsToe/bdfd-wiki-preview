@@ -35,6 +35,39 @@ jobs:
       - name: Install admonish assets
         run: mdbook-admonish install --css-dir src/theme
 
+      - name: Apply preview-only URL settings
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          def replace_once(path, old, new):
+              text = path.read_text()
+              if text.count(old) != 1:
+                  raise SystemExit(f"Expected one occurrence of {old!r} in {path}")
+              path.write_text(text.replace(old, new, 1))
+
+          replace_once(
+              Path("book.toml"),
+              'git-repository-url = "https://github.com/NilPointer-Software/bdfd-wiki"',
+              'git-repository-url = "https://github.com/RedDragonsToe/bdfd-wiki-preview"',
+          )
+          replace_once(
+              Path("book.toml"),
+              'edit-url-template = "https://github.com/NilPointer-Software/bdfd-wiki/edit/dev/{path}"',
+              'edit-url-template = "https://github.com/RedDragonsToe/bdfd-wiki-preview/edit/preview/{path}"',
+          )
+          replace_once(
+              Path("book.toml"),
+              'site-url = "/"',
+              'site-url = "/bdfd-wiki-preview/"',
+          )
+          replace_once(
+              Path("src/theme/breadcrumbs.js"),
+              'const removePath = ["bdfd-wiki", "nightly"];',
+              'const removePath = ["bdfd-wiki", "nightly", "bdfd-wiki-preview"];',
+          )
+          PY
+
       - name: Build wiki
         run: mdbook build
 

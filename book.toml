@@ -11,11 +11,11 @@ theme = "src/theme"
 default-theme = "bdfd"
 preferred-dark-theme = "bdfd"
 smart-punctuation = true
-git-repository-url = "https://github.com/RedDragonsToe/bdfd-wiki-preview"
-edit-url-template = "https://github.com/RedDragonsToe/bdfd-wiki-preview/edit/preview/{path}"
+git-repository-url = "https://github.com/NilPointer-Software/bdfd-wiki"
+edit-url-template = "https://github.com/NilPointer-Software/bdfd-wiki/edit/dev/{path}"
 no-section-label = true
 input-404 = "404.md"
-site-url = "/bdfd-wiki-preview/"
+site-url = "/"
 additional-css = ["./src/theme/mdbook-admonish.css"]
 
 [output.html.fold]

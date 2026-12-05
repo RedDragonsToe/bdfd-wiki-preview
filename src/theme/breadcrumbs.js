@@ -6,7 +6,7 @@ function getNameFromTitle() {
 let root = "/";
 let paths = location.pathname.split("/").slice(1);
 
-const removePath = ["bdfd-wiki", "nightly", "bdfd-wiki-preview"];
+const removePath = ["bdfd-wiki", "nightly"];
 
 paths = paths.filter((path) => {
 	if (removePath.includes(path)) {
