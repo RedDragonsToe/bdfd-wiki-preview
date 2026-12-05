@@ -34,114 +34,116 @@
 		return `${weight} ${size}px ${family}`;
 	}
 
-	function roundedRect(context, x, y, width, height, radius) {
-		const r = Math.max(0, Math.min(radius, width / 2, height / 2));
-		context.beginPath();
-		context.moveTo(x + r, y);
-		context.lineTo(x + width - r, y);
-		context.quadraticCurveTo(x + width, y, x + width, y + r);
-		context.lineTo(x + width, y + height - r);
-		context.quadraticCurveTo(x + width, y + height, x + width - r, y + height);
-		context.lineTo(x + r, y + height);
-		context.quadraticCurveTo(x, y + height, x, y + height - r);
-		context.lineTo(x, y + r);
-		context.quadraticCurveTo(x, y, x + r, y);
-		context.closePath();
+	function positionElement(element, x, y, width, height, canvasWidth, canvasHeight) {
+		element.style.position = "absolute";
+		element.style.left = `${(x / canvasWidth) * 100}%`;
+		element.style.top = `${(y / canvasHeight) * 100}%`;
+		element.style.width = `${(width / canvasWidth) * 100}%`;
+		element.style.height = `${(height / canvasHeight) * 100}%`;
+		element.style.boxSizing = "border-box";
 	}
 
-	function fillRoundedRect(context, x, y, width, height, radius, color) {
-		roundedRect(context, x, y, width, height, radius);
-		context.fillStyle = color;
-		context.fill();
+	function scaledLength(value, canvasWidth) {
+		return `${(value / canvasWidth) * 100}cqw`;
 	}
 
-	function drawAvatar(context, x, y, size, shape) {
-		context.save();
-		if (shape === "circle") {
-			context.beginPath();
-			context.arc(x + size / 2, y + size / 2, size / 2, 0, Math.PI * 2);
-		} else {
-			roundedRect(context, x, y, size, size, Math.min(16, size / 5));
+	function createShape(parent, className, x, y, width, height, canvasWidth, canvasHeight) {
+		const element = document.createElement("div");
+		element.className = className;
+		positionElement(element, x, y, width, height, canvasWidth, canvasHeight);
+		parent.appendChild(element);
+		return element;
+	}
+
+	function validatedImageSource(source) {
+		if (typeof source !== "string" || !source.trim()) throw new Error("Preview image URL is missing.");
+		const imageURL = new URL(source, document.baseURI);
+		if (!["http:", "https:"].includes(imageURL.protocol)) {
+			throw new Error(`Unsupported preview image URL protocol: ${imageURL.protocol}`);
 		}
-		context.clip();
-		context.fillStyle = "#5865F2";
-		context.fillRect(x, y, size, size);
-		context.fillStyle = "#E3E5E8";
-		context.beginPath();
-		context.arc(x + size / 2, y + size * 0.36, size * 0.18, 0, Math.PI * 2);
-		context.fill();
-		context.beginPath();
-		context.moveTo(x + size * 0.15, y + size * 0.92);
-		context.quadraticCurveTo(x + size * 0.18, y + size * 0.54, x + size / 2, y + size * 0.54);
-		context.quadraticCurveTo(x + size * 0.82, y + size * 0.54, x + size * 0.85, y + size * 0.92);
-		context.closePath();
-		context.fill();
-		context.restore();
+		return imageURL.href;
 	}
 
-	function drawImagePlaceholder(context, args) {
+	function appendImage(parent, source, alt, x, y, width, height, radius, fit, opacity, canvasWidth, canvasHeight) {
+		const objectFit = fit === "stretch" ? "fill" : fit;
+		if (!["cover", "contain", "fill"].includes(objectFit)) {
+			throw new Error(`Unsupported preview image fit: ${fit}`);
+		}
+		const image = document.createElement("img");
+		image.className = "bdfd-preview-image";
+		positionElement(image, x, y, width, height, canvasWidth, canvasHeight);
+		parent.appendChild(image);
+		image.src = validatedImageSource(source);
+		image.alt = alt;
+		image.decoding = "async";
+		image.style.display = "block";
+		image.style.objectFit = objectFit;
+		image.style.borderRadius = scaledLength(radius, canvasWidth);
+		image.style.opacity = String(Math.max(0, Math.min(100, opacity)) / 100);
+		image.addEventListener("error", () => {
+			console.error(`Preview image failed to load for ${pageName}: ${image.src}`);
+		});
+	}
+
+	function drawImageCommand(parent, args, canvasWidth, canvasHeight) {
 		const x = numberArg(args, 2, 0);
 		const y = numberArg(args, 3, 0);
 		const width = numberArg(args, 4, 128);
 		const height = numberArg(args, 5, 128);
 		const radius = numberArg(args, 6, 0);
-		context.save();
-		roundedRect(context, x, y, width, height, radius);
-		context.clip();
-		context.fillStyle = "#5865F2";
-		context.fillRect(x, y, width, height);
-		context.fillStyle = "#E3E5E8";
-		context.beginPath();
-		context.arc(x + width * 0.5, y + height * 0.38, Math.min(width, height) * 0.18, 0, Math.PI * 2);
-		context.fill();
-		context.beginPath();
-		context.moveTo(x + width * 0.15, y + height * 0.92);
-		context.quadraticCurveTo(x + width * 0.2, y + height * 0.55, x + width * 0.5, y + height * 0.55);
-		context.quadraticCurveTo(x + width * 0.8, y + height * 0.55, x + width * 0.85, y + height * 0.92);
-		context.closePath();
-		context.fill();
-		context.restore();
+		const fit = args[7] || "cover";
+		const opacity = numberArg(args, 8, 100);
+		appendImage(parent, args[1], "Image used by the canvasImage example", x, y, width, height, radius, fit, opacity, canvasWidth, canvasHeight);
 	}
 
-	function drawStar(context, x, y, size) {
-		const center = size / 2;
-		const outerRadius = size * 0.48;
-		const innerRadius = size * 0.22;
-		context.beginPath();
-		for (let point = 0; point < 10; point++) {
-			const radius = point % 2 === 0 ? outerRadius : innerRadius;
-			const angle = -Math.PI / 2 + (point * Math.PI) / 5;
-			const px = x + center + Math.cos(angle) * radius;
-			const py = y + center + Math.sin(angle) * radius;
-			if (point === 0) context.moveTo(px, py);
-			else context.lineTo(px, py);
+	function messageAvatar(message) {
+		const avatar = message?.querySelector(".discord-author-avatar img");
+		const source = avatar?.currentSrc || avatar?.getAttribute("src");
+		if (!source) throw new Error("Could not find the avatar image in the Discord message preview.");
+		return { source, alt: avatar.alt || "Discord user" };
+	}
+
+	function drawAvatar(parent, args, canvasWidth, canvasHeight) {
+		const userId = (args[1] || "").toLowerCase();
+		const messageList = botMessage.closest("discord-messages") || botMessage.parentElement;
+		const messages = [...messageList.querySelectorAll("discord-message")];
+		const botIndex = messages.indexOf(botMessage);
+		let sourceMessage;
+
+		if (userId === "$authorid") {
+			sourceMessage = messages.slice(0, botIndex).reverse().find((message) => !message.hasAttribute("bot"));
+		} else if (userId === "$botid") {
+			sourceMessage = botMessage;
+		} else {
+			throw new Error(`The preview cannot resolve this canvasAvatar user ID: ${args[1]}`);
 		}
-		context.closePath();
-		context.fillStyle = "#FEE75C";
-		context.fill();
+
+		const avatar = messageAvatar(sourceMessage);
+		const x = numberArg(args, 2, 0);
+		const y = numberArg(args, 3, 0);
+		const size = numberArg(args, 4, 64);
+		const shape = args[5] || "circle";
+		const radius = shape === "circle" ? size / 2
+			: shape === "rounded" ? Math.min(16, size / 5)
+				: shape === "square" ? 0
+					: null;
+		if (radius === null) throw new Error(`Unsupported canvasAvatar shape: ${shape}`);
+		appendImage(parent, avatar.source, `${avatar.alt} avatar`, x, y, size, size, radius, "cover", 100, canvasWidth, canvasHeight);
 	}
 
-	function applyBlur(canvas, context, amount) {
-		const blurred = document.createElement("canvas");
-		blurred.width = canvas.width;
-		blurred.height = canvas.height;
-		const blurredContext = blurred.getContext("2d");
-		if (!blurredContext) return;
-		blurredContext.filter = `blur(${amount}px)`;
-		blurredContext.drawImage(canvas, 0, 0);
-		context.clearRect(0, 0, canvas.width, canvas.height);
-		context.drawImage(blurred, 0, 0);
+	function applyBlur(preview, amount, canvasWidth) {
+		const blurredLayer = document.createElement("div");
+		blurredLayer.style.cssText = `position:absolute;inset:0;filter:blur(${scaledLength(amount, canvasWidth)})`;
+		while (preview.firstChild) blurredLayer.appendChild(preview.firstChild);
+		preview.appendChild(blurredLayer);
 	}
 
-	function drawCommands(canvas, context) {
+	function drawCommands(preview, canvasWidth, canvasHeight) {
 		for (const { name, args } of commands) {
 			switch (name) {
 				case "canvasCreate": {
 					const color = args[3];
-					if (color) {
-						context.fillStyle = color;
-						context.fillRect(0, 0, canvas.width, canvas.height);
-					}
+					if (color) preview.style.backgroundColor = color;
 					break;
 				}
 				case "canvasRect": {
@@ -151,17 +153,12 @@
 					const height = numberArg(args, 4, 0);
 					const color = args[5] || "#FFFFFF";
 					const radius = numberArg(args, 6, 0);
-					context.save();
-					context.globalAlpha = numberArg(args, 7, 100) / 100;
-					fillRoundedRect(context, x, y, width, height, radius, color);
+					const rect = createShape(preview, "bdfd-preview-rect", x, y, width, height, canvasWidth, canvasHeight);
+					rect.style.backgroundColor = color;
+					rect.style.opacity = String(numberArg(args, 7, 100) / 100);
+					rect.style.borderRadius = scaledLength(radius, canvasWidth);
 					const borderWidth = numberArg(args, 8, 0);
-					if (borderWidth > 0) {
-						roundedRect(context, x, y, width, height, radius);
-						context.lineWidth = borderWidth;
-						context.strokeStyle = color;
-						context.stroke();
-					}
-					context.restore();
+					if (borderWidth > 0) rect.style.border = `${scaledLength(borderWidth, canvasWidth)} solid ${color}`;
 					break;
 				}
 				case "canvasCircle": {
@@ -169,32 +166,25 @@
 					const y = numberArg(args, 2, 0);
 					const radius = numberArg(args, 3, 0);
 					const color = args[4] || "#FFFFFF";
-					context.save();
-					context.globalAlpha = numberArg(args, 5, 100) / 100;
-					context.beginPath();
-					context.arc(x, y, radius, 0, Math.PI * 2);
-					context.fillStyle = color;
-					context.fill();
+					const circle = createShape(preview, "bdfd-preview-circle", x - radius, y - radius, radius * 2, radius * 2, canvasWidth, canvasHeight);
+					circle.style.backgroundColor = color;
+					circle.style.borderRadius = "50%";
+					circle.style.opacity = String(numberArg(args, 5, 100) / 100);
 					const borderWidth = numberArg(args, 6, 0);
-					if (borderWidth > 0) {
-						context.lineWidth = borderWidth;
-						context.strokeStyle = color;
-						context.stroke();
-					}
-					context.restore();
+					if (borderWidth > 0) circle.style.border = `${scaledLength(borderWidth, canvasWidth)} solid ${color}`;
 					break;
 				}
 				case "canvasLine": {
-					context.save();
-					context.globalAlpha = numberArg(args, 7, 100) / 100;
-					context.beginPath();
-					context.moveTo(numberArg(args, 1, 0), numberArg(args, 2, 0));
-					context.lineTo(numberArg(args, 3, 0), numberArg(args, 4, 0));
-					context.strokeStyle = args[5] || "#FFFFFF";
-					context.lineWidth = numberArg(args, 6, 1);
-					context.lineCap = "round";
-					context.stroke();
-					context.restore();
+					const x1 = numberArg(args, 1, 0);
+					const y1 = numberArg(args, 2, 0);
+					const x2 = numberArg(args, 3, 0);
+					const y2 = numberArg(args, 4, 0);
+					const line = createShape(preview, "bdfd-preview-line", x1, y1, Math.hypot(x2 - x1, y2 - y1), numberArg(args, 6, 1), canvasWidth, canvasHeight);
+					line.style.backgroundColor = args[5] || "#FFFFFF";
+					line.style.borderRadius = "999px";
+					line.style.opacity = String(numberArg(args, 7, 100) / 100);
+					line.style.transformOrigin = "0 50%";
+					line.style.transform = `rotate(${Math.atan2(y2 - y1, x2 - x1)}rad)`;
 					break;
 				}
 				case "canvasGradient": {
@@ -203,17 +193,12 @@
 					const width = numberArg(args, 3, 0);
 					const height = numberArg(args, 4, 0);
 					const direction = args[7] || "horizontal";
-					const points = direction === "vertical"
-						? [x, y, x, y + height]
-						: direction === "diagonal-reverse"
-							? [x + width, y, x, y + height]
-							: direction === "diagonal"
-								? [x, y, x + width, y + height]
-								: [x, y, x + width, y];
-					const gradient = context.createLinearGradient(...points);
-					gradient.addColorStop(0, args[5] || "#FFFFFF");
-					gradient.addColorStop(1, args[6] || "#000000");
-					fillRoundedRect(context, x, y, width, height, numberArg(args, 8, 0), gradient);
+					const angle = direction === "vertical" ? "to bottom"
+						: direction === "diagonal-reverse" ? "to bottom left"
+							: direction === "diagonal" ? "to bottom right" : "to right";
+					const gradient = createShape(preview, "bdfd-preview-gradient", x, y, width, height, canvasWidth, canvasHeight);
+					gradient.style.background = `linear-gradient(${angle}, ${args[5] || "#FFFFFF"}, ${args[6] || "#000000"})`;
+					gradient.style.borderRadius = scaledLength(numberArg(args, 8, 0), canvasWidth);
 					break;
 				}
 				case "canvasProgressBar": {
@@ -223,24 +208,27 @@
 					const height = numberArg(args, 4, 0);
 					const progress = Math.max(0, Math.min(100, numberArg(args, 5, 0))) / 100;
 					const radius = numberArg(args, 8, 0);
-					fillRoundedRect(context, x, y, width, height, radius, args[7] || "#2C2F33");
-					fillRoundedRect(context, x, y, width * progress, height, radius, args[6] || "#5865F2");
+					const bar = createShape(preview, "bdfd-preview-progress", x, y, width, height, canvasWidth, canvasHeight);
+					bar.style.backgroundColor = args[7] || "#2C2F33";
+					bar.style.borderRadius = scaledLength(radius, canvasWidth);
+					bar.style.overflow = "hidden";
+					const fill = document.createElement("div");
+					fill.style.cssText = `width:${progress * 100}%;height:100%;background:${args[6] || "#5865F2"};border-radius:inherit`;
+					bar.appendChild(fill);
 					break;
 				}
 				case "canvasText": {
+					const x = numberArg(args, 2, 0);
+					const y = numberArg(args, 3, 0);
 					const size = numberArg(args, 4, 16);
-					context.save();
-					context.font = fontFor(size, args[8] || "regular");
-					context.fillStyle = args[5] || "#FFFFFF";
-					context.textAlign = args[6] || "left";
-					context.textBaseline = "top";
 					const maxWidth = numberArg(args, 7, 0);
-					if (maxWidth > 0) {
-						context.fillText(args[1], numberArg(args, 2, 0), numberArg(args, 3, 0), maxWidth);
-					} else {
-						context.fillText(args[1], numberArg(args, 2, 0), numberArg(args, 3, 0));
-					}
-					context.restore();
+					const text = createShape(preview, "bdfd-preview-text", x, y, maxWidth || canvasWidth - x, size * 1.5, canvasWidth, canvasHeight);
+					text.textContent = args[1] || "";
+					text.style.font = fontFor(size, args[8] || "regular");
+					text.style.fontSize = scaledLength(size, canvasWidth);
+					text.style.color = args[5] || "#FFFFFF";
+					text.style.textAlign = args[6] || "left";
+					text.style.whiteSpace = "nowrap";
 					break;
 				}
 				case "canvasWrapText": {
@@ -252,54 +240,37 @@
 					const color = args[6] || "#FFFFFF";
 					const align = args[7] || "left";
 					const maxLines = numberArg(args, 8, 10);
-					context.save();
-					context.font = fontFor(size, args[9] || "regular");
-					context.fillStyle = color;
-					context.textAlign = align;
-					context.textBaseline = "top";
-					const words = text.split(/\s+/);
-					const lines = [];
-					let line = "";
-					for (const word of words) {
-						const candidate = line ? `${line} ${word}` : word;
-						if (line && context.measureText(candidate).width > width) {
-							lines.push(line);
-							line = word;
-						} else {
-							line = candidate;
-						}
-					}
-					if (line) lines.push(line);
-					const textX = align === "center" ? x + width / 2 : align === "right" ? x + width : x;
-					lines.slice(0, maxLines).forEach((value, index) => {
-						context.fillText(value, textX, startY + index * size * 1.3, width);
-					});
-					context.restore();
+					const wrappedText = createShape(preview, "bdfd-preview-wrap-text", x, startY, width, size * 1.3 * maxLines, canvasWidth, canvasHeight);
+					wrappedText.textContent = text || "";
+					wrappedText.style.font = fontFor(size, args[9] || "regular");
+					wrappedText.style.fontSize = scaledLength(size, canvasWidth);
+					wrappedText.style.lineHeight = "1.3";
+					wrappedText.style.color = color;
+					wrappedText.style.textAlign = align;
+					wrappedText.style.overflow = "hidden";
+					wrappedText.style.display = "-webkit-box";
+					wrappedText.style.webkitBoxOrient = "vertical";
+					wrappedText.style.webkitLineClamp = String(maxLines);
+					wrappedText.style.whiteSpace = "normal";
 					break;
 				}
 				case "canvasBlur":
-					applyBlur(canvas, context, numberArg(args, 1, 0));
+					applyBlur(preview, numberArg(args, 1, 0), canvasWidth);
 					break;
 				case "canvasImage":
-					drawImagePlaceholder(context, args);
+					drawImageCommand(preview, args, canvasWidth, canvasHeight);
 					break;
 				case "canvasAvatar":
-					drawAvatar(
-						context,
-						numberArg(args, 2, 0),
-						numberArg(args, 3, 0),
-						numberArg(args, 4, 64),
-						args[5] || "circle"
-					);
+					drawAvatar(preview, args, canvasWidth, canvasHeight);
 					break;
 				case "canvasEmoji":
-					drawStar(
-						context,
-						numberArg(args, 2, 0),
-						numberArg(args, 3, 0),
-						numberArg(args, 4, 64)
-					);
+				{
+					const size = numberArg(args, 4, 64);
+					const star = createShape(preview, "bdfd-preview-emoji", numberArg(args, 2, 0), numberArg(args, 3, 0), size, size, canvasWidth, canvasHeight);
+					star.style.backgroundColor = "#FEE75C";
+					star.style.clipPath = "polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 92%, 50% 71%, 21% 92%, 32% 57%, 2% 35%, 39% 35%)";
 					break;
+				}
 				case "canvasAttach":
 					break;
 				default:
@@ -308,7 +279,7 @@
 		}
 	}
 
-	function showCanvasPreview(attachment) {
+	function showCanvasPreview() {
 		const createCommand = commands.find(({ name }) => name === "canvasCreate");
 		if (!createCommand) return;
 		const width = numberArg(createCommand.args, 1, 0);
@@ -317,47 +288,47 @@
 			throw new Error("Canvas preview dimensions exceed the documented limits.");
 		}
 
-		const canvas = document.createElement("canvas");
-		canvas.width = width;
-		canvas.height = height;
-		canvas.className = "canvas-code-preview";
-		canvas.setAttribute("role", "img");
-		canvas.setAttribute("aria-label", `Illustrative ${pageName} canvas preview`);
-		canvas.style.display = "block";
-		canvas.style.width = `${width}px`;
-		canvas.style.maxWidth = "100%";
-		canvas.style.height = "auto";
-		const context = canvas.getContext("2d");
-		if (!context) return;
-		drawCommands(canvas, context);
+		const preview = document.createElement("div");
+		preview.className = "bdfd-code-preview";
+		preview.setAttribute("role", "group");
+		preview.setAttribute("aria-label", `${pageName} preview`);
+		preview.style.position = "relative";
+		preview.style.display = "block";
+		preview.style.width = `${width}px`;
+		preview.style.maxWidth = "100%";
+		preview.style.aspectRatio = `${width} / ${height}`;
+		preview.style.containerType = "inline-size";
+		preview.style.overflow = "hidden";
+		preview.style.margin = "8px 0";
+		drawCommands(preview, width, height);
 
-		const discordAttachment = document.createElement("div");
-		discordAttachment.className = "discord-attachment canvas-code-attachment";
-		const imageWrapper = document.createElement("div");
-		imageWrapper.className = "discord-image-wrapper";
-		imageWrapper.appendChild(canvas);
-		discordAttachment.appendChild(imageWrapper);
-		attachment.replaceWith(discordAttachment);
+		const messageContent = botMessage.querySelector(".discord-message-compact-indent");
+		if (!messageContent) {
+			throw new Error(`Discord message content not found for ${pageName} preview.`);
+		}
+		messageContent.appendChild(preview);
 	}
 
 	function showMeasureTextPreview() {
 		const command = commands.find(({ name }) => name === "canvasMeasureText");
 		const response = botMessage.querySelector(".discord-message-markup");
 		if (!command || !response) return;
-		const context = document.createElement("canvas").getContext("2d");
-		if (!context) return;
 		const size = numberArg(command.args, 1, 16);
-		context.font = fontFor(size, command.args[2] || "regular");
-		const width = context.measureText(command.args[0] || "").width;
+		const measure = document.createElement("span");
+		measure.textContent = command.args[0] || "";
+		measure.style.position = "absolute";
+		measure.style.visibility = "hidden";
+		measure.style.whiteSpace = "pre";
+		measure.style.font = fontFor(size, command.args[2] || "regular");
+		document.body.appendChild(measure);
+		const width = measure.getBoundingClientRect().width;
+		measure.remove();
 		response.textContent = `Browser estimate: ${width.toFixed(1)} px (BDFD metrics may differ).`;
 		response.setAttribute("aria-live", "polite");
 	}
 
 	let hydrationFrames = 0;
-	Promise.all([
-		customElements.whenDefined("discord-message"),
-		customElements.whenDefined("discord-attachment"),
-	]).then(() => {
+	customElements.whenDefined("discord-message").then(() => {
 		const render = () => {
 			if (!botMessage.isConnected) return;
 			if (!botMessage.classList.contains("hydrated")) {
@@ -372,20 +343,7 @@
 				showMeasureTextPreview();
 				return;
 			}
-			const attachment = botMessage.querySelector("discord-attachment");
-			if (!attachment) {
-				console.error(`Discord attachment not found for ${pageName} preview.`);
-				return;
-			}
-			if (!attachment.classList.contains("hydrated")) {
-				if (hydrationFrames++ >= 60) {
-					console.error(`Discord attachment did not hydrate for ${pageName} preview.`);
-					return;
-				}
-				requestAnimationFrame(render);
-				return;
-			}
-			showCanvasPreview(attachment);
+			showCanvasPreview();
 		};
 		requestAnimationFrame(render);
 	});

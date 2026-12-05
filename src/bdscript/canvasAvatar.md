@@ -22,22 +22,18 @@ $canvasAvatar[review_canvas;$authorID;20;20;64;circle]
 $canvasAttach[review_canvas;review.png]
 ```
 
-The preview is drawn in your browser from this example. It is illustrative and does not execute BDScript; the selected user's avatar is represented by a generic silhouette.
-
 ```discord yaml
-- user_id: 803569638084313098
-  username: RainbowKey
+- user_id: 688932681777414164
+  username: Kurito
   color: "#E67E22"
   content: |
     !example
 - username: BDFD Support
-  user_id: 1009018156494368798
+  user_id: 1538488635303792711
   color: "#378afa"
   bot: true
   verified: true
   content: "&nbsp;"
-  attachments:
-  - url: ../assets/canvas-previews/canvasAvatar.png
 ```
 
 ~~~admonish question title="What is this?"

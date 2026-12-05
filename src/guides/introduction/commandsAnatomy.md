@@ -21,12 +21,12 @@ The soul of your command. This is what the bot responds when the command is exec
 
 #### Output
 ``` discord yaml
-- user_id: 803569638084313098
-  username: RainbowKey
+- user_id: 688932681777414164
+  username: Kurito
   color: "#E67E22"
   content: |
     !help
-- user_id: 1009018156494368798
+- user_id: 1538488635303792711
   username: BDFD Support
   color: "#378afa"
   bot: true
