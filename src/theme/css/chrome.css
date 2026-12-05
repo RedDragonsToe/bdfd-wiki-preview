@@ -770,8 +770,7 @@ pre {
 }
 
 code.hljs:not(.discord-message code) {
-	background: var(--card-bg);
-	padding: 0.8em;
+	padding: 0;
 	margin-bottom: -0.5rem;
 	overflow-y: hidden;
 }
@@ -797,7 +796,6 @@ code.hljs:not(.discord-message code) {
 	-webkit-user-select: none;
 	min-width: 3em;
 	margin-bottom: -10px;
-	border-right: 1px solid #404040;
 }
 
 .line-number {
