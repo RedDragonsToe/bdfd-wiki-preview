@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300" role="img">
+  <title>Illustrative progress bar filled to 65 percent</title>
+  <rect width="400" height="300" fill="#23272A"/>
+  <rect x="24" y="130" width="352" height="40" rx="20" fill="#2C2F33"/>
+  <rect x="24" y="130" width="228.8" height="40" rx="20" fill="#5865F2"/>
+</svg>

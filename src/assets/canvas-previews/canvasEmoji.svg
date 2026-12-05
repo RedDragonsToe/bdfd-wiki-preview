@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300" role="img">
+  <title>Illustrative custom emoji placeholder on a canvas</title>
+  <rect width="400" height="300" fill="#23272A"/>
+  <circle cx="56" cy="56" r="32" fill="#5865F2"/>
+  <path d="m56 35 6 14 15 1-11 10 4 15-14-8-13 8 4-15-12-10 15-1z" fill="#FEE75C"/>
+</svg>

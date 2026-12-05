@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300" role="img">
+  <title>Illustrative rounded purple rectangle on a canvas</title>
+  <rect width="400" height="300" fill="#23272A"/>
+  <rect x="40" y="40" width="320" height="220" rx="24" fill="#5865F2"/>
+</svg>

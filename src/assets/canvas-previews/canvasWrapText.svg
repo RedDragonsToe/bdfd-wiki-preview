@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300" role="img">
+  <title>Illustrative wrapped text on a canvas</title>
+  <rect width="400" height="300" fill="#23272A"/>
+  <g fill="#FFFFFF" font-family="Arial, sans-serif" font-size="24">
+    <text x="24" y="70">A text block that wraps</text>
+    <text x="24" y="99">across several lines.</text>
+  </g>
+</svg>

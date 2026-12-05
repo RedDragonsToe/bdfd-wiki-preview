@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300" role="img">
+  <title>Illustrative canvas with an avatar placeholder</title>
+  <rect width="400" height="300" fill="#23272A"/>
+  <defs><clipPath id="avatar"><circle cx="52" cy="52" r="32"/></clipPath></defs>
+  <circle cx="52" cy="52" r="32" fill="#5865F2"/>
+  <g clip-path="url(#avatar)" fill="#E3E5E8">
+    <circle cx="52" cy="43" r="12"/>
+    <path d="M27 79c2-15 11-22 25-22s23 7 25 22z"/>
+  </g>
+</svg>
