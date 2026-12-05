@@ -1,4 +1,6 @@
-### User Data
+<div class="content-card function-title-bubble">
+<h3>User Data</h3>
+</div>
 
 Returns a property of a Discord user. Image properties return a URL and are empty when not set.
 

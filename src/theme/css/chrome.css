@@ -71,6 +71,21 @@ html {
     margin-top: 20px;
 }
 
+.content-card.function-title-bubble {
+    margin: 0 0 2rem;
+    padding: 1.25rem 1.75rem;
+}
+
+.content-card.function-title-bubble h3 {
+    color: var(--text-primary);
+    font-size: clamp(2rem, 3vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
 .content-card ul,
 .content-card ol {
     color: var(--text-secondary);
