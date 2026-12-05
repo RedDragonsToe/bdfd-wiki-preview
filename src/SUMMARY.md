@@ -40,6 +40,7 @@
         - [Hyperlinks](./guides/other/hyperlinks.md)
         - [Share Code](./guides/other/sharecode.md)
         - [Common BDFD Errors](./guides/other/commonErrors.md)
+        - [Theme Sandbox](./guides/themeSandbox.md)
         - [Tools](./tools.md)
 
 - [Resources]()
