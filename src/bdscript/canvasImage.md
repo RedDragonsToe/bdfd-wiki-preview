@@ -25,7 +25,7 @@ $canvasImage[review_canvas;https://cdn.discordapp.com/embed/avatars/0.png;20;20;
 $canvasAttach[review_canvas;review.png]
 ```
 
-The Discord preview uses a neutral image placeholder; the example loads the linked image at runtime.
+The preview is drawn in your browser from this example. It is illustrative and does not execute BDScript; the external image is represented by a neutral placeholder.
 
 ```discord yaml
 - user_id: 803569638084313098

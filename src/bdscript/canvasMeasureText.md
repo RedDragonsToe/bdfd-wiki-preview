@@ -17,7 +17,7 @@ $nomention
 $canvasMeasureText[Hello, BDFD;24;bold]
 ```
 
-The measured width depends on BDFD's font metrics, so the Discord preview uses a placeholder rather than an invented result.
+The response shows a browser-based estimate using available font metrics; BDFD's measured width may differ.
 
 ```discord yaml
 - user_id: 803569638084313098

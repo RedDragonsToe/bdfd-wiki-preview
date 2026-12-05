@@ -23,7 +23,7 @@ $canvasCircle[review_canvas;200;150;60;#5865F2]
 $canvasAttach[review_canvas;review.png]
 ```
 
-The Discord preview illustrates the circle drawn by the example.
+The preview is drawn in your browser from this example. It is illustrative and does not execute BDScript.
 
 ```discord yaml
 - user_id: 803569638084313098

@@ -25,7 +25,7 @@ $canvasText[review_canvas;BDFD Canvas;200;160;32;#FFFFFF;center;360;bold]
 $canvasAttach[review_canvas;review.png]
 ```
 
-The Discord preview illustrates the text placement in the example.
+The preview is drawn in your browser from this example. It is illustrative and does not execute BDScript.
 
 ```discord yaml
 - user_id: 803569638084313098

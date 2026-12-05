@@ -26,7 +26,7 @@ $canvasWrapText[review_canvas;A text block that wraps across several lines.;24;4
 $canvasAttach[review_canvas;review.png]
 ```
 
-The Discord preview illustrates the line wrapping in the example.
+The preview is drawn in your browser from this example. It is illustrative and does not execute BDScript.
 
 ```discord yaml
 - user_id: 803569638084313098

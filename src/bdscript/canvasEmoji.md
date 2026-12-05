@@ -21,7 +21,7 @@ $canvasEmoji[review_canvas;$message;24;24;64]
 $canvasAttach[review_canvas;review.png]
 ```
 
-The Discord preview uses a generic symbol in place of a server-specific emoji.
+The preview is drawn in your browser from this example. It is illustrative and does not execute BDScript; the dynamic emoji is represented by a generic symbol.
 
 ```discord yaml
 - user_id: 803569638084313098

@@ -19,7 +19,7 @@ $canvasBlur[review_canvas;10]
 $canvasAttach[review_canvas;review.png]
 ```
 
-The Discord preview is a mock illustration of the blurred canvas.
+The preview is drawn in your browser from this example. It is illustrative and does not execute BDScript.
 
 ```discord yaml
 - user_id: 803569638084313098

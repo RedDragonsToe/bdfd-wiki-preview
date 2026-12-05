@@ -25,7 +25,7 @@ $canvasProgressBar[review_canvas;24;130;352;40;65;#5865F2;#2C2F33;20]
 $canvasAttach[review_canvas;review.png]
 ```
 
-The Discord preview illustrates the `65%` fill in the example.
+The preview is drawn in your browser from this example. It is illustrative and does not execute BDScript.
 
 ```discord yaml
 - user_id: 803569638084313098

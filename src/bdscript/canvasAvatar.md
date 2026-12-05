@@ -22,7 +22,7 @@ $canvasAvatar[review_canvas;$authorID;20;20;64;circle]
 $canvasAttach[review_canvas;review.png]
 ```
 
-The Discord preview uses a generic avatar silhouette; BDFD draws the selected user's actual avatar.
+The preview is drawn in your browser from this example. It is illustrative and does not execute BDScript; the selected user's avatar is represented by a generic silhouette.
 
 ```discord yaml
 - user_id: 803569638084313098

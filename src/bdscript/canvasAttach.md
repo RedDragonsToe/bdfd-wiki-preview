@@ -17,7 +17,7 @@ $canvasCreate[review_canvas;400;300;#23272A]
 $canvasAttach[review_canvas;review.png]
 ```
 
-The Discord preview uses a mock image so you can review the attachment layout; BDFD creates the actual image at runtime.
+The preview is drawn in your browser from this example. It is illustrative and does not execute BDScript.
 
 ```discord yaml
 - user_id: 803569638084313098

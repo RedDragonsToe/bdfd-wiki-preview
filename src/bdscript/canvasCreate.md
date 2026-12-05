@@ -19,7 +19,7 @@ $canvasCreate[review_canvas;400;300;#23272A]
 $canvasAttach[review_canvas;review.png]
 ```
 
-The Discord preview shows the blank canvas created by the example.
+The preview is drawn in your browser from this example. It is illustrative and does not execute BDScript.
 
 ```discord yaml
 - user_id: 803569638084313098

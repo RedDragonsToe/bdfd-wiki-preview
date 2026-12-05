@@ -24,7 +24,7 @@ $canvasLine[review_canvas;40;260;360;40;#FEE75C;4;100]
 $canvasAttach[review_canvas;review.png]
 ```
 
-The Discord preview illustrates the line drawn by the example.
+The preview is drawn in your browser from this example. It is illustrative and does not execute BDScript.
 
 ```discord yaml
 - user_id: 803569638084313098
