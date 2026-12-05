@@ -3,6 +3,13 @@
 
   function init() {
     document.querySelectorAll("pre code").forEach((code) => {
+      if (code.querySelector(".code-container")) return;
+      const textBeforeCleanup = code.textContent.trim();
+      if (/^1(?=\$)/.test(textBeforeCleanup)) {
+        const walker = document.createTreeWalker(code, NodeFilter.SHOW_TEXT);
+        const firstText = walker.nextNode();
+        if (firstText) firstText.nodeValue = firstText.nodeValue.replace(/^1/, "");
+      }
       const syntax = code.textContent.trim();
       if (!syntax.startsWith("$") || !syntax.includes("[") || code.dataset.bdfdSyntaxReady) return;
       code.dataset.bdfdSyntaxReady = "true";
@@ -26,8 +33,8 @@
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init);
+    document.addEventListener("DOMContentLoaded", () => window.setTimeout(init, 100));
   } else {
-    init();
+    window.setTimeout(init, 100);
   }
 })();
