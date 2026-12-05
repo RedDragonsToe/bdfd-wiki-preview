@@ -18,6 +18,10 @@ pre.bdfd-syntax-code {
   font: 500 15px/1.55 "Source Code Pro", ui-monospace, SFMono-Regular, Consolas, monospace;
 }
 
+pre.bdfd-syntax-code > .buttons {
+  display: none;
+}
+
 pre.bdfd-syntax-code code {
   display: block;
   min-width: max-content;
