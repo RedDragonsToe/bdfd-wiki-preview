@@ -148,6 +148,31 @@ function highlight(scheme) {
 				<div class="code-content">${formattedCode}</div>
 			</div>
 		`;
+
+		const container = codeBlock.querySelector(".code-container");
+		const lineNumbers = [...container.querySelectorAll(".line-number")];
+		const codeLines = [...container.querySelectorAll(".code-line")];
+
+		codeLines.forEach((codeLine, index) => {
+			const lineNumber = lineNumbers[index];
+			if (!lineNumber) return;
+			codeLine.addEventListener("mouseenter", () => {
+				codeLine.classList.add("is-hovered");
+				lineNumber.classList.add("is-hovered");
+			});
+			codeLine.addEventListener("mouseleave", () => {
+				codeLine.classList.remove("is-hovered");
+				lineNumber.classList.remove("is-hovered");
+			});
+			lineNumber.addEventListener("mouseenter", () => {
+				codeLine.classList.add("is-hovered");
+				lineNumber.classList.add("is-hovered");
+			});
+			lineNumber.addEventListener("mouseleave", () => {
+				codeLine.classList.remove("is-hovered");
+				lineNumber.classList.remove("is-hovered");
+			});
+		});
 	});
 }
 

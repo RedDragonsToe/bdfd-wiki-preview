@@ -831,6 +831,21 @@ code.hljs:not(.discord-message code) {
 	line-height: 1.5;
 	min-height: 1.5em;
 	display: block;
+	transition: background-color 0.12s ease;
+}
+
+.code-line:hover,
+.code-line.is-hovered {
+	background: #181818;
+}
+
+.line-number {
+	transition: background-color 0.12s ease;
+}
+
+.line-number:hover,
+.line-number.is-hovered {
+	background: #202020;
 }
 
 .code-container.wrap-enabled .code-content,
