@@ -10,10 +10,7 @@ $userData[User ID;Property]
 
 ### Parameters
 - `User ID` `(Type: Snowflake || Flag: Emptiable)`: Defaults to the author.
-- `Property` `(Type: Enum || Flag: Required)`: One of:
-  - `globalName`, `serverTag`, `serverTagGuildID`, `serverTagBadge`
-  - `avatarDecoration`, `avatarDecorationSKU`, `nameplate`, `nameplateSKU`
-  - `nameplateLabel`, `nameplatePalette`, `isSystem`, `isBot`, `publicFlags`
+- `Property` `(Type: Enum || Flag: Required)`: One&nbsp;of:&nbsp;`globalName`, `serverTag`, `serverTagGuildID`, `serverTagBadge`, `avatarDecoration`, `avatarDecorationSKU`, `nameplate`, `nameplateSKU`, `nameplateLabel`, `nameplatePalette`, `isSystem`, `isBot`, `publicFlags`
 
 ## Example
 ```
