@@ -1,0 +1,79 @@
+.bdfd-syntax-heading {
+  margin: 28px 0 10px;
+  font-size: 27px;
+  line-height: 1.2;
+}
+
+pre.bdfd-syntax-code {
+  position: relative;
+  min-height: 76px;
+  margin: 12px 0 24px;
+  padding: 22px 18px 18px 72px;
+  overflow-x: auto;
+  border: 1px solid #2b3040;
+  border-radius: 5px;
+  background: #1a1d2a;
+  box-shadow: none;
+  color: #dfe5f1;
+  font: 500 15px/1.55 "Source Code Pro", ui-monospace, SFMono-Regular, Consolas, monospace;
+  counter-reset: syntax-line;
+}
+
+pre.bdfd-syntax-code code {
+  display: block;
+  min-width: max-content;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  white-space: pre;
+}
+
+pre.bdfd-syntax-code::before {
+  content: "1";
+  position: absolute;
+  top: 21px;
+  left: 18px;
+  width: 28px;
+  color: #9da5b8;
+  text-align: right;
+  font: inherit;
+  user-select: none;
+}
+
+.bdfd-syntax-code .bdfd-syntax-function {
+  color: #71dfc2;
+  font-weight: 700;
+}
+
+.bdfd-syntax-code .bdfd-syntax-brackets {
+  color: #8db4ff;
+}
+
+.bdfd-syntax-code .bdfd-syntax-optional {
+  color: #e6c07b;
+}
+
+.bdfd-syntax-code .bdfd-syntax-argument {
+  color: #e3e7f1;
+}
+
+@media (max-width: 640px) {
+  .bdfd-syntax-heading {
+    margin-top: 22px;
+    font-size: 23px;
+  }
+
+  pre.bdfd-syntax-code {
+    min-height: 68px;
+    padding: 18px 12px 16px 58px;
+    font-size: 13px;
+  }
+
+  pre.bdfd-syntax-code::before {
+    top: 17px;
+    left: 10px;
+  }
+}
