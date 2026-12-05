@@ -1,36 +1,6 @@
 (function () {
   "use strict";
 
-  function esc(value) {
-    return String(value).replace(/[&<>"']/g, (char) => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;",
-    })[char]);
-  }
-
-  function highlightSyntax(code) {
-    const syntax = code.textContent.trim();
-    const match = syntax.match(/^(\$[A-Za-z0-9]+)(\[.*\])$/s);
-    if (!match) return;
-
-    let bracketContent = match[2];
-    bracketContent = bracketContent.replace(
-      /\([^;\]]*\)/g,
-      (optional) => `<span class="bdfd-syntax-optional">${esc(optional)}</span>`
-    );
-    bracketContent = bracketContent.replace(
-      /\[|\]/g,
-      (bracket) => `<span class="bdfd-syntax-brackets">${bracket}</span>`
-    );
-
-    code.innerHTML =
-      `<span class="bdfd-syntax-function">${esc(match[1])}</span>` +
-      bracketContent;
-  }
-
   function init() {
     document.querySelectorAll("pre code").forEach((code) => {
       const syntax = code.textContent.trim();
@@ -46,7 +16,12 @@
       }
 
       pre.classList.add("bdfd-syntax-code");
-      highlightSyntax(code);
+      const highlighted = code.innerHTML;
+      code.innerHTML =
+        '<div class="code-container">' +
+          '<div class="line-numbers"><div class="line-number" data-line-number="1">1</div></div>' +
+          '<div class="code-content"><div class="code-line">' + highlighted + '</div></div>' +
+        '</div>';
     });
   }
 
