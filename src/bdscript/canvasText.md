@@ -38,7 +38,7 @@ The Discord preview illustrates the text placement in the example.
   color: "#378afa"
   bot: true
   verified: true
-  content: " "
+  content: "&nbsp;"
   attachments:
   - url: ../assets/canvas-previews/canvasText.png
 ```

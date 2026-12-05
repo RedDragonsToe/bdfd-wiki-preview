@@ -34,7 +34,7 @@ The Discord preview uses a generic symbol in place of a server-specific emoji.
   color: "#378afa"
   bot: true
   verified: true
-  content: " "
+  content: "&nbsp;"
   attachments:
   - url: ../assets/canvas-previews/canvasEmoji.png
 ```

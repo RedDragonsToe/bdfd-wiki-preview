@@ -30,7 +30,7 @@ The Discord preview uses a mock image so you can review the attachment layout; B
   color: "#378afa"
   bot: true
   verified: true
-  content: " "
+  content: "&nbsp;"
   attachments:
   - url: ../assets/canvas-previews/canvasAttach.png
 ```

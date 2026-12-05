@@ -37,7 +37,7 @@ The Discord preview illustrates the line drawn by the example.
   color: "#378afa"
   bot: true
   verified: true
-  content: " "
+  content: "&nbsp;"
   attachments:
   - url: ../assets/canvas-previews/canvasLine.png
 ```

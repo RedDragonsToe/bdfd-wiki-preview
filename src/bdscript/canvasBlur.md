@@ -32,7 +32,7 @@ The Discord preview is a mock illustration of the blurred canvas.
   color: "#378afa"
   bot: true
   verified: true
-  content: " "
+  content: "&nbsp;"
   attachments:
   - url: ../assets/canvas-previews/canvasBlur.png
 ```

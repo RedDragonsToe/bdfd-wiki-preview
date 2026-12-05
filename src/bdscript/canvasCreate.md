@@ -32,7 +32,7 @@ The Discord preview shows the blank canvas created by the example.
   color: "#378afa"
   bot: true
   verified: true
-  content: " "
+  content: "&nbsp;"
   attachments:
   - url: ../assets/canvas-previews/canvasCreate.png
 ```

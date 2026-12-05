@@ -38,7 +38,7 @@ The Discord preview uses a neutral image placeholder; the example loads the link
   color: "#378afa"
   bot: true
   verified: true
-  content: " "
+  content: "&nbsp;"
   attachments:
   - url: ../assets/canvas-previews/canvasImage.png
 ```

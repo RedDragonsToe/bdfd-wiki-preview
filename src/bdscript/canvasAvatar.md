@@ -35,7 +35,7 @@ The Discord preview uses a generic avatar silhouette; BDFD draws the selected us
   color: "#378afa"
   bot: true
   verified: true
-  content: " "
+  content: "&nbsp;"
   attachments:
   - url: ../assets/canvas-previews/canvasAvatar.png
 ```
