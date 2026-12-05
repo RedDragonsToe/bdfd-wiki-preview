@@ -1,7 +1,20 @@
-# Function Page Sandbox
+### User Data
 
-```admonish tip
-Open DevTools with `F12`, go to **Elements**, find `#function-page-canvas`, then right-click it and choose **Edit as HTML**. Paste the complete page markup inside the container to preview it. Changes are temporary; reload the page to get the blank canvas back.
+Returns a property of a Discord user. Image properties return a URL and are empty when not set.
+
+## Syntax
+```
+$userData[User ID;Property]
 ```
 
-<div id="function-page-canvas" style="min-height: 70vh;"></div>
+### Parameters
+- `User ID` `(Type: Snowflake || Flag: Emptiable)`: Defaults to the author.
+- `Property` `(Type: Enum || Flag: Required)`: `globalName`/`serverTag`/`serverTagGuildID`/`serverTagBadge`/`avatarDecoration`/`avatarDecorationSKU`/`nameplate`/`nameplateSKU`/`nameplateLabel`/`nameplatePalette`/`isSystem`/`isBot`/`publicFlags`
+
+## Example
+```
+$nomention
+Display name: $userData[$authorID;globalName]
+Server tag: $userData[$authorID;serverTag]
+Is bot?: $userData[$authorID;isBot]
+```
