@@ -57,7 +57,3 @@ $reaction[Name]
   content: |
     Nicky clicked on the reaction
 ```
-
-```admonish info title="Read more"
-For more information, read the [Awaited Reactions Guide](../premium/awaitedReactions.md).
-```

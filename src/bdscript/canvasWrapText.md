@@ -39,11 +39,3 @@ $canvasAttach[review_canvas;review.png]
   verified: true
   content: "&nbsp;"
 ```
-
-~~~admonish warning title="Text limit"
-Text longer than 500 characters is not supported. Letters that the selected font does not contain are skipped.
-~~~
-
-~~~admonish question title="What is this?"
-How [`$canvasCreate[]`](./canvasCreate.md) and [`$canvasAttach[]`](./canvasAttach.md) work?
-~~~

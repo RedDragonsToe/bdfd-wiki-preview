@@ -37,7 +37,3 @@ $canvasAttach[review_canvas;review.png]
   verified: true
   content: "&nbsp;"
 ```
-
-~~~admonish question title="What is this?"
-How [`$canvasCreate[]`](./canvasCreate.md) and [`$canvasAttach[]`](./canvasAttach.md) work?
-~~~

@@ -30,7 +30,3 @@ $canvasMeasureText[Hello, BDFD;24;bold]
   verified: true
   content: "[measured width in pixels]"
 ```
-
-~~~admonish question title="What is this?"
-How [`$canvasText[]`](./canvasText.md) draws text on a canvas?
-~~~

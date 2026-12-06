@@ -32,7 +32,3 @@ $canvasAttach[review_canvas;review.png]
   verified: true
   content: "&nbsp;"
 ```
-
-~~~admonish warning title="Canvas size limit"
-You can create at most two canvases per command. Each side can be at most 2,000 pixels, and the total area can be at most 1.5 million pixels.
-~~~

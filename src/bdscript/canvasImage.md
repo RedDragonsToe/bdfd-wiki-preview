@@ -38,11 +38,3 @@ $canvasAttach[review_canvas;review.png]
   verified: true
   content: "&nbsp;"
 ```
-
-~~~admonish warning title="Image limit"
-Lossless WebP is supported only up to about 130 KB. A canvas can contain at most six images, avatars, and emojis combined.
-~~~
-
-~~~admonish question title="What is this?"
-How [`$canvasCreate[]`](./canvasCreate.md) and [`$canvasAttach[]`](./canvasAttach.md) work?
-~~~

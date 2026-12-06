@@ -30,11 +30,3 @@ $canvasAttach[review_canvas;review.png]
   verified: true
   content: "&nbsp;"
 ```
-
-~~~admonish warning title="Drawing limit"
-Premium bots can draw five pictures per minute. Other bots can draw one picture every three minutes. A `.png` file keeps transparency; a `.jpg` file is smaller.
-~~~
-
-~~~admonish question title="What is this?"
-How [`$canvasCreate[]`](./canvasCreate.md) starts a canvas?
-~~~
