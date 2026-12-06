@@ -13,79 +13,79 @@
 
 <details class="changelog-disclosure"><summary><small>Messages and polls (14)</small></summary>
 
-- Added `$forwardMessage[]`.
-- Added `$silent`.
-- Added `$suppressEmbeds[]`.
-- Added `$addMessageSticker[]`.
+- Added [`$forwardMessage[]`](./bdscript/forwardMessage.md).
+- Added [`$silent`](./bdscript/silent.md).
+- Added [`$suppressEmbeds[]`](./bdscript/suppressEmbeds.md).
+- Added [`$addMessageSticker[]`](./bdscript/addMessageSticker.md).
 - Added `$getMessages[]`.
 - Added `$pinnedMessages[]`.
-- Added `$deleteMessages[]`.
-- Added `$searchMessages[]`.
-- Added `$newPoll[]`.
-- Added `$addPollAnswer[]`.
-- Added `$pollResult[]`.
-- Added `$pollVoters[]`.
-- Added `$endPoll[]`.
-- Added `$removeUserReaction[]`.
+- Added [`$deleteMessages[]`](./bdscript/deleteMessages.md).
+- Added [`$searchMessages[]`](./bdscript/searchMessages.md).
+- Added [`$newPoll[]`](./bdscript/newPoll.md).
+- Added [`$addPollAnswer[]`](./bdscript/addPollAnswer.md).
+- Added [`$pollResult[]`](./bdscript/pollResult.md).
+- Added [`$pollVoters[]`](./bdscript/pollVoters.md).
+- Added [`$endPoll[]`](./bdscript/endPoll.md).
+- Added [`$removeUserReaction[]`](./bdscript/removeUserReaction.md).
 
 </details>
 
 <details class="changelog-disclosure"><summary><small>Channels, forums, and threads (15)</small></summary>
 
-- Added `$channelData[]`.
-- Added `$modifyVoiceChannel[]`.
-- Added `$deleteChannelPerms[]`.
-- Added `$followChannel[]`.
-- Added `$startForumPost[]`.
-- Added `$forumTags[]`.
-- Added `$addForumTag[]`.
-- Added `$deleteForumTag[]`.
-- Added `$setPostTags[]`.
-- Added `$modifyForum[]`.
-- Added `$joinThread[]`.
-- Added `$leaveThread[]`.
-- Added `$threadMembers[]`.
-- Added `$activeThreads[]`.
-- Added `$archivedThreads[]`.
+- Added [`$channelData[]`](./bdscript/channelData.md).
+- Added [`$modifyVoiceChannel[]`](./bdscript/modifyVoiceChannel.md).
+- Added [`$deleteChannelPerms[]`](./bdscript/deleteChannelPerms.md).
+- Added [`$followChannel[]`](./bdscript/followChannel.md).
+- Added [`$startForumPost[]`](./bdscript/startForumPost.md).
+- Added [`$forumTags[]`](./bdscript/forumTags.md).
+- Added [`$addForumTag[]`](./bdscript/addForumTag.md).
+- Added [`$deleteForumTag[]`](./bdscript/deleteForumTag.md).
+- Added [`$setPostTags[]`](./bdscript/setPostTags.md).
+- Added [`$modifyForum[]`](./bdscript/modifyForum.md).
+- Added [`$joinThread[]`](./bdscript/joinThread.md).
+- Added [`$leaveThread[]`](./bdscript/leaveThread.md).
+- Added [`$threadMembers[]`](./bdscript/threadMembers.md).
+- Added [`$activeThreads[]`](./bdscript/activeThreads.md).
+- Added [`$archivedThreads[]`](./bdscript/archivedThreads.md).
 
 </details>
 
 <details class="changelog-disclosure"><summary><small>Voice, stages, and soundboards (15)</small></summary>
 
-- Added `$voiceChannelID`.
-- Added `$voiceMembers[]`.
-- Added `$voiceUserCount[]`.
-- Added `$moveMember[]`.
-- Added `$disconnectMember[]`.
-- Added `$serverMute[]`.
-- Added `$serverDeafen[]`.
-- Added `$startStage[]`.
-- Added `$endStage[]`.
-- Added `$stageTopic[]`.
-- Added `$inviteToSpeak[]`.
-- Added `$setVoiceStatus[]`.
-- Added `$soundboardSounds[]`.
-- Added `$addSoundboardSound[]`.
-- Added `$deleteSoundboardSound[]`.
+- Added [`$voiceChannelID`](./bdscript/voiceChannelID.md).
+- Added [`$voiceMembers[]`](./bdscript/voiceMembers.md).
+- Added [`$voiceUserCount[]`](./bdscript/voiceUserCount.md).
+- Added [`$moveMember[]`](./bdscript/moveMember.md).
+- Added [`$disconnectMember[]`](./bdscript/disconnectMember.md).
+- Added [`$serverMute[]`](./bdscript/serverMute.md).
+- Added [`$serverDeafen[]`](./bdscript/serverDeafen.md).
+- Added [`$startStage[]`](./bdscript/startStage.md).
+- Added [`$endStage[]`](./bdscript/endStage.md).
+- Added [`$stageTopic[]`](./bdscript/stageTopic.md).
+- Added [`$inviteToSpeak[]`](./bdscript/inviteToSpeak.md).
+- Added [`$setVoiceStatus[]`](./bdscript/setVoiceStatus.md).
+- Added [`$soundboardSounds[]`](./bdscript/soundboardSounds.md).
+- Added [`$addSoundboardSound[]`](./bdscript/addSoundboardSound.md).
+- Added [`$deleteSoundboardSound[]`](./bdscript/deleteSoundboardSound.md).
 
 </details>
 
 <details class="changelog-disclosure"><summary><small>Servers (14)</small></summary>
 
 - Added `$serverData[]`.
-- Added `$modifyServer[]`.
+- Added [`$modifyServer[]`](./bdscript/modifyServer.md).
 - Added `$auditLog[]`.
 - Added `$pauseInvites[]`.
 - Added `$pauseDMs[]`.
 - Added `$pruneCount[]`.
-- Added `$prune[]`.
+- Added [`$prune[]`](./bdscript/prune.md).
 - Added `$welcomeScreen[]`.
-- Added `$modifyWelcomeScreen[]`.
+- Added [`$modifyWelcomeScreen[]`](./bdscript/modifyWelcomeScreen.md).
 - Added `$onboarding[]`.
-- Added `$modifyOnboarding[]`.
+- Added [`$modifyOnboarding[]`](./bdscript/modifyOnboarding.md).
 - Added `$serverWidget[]`.
 - Added `$integrations[]`.
-- Added `$deleteIntegration[]`.
+- Added [`$deleteIntegration[]`](./bdscript/deleteIntegration.md).
 
 </details>
 
@@ -94,79 +94,79 @@
 - Added `$memberData[]`.
 - Added `$userData[]`.
 - Added `$searchMembers[]`.
-- Added `$bulkBan[]`.
-- Added `$setMemberFlags[]`.
-- Added `$roleData[]`.
-- Added `$setRolePosition[]`.
-- Added `$roleIcon[]`.
-- Added `$roleGradient[]`.
+- Added [`$bulkBan[]`](./bdscript/bulkBan.md).
+- Added [`$setMemberFlags[]`](./bdscript/setMemberFlags.md).
+- Added [`$roleData[]`](./bdscript/roleData.md).
+- Added [`$setRolePosition[]`](./bdscript/setRolePosition.md).
+- Added [`$roleIcon[]`](./bdscript/roleIcon.md).
+- Added [`$roleGradient[]`](./bdscript/roleGradient.md).
 
 </details>
 
 <details class="changelog-disclosure"><summary><small>Emojis, stickers, invites, and webhooks (16)</small></summary>
 
 - Added `$emojiData[]`.
-- Added `$modifyEmoji[]`.
-- Added `$appEmoji[]`.
-- Added `$addAppEmoji[]`.
-- Added `$deleteAppEmoji[]`.
-- Added `$serverStickers[]`.
-- Added `$stickerData[]`.
-- Added `$modifySticker[]`.
-- Added `$createInvite[]`.
-- Added `$deleteInvite[]`.
-- Added `$serverInvites[]`.
-- Added `$channelInvites[]`.
-- Added `$webhookModify[]`.
-- Added `$channelWebhooks[]`.
-- Added `$webhookEditMessage[]`.
-- Added `$webhookDeleteMessage[]`.
+- Added [`$modifyEmoji[]`](./bdscript/modifyEmoji.md).
+- Added [`$appEmoji[]`](./bdscript/appEmoji.md).
+- Added [`$addAppEmoji[]`](./bdscript/addAppEmoji.md).
+- Added [`$deleteAppEmoji[]`](./bdscript/deleteAppEmoji.md).
+- Added [`$serverStickers[]`](./bdscript/serverStickers.md).
+- Added [`$stickerData[]`](./bdscript/stickerData.md).
+- Added [`$modifySticker[]`](./bdscript/modifySticker.md).
+- Added [`$createInvite[]`](./bdscript/createInvite.md).
+- Added [`$deleteInvite[]`](./bdscript/deleteInvite.md).
+- Added [`$serverInvites[]`](./bdscript/serverInvites.md).
+- Added [`$channelInvites[]`](./bdscript/channelInvites.md).
+- Added [`$webhookModify[]`](./bdscript/webhookModify.md).
+- Added [`$channelWebhooks[]`](./bdscript/channelWebhooks.md).
+- Added [`$webhookEditMessage[]`](./bdscript/webhookEditMessage.md).
+- Added [`$webhookDeleteMessage[]`](./bdscript/webhookDeleteMessage.md).
 
 </details>
 
 <details class="changelog-disclosure"><summary><small>Interactions, AutoMod, and events (17)</small></summary>
 
-- Added `$interactionData[]`.
-- Added `$followUp[]`.
-- Added `$editFollowUp[]`.
-- Added `$deleteFollowUp[]`.
-- Added `$newAutoModRule[]`.
-- Added `$addAutoModKeyword[]`.
-- Added `$addAutoModAction[]`.
-- Added `$autoModExempt[]`.
-- Added `$createAutoModRule[]`.
-- Added `$autoModRules[]`.
-- Added `$deleteAutoModRule[]`.
-- Added `$createEvent[]`.
-- Added `$modifyEvent[]`.
-- Added `$deleteEvent[]`.
-- Added `$eventData[]`.
-- Added `$eventUsers[]`.
-- Added `$serverEvents[]`.
+- Added [`$interactionData[]`](./bdscript/interactionData.md).
+- Added [`$followUp[]`](./bdscript/followUp.md).
+- Added [`$editFollowUp[]`](./bdscript/editFollowUp.md).
+- Added [`$deleteFollowUp[]`](./bdscript/deleteFollowUp.md).
+- Added [`$newAutoModRule[]`](./bdscript/newAutoModRule.md).
+- Added [`$addAutoModKeyword[]`](./bdscript/addAutoModKeyword.md).
+- Added [`$addAutoModAction[]`](./bdscript/addAutoModAction.md).
+- Added [`$autoModExempt[]`](./bdscript/autoModExempt.md).
+- Added [`$createAutoModRule[]`](./bdscript/createAutoModRule.md).
+- Added [`$autoModRules[]`](./bdscript/autoModRules.md).
+- Added [`$deleteAutoModRule[]`](./bdscript/deleteAutoModRule.md).
+- Added [`$createEvent[]`](./bdscript/createEvent.md).
+- Added [`$modifyEvent[]`](./bdscript/modifyEvent.md).
+- Added [`$deleteEvent[]`](./bdscript/deleteEvent.md).
+- Added [`$eventData[]`](./bdscript/eventData.md).
+- Added [`$eventUsers[]`](./bdscript/eventUsers.md).
+- Added [`$serverEvents[]`](./bdscript/serverEvents.md).
 
 </details>
 
 <details class="changelog-disclosure"><summary><small>Bot and monetization (6)</small></summary>
 
-- Added `$setBotStatus[]`.
-- Added `$modifyBotMember[]`.
-- Added `$hasEntitlement[]`.
-- Added `$userEntitlements[]`.
-- Added `$consumeEntitlement[]`.
-- Added `$skus[]`.
+- Added [`$setBotStatus[]`](./bdscript/setBotStatus.md).
+- Added [`$modifyBotMember[]`](./bdscript/modifyBotMember.md).
+- Added [`$hasEntitlement[]`](./bdscript/hasEntitlement.md).
+- Added [`$userEntitlements[]`](./bdscript/userEntitlements.md).
+- Added [`$consumeEntitlement[]`](./bdscript/consumeEntitlement.md).
+- Added [`$skus[]`](./bdscript/skus.md).
 
 </details>
 
 <details class="changelog-disclosure"><summary><small>Expanded functions (8)</small></summary>
 
-- Updated `$getMessage[]`.
-- Updated `$createChannel[]`.
-- Updated `$startThread[]`.
-- Updated `$banID[]`.
-- Updated `$webhookSend[]`.
-- Updated `$getReactions[]`.
+- Updated [`$getMessage[]`](./bdscript/getMessage.md).
+- Updated [`$createChannel[]`](./bdscript/createChannel.md).
+- Updated [`$startThread[]`](./bdscript/startThread.md).
+- Updated [`$banID[]`](./bdscript/banID.md).
+- Updated [`$webhookSend[]`](./bdscript/webhookSend.md).
+- Updated [`$getReactions[]`](./bdscript/getReactions.md).
 - Updated `$reactionCount[]`.
-- Updated `$getInviteInfo[]`.
+- Updated [`$getInviteInfo[]`](./bdscript/getInviteInfo.md).
 
 </details>
 
@@ -176,64 +176,64 @@
 
 <details class="changelog-disclosure"><summary><small>Numbers (8)</small></summary>
 
-- Added `$abs[]`.
-- Added `$pow[]`.
-- Added `$clamp[]`.
-- Added `$average[]`.
-- Added `$median[]`.
-- Added `$truncate[]`.
-- Added `$percentage[]`.
-- Added `$sign[]`.
+- Added [`$abs[]`](./bdscript/abs.md).
+- Added [`$pow[]`](./bdscript/pow.md).
+- Added [`$clamp[]`](./bdscript/clamp.md).
+- Added [`$average[]`](./bdscript/average.md).
+- Added [`$median[]`](./bdscript/median.md).
+- Added [`$truncate[]`](./bdscript/truncate.md).
+- Added [`$percentage[]`](./bdscript/percentage.md).
+- Added [`$sign[]`](./bdscript/sign.md).
 
 </details>
 
 <details class="changelog-disclosure"><summary><small>Display (5)</small></summary>
 
-- Added `$abbreviateNumber[]`.
-- Added `$toOrdinal[]`.
-- Added `$progressBar[]`.
-- Added `$formatDuration[]`.
-- Added `$romanNumeral[]`.
+- Added [`$abbreviateNumber[]`](./bdscript/abbreviateNumber.md).
+- Added [`$toOrdinal[]`](./bdscript/toOrdinal.md).
+- Added [`$progressBar[]`](./bdscript/progressBar.md).
+- Added [`$formatDuration[]`](./bdscript/formatDuration.md).
+- Added [`$romanNumeral[]`](./bdscript/romanNumeral.md).
 
 </details>
 
 <details class="changelog-disclosure"><summary><small>Random (2)</small></summary>
 
 - Added `$randomInt[]`.
-- Added `$randomWeighted[]`.
+- Added [`$randomWeighted[]`](./bdscript/randomWeighted.md).
 
 </details>
 
 <details class="changelog-disclosure"><summary><small>Lists (2)</small></summary>
 
-- Added `$listSum[]`.
-- Added `$jsonArraySum[]`.
+- Added [`$listSum[]`](./bdscript/listSum.md).
+- Added [`$jsonArraySum[]`](./bdscript/jsonArraySum.md).
 
 </details>
 
 <details class="changelog-disclosure"><summary><small>Advanced (11)</small></summary>
 
-- Added `$convertBase[]`.
-- Added `$gcd[]`.
-- Added `$lcm[]`.
-- Added `$isPrime[]`.
-- Added `$factorial[]`.
+- Added [`$convertBase[]`](./bdscript/convertBase.md).
+- Added [`$gcd[]`](./bdscript/gcd.md).
+- Added [`$lcm[]`](./bdscript/lcm.md).
+- Added [`$isPrime[]`](./bdscript/isPrime.md).
+- Added [`$factorial[]`](./bdscript/factorial.md).
 - Added `$bitwise[]`.
-- Added `$logarithm[]`.
-- Added `$sine[]`.
-- Added `$cosine[]`.
-- Added `$tangent[]`.
-- Added `$mathConstant[]`.
+- Added [`$logarithm[]`](./bdscript/logarithm.md).
+- Added [`$sine[]`](./bdscript/sine.md).
+- Added [`$cosine[]`](./bdscript/cosine.md).
+- Added [`$tangent[]`](./bdscript/tangent.md).
+- Added [`$mathConstant[]`](./bdscript/mathConstant.md).
 
 </details>
 
 <details class="changelog-disclosure"><summary><small>Improved functions (5)</small></summary>
 
-- Improved `$sqrt[]`.
-- Improved `$calculate[]`.
-- Improved `$modulo[]`.
-- Improved `$numberSeparator[]`.
-- Improved `$random[]`.
+- Improved [`$sqrt[]`](./bdscript/sqrt.md).
+- Improved [`$calculate[]`](./bdscript/calculate.md).
+- Improved [`$modulo[]`](./bdscript/modulo.md).
+- Improved [`$numberSeparator[]`](./bdscript/numberSeparator.md).
+- Improved [`$random[]`](./bdscript/random.md).
 
 </details>
 
@@ -243,91 +243,91 @@
 
 <details class="changelog-disclosure"><summary><small>Messages (5)</small></summary>
 
-- Added `$onMessageUpdate`.
-- Added `$onBulkDelete`.
-- Added `$onPinsUpdate`.
-- Added `$onPollVote`.
-- Added `$onPollVoteRemove`.
+- Added [`$onMessageUpdate`](./callbacks/onMessageUpdate.md).
+- Added [`$onBulkDelete`](./callbacks/onBulkDelete.md).
+- Added [`$onPinsUpdate`](./callbacks/onPinsUpdate.md).
+- Added [`$onPollVote`](./callbacks/onPollVote.md).
+- Added [`$onPollVoteRemove`](./callbacks/onPollVoteRemove.md).
 
 </details>
 
 <details class="changelog-disclosure"><summary><small>Premium reactions (2)</small></summary>
 
-- Added `$onReactionAdd`.
-- Added `$onReactionRemove`.
+- Added [`$onReactionAdd`](./callbacks/onReactionAdd.md).
+- Added [`$onReactionRemove`](./callbacks/onReactionRemove.md).
 
 </details>
 
 <details class="changelog-disclosure"><summary><small>Members (2)</small></summary>
 
-- Added `$onMemberUpdate`.
-- Added `$onBoost`.
-- `$onMemberUpdate` and `$onBoost` require the Server Members Intent.
+- Added [`$onMemberUpdate`](./callbacks/onMemberUpdate.md).
+- Added [`$onBoost`](./callbacks/onBoost.md).
+- [`$onMemberUpdate`](./callbacks/onMemberUpdate.md) and [`$onBoost`](./callbacks/onBoost.md) require the Server Members Intent.
 
 </details>
 
 <details class="changelog-disclosure"><summary><small>Voice (4)</small></summary>
 
-- Added `$onVoiceJoin`.
-- Added `$onVoiceLeave`.
-- Added `$onVoiceMove`.
-- Added `$onVoiceUpdate`.
+- Added [`$onVoiceJoin`](./callbacks/onVoiceJoin.md).
+- Added [`$onVoiceLeave`](./callbacks/onVoiceLeave.md).
+- Added [`$onVoiceMove`](./callbacks/onVoiceMove.md).
+- Added [`$onVoiceUpdate`](./callbacks/onVoiceUpdate.md).
 
 </details>
 
 <details class="changelog-disclosure"><summary><small>Channels (3)</small></summary>
 
-- Added `$onChannelCreate`.
-- Added `$onChannelUpdate`.
-- Added `$onChannelDelete`.
+- Added [`$onChannelCreate`](./callbacks/onChannelCreate.md).
+- Added [`$onChannelUpdate`](./callbacks/onChannelUpdate.md).
+- Added [`$onChannelDelete`](./callbacks/onChannelDelete.md).
 
 </details>
 
 <details class="changelog-disclosure"><summary><small>Threads and forum posts (3)</small></summary>
 
-- Added `$onThreadCreate`.
-- Added `$onThreadUpdate`.
-- Added `$onThreadDelete`.
+- Added [`$onThreadCreate`](./callbacks/onThreadCreate.md).
+- Added [`$onThreadUpdate`](./callbacks/onThreadUpdate.md).
+- Added [`$onThreadDelete`](./callbacks/onThreadDelete.md).
 
 </details>
 
 <details class="changelog-disclosure"><summary><small>Roles (3)</small></summary>
 
-- Added `$onRoleCreate`.
-- Added `$onRoleUpdate`.
-- Added `$onRoleDelete`.
+- Added [`$onRoleCreate`](./callbacks/onRoleCreate.md).
+- Added [`$onRoleUpdate`](./callbacks/onRoleUpdate.md).
+- Added [`$onRoleDelete`](./callbacks/onRoleDelete.md).
 
 </details>
 
 <details class="changelog-disclosure"><summary><small>Server and bot (5)</small></summary>
 
-- Added `$onServerUpdate`.
-- Added `$onInviteCreate`.
-- Added `$onInviteDelete`.
-- Added `$onBotJoin`.
-- Added `$onBotLeave`.
+- Added [`$onServerUpdate`](./callbacks/onServerUpdate.md).
+- Added [`$onInviteCreate`](./callbacks/onInviteCreate.md).
+- Added [`$onInviteDelete`](./callbacks/onInviteDelete.md).
+- Added [`$onBotJoin`](./callbacks/onBotJoin.md).
+- Added [`$onBotLeave`](./callbacks/onBotLeave.md).
 
 </details>
 
 <details class="changelog-disclosure"><summary><small>Moderation (2)</small></summary>
 
-- Added `$onAuditLog`.
-- Added `$onAutoModAction`.
+- Added [`$onAuditLog`](./callbacks/onAuditLog.md).
+- Added [`$onAutoModAction`](./callbacks/onAutoModAction.md).
 
 </details>
 
 <details class="changelog-disclosure"><summary><small>Scheduled events (3)</small></summary>
 
-- Added `$onEventCreate`.
-- Added `$onEventUpdate`.
-- Added `$onEventDelete`.
+- Added [`$onEventCreate`](./callbacks/onEventCreate.md).
+- Added [`$onEventUpdate`](./callbacks/onEventUpdate.md).
+- Added [`$onEventDelete`](./callbacks/onEventDelete.md).
 
 </details>
 
 <details class="changelog-disclosure"><summary><small>Related trigger functions (2)</small></summary>
 
-- Added `$onInteractionPrefix[]`.
-- Added `$triggerData[]`.
+- Added [`$onInteractionPrefix[]`](./callbacks/onInteractionPrefix.md).
+- Added [`$triggerData[]`](./bdscript/triggerData.md).
 
 </details>
 
@@ -335,20 +335,20 @@
 
 <details class="changelog-disclosure"><summary><small>14 BDScript 2 Canvas functions</small></summary>
 
-- Added `$canvasCreate[]`.
-- Added `$canvasAttach[]`.
-- Added `$canvasRect[]`.
-- Added `$canvasCircle[]`.
-- Added `$canvasLine[]`.
-- Added `$canvasProgressBar[]`.
-- Added `$canvasGradient[]`.
-- Added `$canvasImage[]`.
-- Added `$canvasAvatar[]`.
-- Added `$canvasEmoji[]`.
-- Added `$canvasBlur[]`.
-- Added `$canvasText[]`.
-- Added `$canvasWrapText[]`.
-- Added `$canvasMeasureText[]`.
+- Added [`$canvasCreate[]`](./bdscript/canvasCreate.md).
+- Added [`$canvasAttach[]`](./bdscript/canvasAttach.md).
+- Added [`$canvasRect[]`](./bdscript/canvasRect.md).
+- Added [`$canvasCircle[]`](./bdscript/canvasCircle.md).
+- Added [`$canvasLine[]`](./bdscript/canvasLine.md).
+- Added [`$canvasProgressBar[]`](./bdscript/canvasProgressBar.md).
+- Added [`$canvasGradient[]`](./bdscript/canvasGradient.md).
+- Added [`$canvasImage[]`](./bdscript/canvasImage.md).
+- Added [`$canvasAvatar[]`](./bdscript/canvasAvatar.md).
+- Added [`$canvasEmoji[]`](./bdscript/canvasEmoji.md).
+- Added [`$canvasBlur[]`](./bdscript/canvasBlur.md).
+- Added [`$canvasText[]`](./bdscript/canvasText.md).
+- Added [`$canvasWrapText[]`](./bdscript/canvasWrapText.md).
+- Added [`$canvasMeasureText[]`](./bdscript/canvasMeasureText.md).
 
 </details>
 
@@ -356,7 +356,7 @@
 
 <details class="changelog-disclosure"><summary><small>JSON (1)</small></summary>
 
-- Added `$jsonKeys[]`.
+- Added [`$jsonKeys[]`](./bdscript/jsonKeys.md).
 
 </details>
 
