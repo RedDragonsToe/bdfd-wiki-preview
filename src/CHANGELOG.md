@@ -9,7 +9,7 @@
 # 2026
 
 ## December
-<details class="changelog-disclosure"><summary><span class="changelog-title">BDScript functions</span><span class="changelog-count">106</span></summary>
+<details class="changelog-disclosure"><summary><span class="changelog-title">BDScript functions</span><span class="changelog-count">170 changes</span></summary>
 
 <details class="changelog-disclosure"><summary><span class="changelog-title">Messages and polls</span><span class="changelog-count">14</span></summary>
 
@@ -170,8 +170,6 @@
 
 </details>
 
-</details>
-
 <details class="changelog-disclosure"><summary><span class="changelog-title">math and utility functions</span><span class="changelog-count">28</span></summary>
 
 <details class="changelog-disclosure"><summary><span class="changelog-title">Numbers</span><span class="changelog-count">8</span></summary>
@@ -239,7 +237,61 @@
 
 </details>
 
-<details class="changelog-disclosure"><summary><span class="changelog-title">event triggers</span><span class="changelog-count">32</span></summary>
+<details class="changelog-disclosure"><summary><span class="changelog-title">BDScript 2 Canvas functions</span><span class="changelog-count">14</span></summary>
+
+- Added [`$canvasCreate[]`](./bdscript/canvasCreate.md).
+- Added [`$canvasAttach[]`](./bdscript/canvasAttach.md).
+- Added [`$canvasRect[]`](./bdscript/canvasRect.md).
+- Added [`$canvasCircle[]`](./bdscript/canvasCircle.md).
+- Added [`$canvasLine[]`](./bdscript/canvasLine.md).
+- Added [`$canvasProgressBar[]`](./bdscript/canvasProgressBar.md).
+- Added [`$canvasGradient[]`](./bdscript/canvasGradient.md).
+- Added [`$canvasImage[]`](./bdscript/canvasImage.md).
+- Added [`$canvasAvatar[]`](./bdscript/canvasAvatar.md).
+- Added [`$canvasEmoji[]`](./bdscript/canvasEmoji.md).
+- Added [`$canvasBlur[]`](./bdscript/canvasBlur.md).
+- Added [`$canvasText[]`](./bdscript/canvasText.md).
+- Added [`$canvasWrapText[]`](./bdscript/canvasWrapText.md).
+- Added [`$canvasMeasureText[]`](./bdscript/canvasMeasureText.md).
+
+</details>
+
+<details class="changelog-disclosure"><summary><span class="changelog-title">JSON, date, text, and role functions</span><span class="changelog-count">9</span></summary>
+
+<details class="changelog-disclosure"><summary><span class="changelog-title">JSON</span><span class="changelog-count">1</span></summary>
+
+- Added [`$jsonKeys[]`](./bdscript/jsonKeys.md).
+
+</details>
+
+<details class="changelog-disclosure"><summary><span class="changelog-title">Dates</span><span class="changelog-count">3</span></summary>
+
+- Added `$weekday[]`.
+- Added `$calendarWeek[]`.
+- Added `$parseDate[]`.
+
+</details>
+
+<details class="changelog-disclosure"><summary><span class="changelog-title">Text</span><span class="changelog-count">3</span></summary>
+
+- Added `$startsWith[]`.
+- Added `$endsWith[]`.
+- Added `$reverseText[]`.
+
+</details>
+
+<details class="changelog-disclosure"><summary><span class="changelog-title">Roles</span><span class="changelog-count">2</span></summary>
+
+- Added `$hasAllRoles[]`.
+- Added `$hasAnyRoles[]`.
+
+</details>
+
+</details>
+
+</details>
+
+<details class="changelog-disclosure"><summary><span class="changelog-title">Callbacks</span><span class="changelog-count">32</span></summary>
 
 <details class="changelog-disclosure"><summary><span class="changelog-title">Messages</span><span class="changelog-count">5</span></summary>
 
@@ -328,58 +380,6 @@
 
 - Added [`$onInteractionPrefix[]`](./callbacks/onInteractionPrefix.md).
 - Added [`$triggerData[]`](./bdscript/triggerData.md).
-
-</details>
-
-</details>
-
-<details class="changelog-disclosure"><summary><span class="changelog-title">BDScript 2 Canvas functions</span><span class="changelog-count">14</span></summary>
-
-- Added [`$canvasCreate[]`](./bdscript/canvasCreate.md).
-- Added [`$canvasAttach[]`](./bdscript/canvasAttach.md).
-- Added [`$canvasRect[]`](./bdscript/canvasRect.md).
-- Added [`$canvasCircle[]`](./bdscript/canvasCircle.md).
-- Added [`$canvasLine[]`](./bdscript/canvasLine.md).
-- Added [`$canvasProgressBar[]`](./bdscript/canvasProgressBar.md).
-- Added [`$canvasGradient[]`](./bdscript/canvasGradient.md).
-- Added [`$canvasImage[]`](./bdscript/canvasImage.md).
-- Added [`$canvasAvatar[]`](./bdscript/canvasAvatar.md).
-- Added [`$canvasEmoji[]`](./bdscript/canvasEmoji.md).
-- Added [`$canvasBlur[]`](./bdscript/canvasBlur.md).
-- Added [`$canvasText[]`](./bdscript/canvasText.md).
-- Added [`$canvasWrapText[]`](./bdscript/canvasWrapText.md).
-- Added [`$canvasMeasureText[]`](./bdscript/canvasMeasureText.md).
-
-</details>
-
-<details class="changelog-disclosure"><summary><span class="changelog-title">JSON, date, text, and role functions</span><span class="changelog-count">9</span></summary>
-
-<details class="changelog-disclosure"><summary><span class="changelog-title">JSON</span><span class="changelog-count">1</span></summary>
-
-- Added [`$jsonKeys[]`](./bdscript/jsonKeys.md).
-
-</details>
-
-<details class="changelog-disclosure"><summary><span class="changelog-title">Dates</span><span class="changelog-count">3</span></summary>
-
-- Added `$weekday[]`.
-- Added `$calendarWeek[]`.
-- Added `$parseDate[]`.
-
-</details>
-
-<details class="changelog-disclosure"><summary><span class="changelog-title">Text</span><span class="changelog-count">3</span></summary>
-
-- Added `$startsWith[]`.
-- Added `$endsWith[]`.
-- Added `$reverseText[]`.
-
-</details>
-
-<details class="changelog-disclosure"><summary><span class="changelog-title">Roles</span><span class="changelog-count">2</span></summary>
-
-- Added `$hasAllRoles[]`.
-- Added `$hasAnyRoles[]`.
 
 </details>
 
