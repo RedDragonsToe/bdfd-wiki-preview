@@ -32,6 +32,61 @@ Added Components V2 functions:
 - Added `$getRoleSelectRoleIDs`
 - Added `$getRoleSelectRoleCount`
 
+## February
+- Released BDFD app v2.9.0 with editor options to hide line numbers and stay in the command editor after saving, a function-list scroll-to-top button, a copy-function button, and update notifications.
+- Fixed commands exceeding the allowed length, development guild settings validation, and iOS notifications.
+- Improved Components V2 error messages, then rolled them out to all bots.
+- Updated permission functions for Discord's new permissions.
+
+## April
+- Launched BDScript Store, a platform for sharing and browsing commands; script search was added later in the month.
+- Added `$aiWithCtx[]`, `$aiDecide[]`, and `$aiDecideWithCtx[]`.
+- Added `$aiAgent[]` for AI-assisted BDScript tool calls and `$listVar[]` to list a bot's variable names.
+
+## June
+- Released BDFD app v2.10.1 with clearer hosting status when hosting time expires, slash-command duplicate validation, a safer command deletion dialog, and stability fixes.
+
+## July
+- Released BDFD app v2.11.0 with a faster code editor featuring syntax highlighting, autocomplete, and line numbers; added configurable hosting-time reminders and fixed command saving and link-opening issues.
+- Released v2.11.1 with a refreshed editor, code wrapping, interface density settings, and stability fixes.
+- Released v2.11.2 with an offline-ready token tutorial, token input validation, a legacy editor shortcut, and fixes for editor selection and hosting reminders.
+- Released v2.11.3 with 14 additional app languages, slash-command option reordering, a BDScript 1 notice, and stability fixes.
+
+## August
+- Released BDFD app v2.11.6 with restored Android Discord login, improved handling of large command previews, preserved syntax highlighting when autocomplete is unavailable, and account-screen refinements.
+- Released v2.12.0 with an app-wide visual refresh, updated Discord permissions, improved default invite permissions, and a faster code editor.
+
+## October
+- Released BDFD app v2.13.0 with an AI command builder for creating and editing commands and live BDScript syntax-error highlighting.
+- Added `$getCreationDateTimestamp[]`, `$checkChannelPermissions[]`, and `$roleMembersList[]`.
+
+## November
+- Released BDFD app v2.13.1 with multi-command AI drafts, suggested variables, per-command diffs, safety flags, and an option to ask AI to fix compilation errors. Redesigned hosting status checks, added Interactions Endpoint URL detection and clearing, added dashboard pull-to-refresh, and improved free-time countdowns.
+- Added modal functions `$addLabel[]`, `$addFileUpload[]`, `$addImageUpload[]`, `$addRadioGroup[]`, `$addRadioGroupOption[]`, `$addCheckboxGroup[]`, `$addCheckboxGroupOption[]`, `$addCheckbox[]`, and `$inputValues[]`.
+- Updated `$input[]`, `$addTextInput[]`, and `$addTextDisplay[]`, and enabled select functions inside modal labels.
+- Added premium custom-image functions `$saveUploadedImage[]`, `$customImageURL[]`, `$customImageExists[]`, `$customImageCount`, and `$deleteCustomImage[]`; updated `$customImage[]`.
+- Added `$addAttachment[]`, `$addFile[]`, and `$addSelectDefaultValue[]`; updated `$addButtonCV2[]` and `$addStringSelectOption[]`.
+- Added utility functions `$banCount[]`, `$botCount[]`, `$findGuild[]`, `$channelPerms[]`, `$cloneChannel[]`, `$addSticker[]`, `$deleteStickers[]`, `$deleteEmojis[]`, `$reactionCount[]`, `$emojisFromMessage[]`, and `$findNumbers[]`.
+- Improved modal validation and error messages.
+
+## December
+- Added 106 BDScript functions:
+  - Messages and polls: `$forwardMessage[]`, `$silent`, `$suppressEmbeds[]`, `$addMessageSticker[]`, `$getMessages[]`, `$pinnedMessages[]`, `$deleteMessages[]`, `$searchMessages[]`, `$newPoll[]`, `$addPollAnswer[]`, `$pollResult[]`, `$pollVoters[]`, `$endPoll[]`, and `$removeUserReaction[]`.
+  - Channels, forums, and threads: `$channelData[]`, `$modifyVoiceChannel[]`, `$deleteChannelPerms[]`, `$followChannel[]`, `$startForumPost[]`, `$forumTags[]`, `$addForumTag[]`, `$deleteForumTag[]`, `$setPostTags[]`, `$modifyForum[]`, `$joinThread[]`, `$leaveThread[]`, `$threadMembers[]`, `$activeThreads[]`, and `$archivedThreads[]`.
+  - Voice, stages, and soundboards: `$voiceChannelID`, `$voiceMembers[]`, `$voiceUserCount[]`, `$moveMember[]`, `$disconnectMember[]`, `$serverMute[]`, `$serverDeafen[]`, `$startStage[]`, `$endStage[]`, `$stageTopic[]`, `$inviteToSpeak[]`, `$setVoiceStatus[]`, `$soundboardSounds[]`, `$addSoundboardSound[]`, and `$deleteSoundboardSound[]`.
+  - Servers: `$serverData[]`, `$modifyServer[]`, `$auditLog[]`, `$pauseInvites[]`, `$pauseDMs[]`, `$pruneCount[]`, `$prune[]`, `$welcomeScreen[]`, `$modifyWelcomeScreen[]`, `$onboarding[]`, `$modifyOnboarding[]`, `$serverWidget[]`, `$integrations[]`, and `$deleteIntegration[]`.
+  - Members and roles: `$memberData[]`, `$userData[]`, `$searchMembers[]`, `$bulkBan[]`, `$setMemberFlags[]`, `$roleData[]`, `$setRolePosition[]`, `$roleIcon[]`, and `$roleGradient[]`.
+  - Emojis, stickers, invites, and webhooks: `$emojiData[]`, `$modifyEmoji[]`, `$appEmoji[]`, `$addAppEmoji[]`, `$deleteAppEmoji[]`, `$serverStickers[]`, `$stickerData[]`, `$modifySticker[]`, `$createInvite[]`, `$deleteInvite[]`, `$serverInvites[]`, `$channelInvites[]`, `$webhookModify[]`, `$channelWebhooks[]`, `$webhookEditMessage[]`, and `$webhookDeleteMessage[]`.
+  - Interactions, AutoMod, and events: `$interactionData[]`, `$followUp[]`, `$editFollowUp[]`, `$deleteFollowUp[]`, `$newAutoModRule[]`, `$addAutoModKeyword[]`, `$addAutoModAction[]`, `$autoModExempt[]`, `$createAutoModRule[]`, `$autoModRules[]`, `$deleteAutoModRule[]`, `$createEvent[]`, `$modifyEvent[]`, `$deleteEvent[]`, `$eventData[]`, `$eventUsers[]`, and `$serverEvents[]`.
+  - Bot and monetization: `$setBotStatus[]`, `$modifyBotMember[]`, `$hasEntitlement[]`, `$userEntitlements[]`, `$consumeEntitlement[]`, and `$skus[]`.
+- Expanded `$getMessage[]`, `$createChannel[]`, `$startThread[]`, `$banID[]`, `$webhookSend[]`, `$getReactions[]`, `$reactionCount[]`, and `$getInviteInfo[]`.
+- Added 28 math and utility functions: `$abs[]`, `$pow[]`, `$clamp[]`, `$average[]`, `$median[]`, `$truncate[]`, `$percentage[]`, `$sign[]`, `$abbreviateNumber[]`, `$toOrdinal[]`, `$progressBar[]`, `$formatDuration[]`, `$romanNumeral[]`, `$randomInt[]`, `$randomWeighted[]`, `$listSum[]`, `$jsonArraySum[]`, `$convertBase[]`, `$gcd[]`, `$lcm[]`, `$isPrime[]`, `$factorial[]`, `$bitwise[]`, `$logarithm[]`, `$sine[]`, `$cosine[]`, `$tangent[]`, and `$mathConstant[]`.
+- Improved `$sqrt[]`, `$calculate[]`, `$modulo[]`, `$numberSeparator[]`, and `$random[]`.
+- Added 32 event triggers: `$onMessageUpdate`, `$onBulkDelete`, `$onPinsUpdate`, `$onPollVote`, `$onPollVoteRemove`, `$onReactionAdd`, `$onReactionRemove`, `$onMemberUpdate`, `$onBoost`, `$onVoiceJoin`, `$onVoiceLeave`, `$onVoiceMove`, `$onVoiceUpdate`, `$onChannelCreate`, `$onChannelUpdate`, `$onChannelDelete`, `$onThreadCreate`, `$onThreadUpdate`, `$onThreadDelete`, `$onRoleCreate`, `$onRoleUpdate`, `$onRoleDelete`, `$onServerUpdate`, `$onInviteCreate`, `$onInviteDelete`, `$onBotJoin`, `$onBotLeave`, `$onAuditLog`, `$onAutoModAction`, `$onEventCreate`, `$onEventUpdate`, and `$onEventDelete`.
+- Added `$onInteractionPrefix[]` and `$triggerData[]`; `$onMemberUpdate` and `$onBoost` require the Server Members Intent.
+- Added 14 BDScript 2 Canvas functions: `$canvasCreate[]`, `$canvasAttach[]`, `$canvasRect[]`, `$canvasCircle[]`, `$canvasLine[]`, `$canvasProgressBar[]`, `$canvasGradient[]`, `$canvasImage[]`, `$canvasAvatar[]`, `$canvasEmoji[]`, `$canvasBlur[]`, `$canvasText[]`, `$canvasWrapText[]`, and `$canvasMeasureText[]`.
+- Added `$jsonKeys[]`, `$weekday[]`, `$calendarWeek[]`, `$parseDate[]`, `$startsWith[]`, `$endsWith[]`, `$reverseText[]`, `$hasAllRoles[]`, and `$hasAnyRole[]`.
+
 # 2025
 
 ## December
