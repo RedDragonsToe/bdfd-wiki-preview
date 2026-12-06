@@ -9,195 +9,211 @@
 # 2026
 
 ## December
-- Added 106 BDScript functions across messages and polls, channels and threads, voice and stages, servers, members and roles, emojis and webhooks, interactions, moderation, events, and monetization.
-- Expanded `$getMessage[]`, `$createChannel[]`, `$startThread[]`, `$banID[]`, `$webhookSend[]`, `$getReactions[]`, `$reactionCount[]`, and `$getInviteInfo[]`.
-- Added 28 math and utility functions, and improved `$sqrt[]`, `$calculate[]`, `$modulo[]`, `$numberSeparator[]`, and `$random[]`.
-- Added 32 event triggers, plus `$onInteractionPrefix[]` and `$triggerData[]`; `$onMemberUpdate` and `$onBoost` require the Server Members Intent.
-- Added 14 BDScript 2 Canvas functions and 9 functions for JSON, dates, text, and roles.
-
-<details class="changelog-disclosure"><summary><small>106 BDScript functions</small></summary>
-
-<details class="changelog-disclosure"><summary><small>Messages and polls (14)</small></summary>
-
-`$forwardMessage[]`, `$silent`, `$suppressEmbeds[]`, `$addMessageSticker[]`, `$getMessages[]`, `$pinnedMessages[]`, `$deleteMessages[]`, `$searchMessages[]`, `$newPoll[]`, `$addPollAnswer[]`, `$pollResult[]`, `$pollVoters[]`, `$endPoll[]`, and `$removeUserReaction[]`.
-
-</details>
-
-<details class="changelog-disclosure"><summary><small>Channels, forums, and threads (15)</small></summary>
-
-`$channelData[]`, `$modifyVoiceChannel[]`, `$deleteChannelPerms[]`, `$followChannel[]`, `$startForumPost[]`, `$forumTags[]`, `$addForumTag[]`, `$deleteForumTag[]`, `$setPostTags[]`, `$modifyForum[]`, `$joinThread[]`, `$leaveThread[]`, `$threadMembers[]`, `$activeThreads[]`, and `$archivedThreads[]`.
-
-</details>
-
-<details class="changelog-disclosure"><summary><small>Voice, stages, and soundboards (15)</small></summary>
-
-`$voiceChannelID`, `$voiceMembers[]`, `$voiceUserCount[]`, `$moveMember[]`, `$disconnectMember[]`, `$serverMute[]`, `$serverDeafen[]`, `$startStage[]`, `$endStage[]`, `$stageTopic[]`, `$inviteToSpeak[]`, `$setVoiceStatus[]`, `$soundboardSounds[]`, `$addSoundboardSound[]`, and `$deleteSoundboardSound[]`.
-
-</details>
-
-<details class="changelog-disclosure"><summary><small>Servers (14)</small></summary>
-
-`$serverData[]`, `$modifyServer[]`, `$auditLog[]`, `$pauseInvites[]`, `$pauseDMs[]`, `$pruneCount[]`, `$prune[]`, `$welcomeScreen[]`, `$modifyWelcomeScreen[]`, `$onboarding[]`, `$modifyOnboarding[]`, `$serverWidget[]`, `$integrations[]`, and `$deleteIntegration[]`.
-
-</details>
-
-<details class="changelog-disclosure"><summary><small>Members and roles (9)</small></summary>
-
-`$memberData[]`, `$userData[]`, `$searchMembers[]`, `$bulkBan[]`, `$setMemberFlags[]`, `$roleData[]`, `$setRolePosition[]`, `$roleIcon[]`, and `$roleGradient[]`.
-
-</details>
-
-<details class="changelog-disclosure"><summary><small>Emojis, stickers, invites, and webhooks (16)</small></summary>
-
-`$emojiData[]`, `$modifyEmoji[]`, `$appEmoji[]`, `$addAppEmoji[]`, `$deleteAppEmoji[]`, `$serverStickers[]`, `$stickerData[]`, `$modifySticker[]`, `$createInvite[]`, `$deleteInvite[]`, `$serverInvites[]`, `$channelInvites[]`, `$webhookModify[]`, `$channelWebhooks[]`, `$webhookEditMessage[]`, and `$webhookDeleteMessage[]`.
-
-</details>
-
-<details class="changelog-disclosure"><summary><small>Interactions, AutoMod, and events (17)</small></summary>
-
-`$interactionData[]`, `$followUp[]`, `$editFollowUp[]`, `$deleteFollowUp[]`, `$newAutoModRule[]`, `$addAutoModKeyword[]`, `$addAutoModAction[]`, `$autoModExempt[]`, `$createAutoModRule[]`, `$autoModRules[]`, `$deleteAutoModRule[]`, `$createEvent[]`, `$modifyEvent[]`, `$deleteEvent[]`, `$eventData[]`, `$eventUsers[]`, and `$serverEvents[]`.
-
-</details>
-
-<details class="changelog-disclosure"><summary><small>Bot and monetization (6)</small></summary>
-
-`$setBotStatus[]`, `$modifyBotMember[]`, `$hasEntitlement[]`, `$userEntitlements[]`, `$consumeEntitlement[]`, and `$skus[]`.
-
-</details>
-
-</details>
-
-<details class="changelog-disclosure"><summary><small>28 math and utility functions</small></summary>
-
-<details class="changelog-disclosure"><summary><small>Numbers (8)</small></summary>
-
-`$abs[]`, `$pow[]`, `$clamp[]`, `$average[]`, `$median[]`, `$truncate[]`, `$percentage[]`, and `$sign[]`.
-
-</details>
-
-<details class="changelog-disclosure"><summary><small>Display (5)</small></summary>
-
-`$abbreviateNumber[]`, `$toOrdinal[]`, `$progressBar[]`, `$formatDuration[]`, and `$romanNumeral[]`.
-
-</details>
-
-<details class="changelog-disclosure"><summary><small>Random (2)</small></summary>
-
-`$randomInt[]` and `$randomWeighted[]`.
-
-</details>
-
-<details class="changelog-disclosure"><summary><small>Lists (2)</small></summary>
-
-`$listSum[]` and `$jsonArraySum[]`.
-
-</details>
-
-<details class="changelog-disclosure"><summary><small>Advanced (11)</small></summary>
-
-`$convertBase[]`, `$gcd[]`, `$lcm[]`, `$isPrime[]`, `$factorial[]`, `$bitwise[]`, `$logarithm[]`, `$sine[]`, `$cosine[]`, `$tangent[]`, and `$mathConstant[]`.
-
-</details>
-
-</details>
-
-<details class="changelog-disclosure"><summary><small>32 event triggers</small></summary>
-
-<details class="changelog-disclosure"><summary><small>Messages (5)</small></summary>
-
-`$onMessageUpdate`, `$onBulkDelete`, `$onPinsUpdate`, `$onPollVote`, and `$onPollVoteRemove`.
-
-</details>
-
-<details class="changelog-disclosure"><summary><small>Premium reactions (2)</small></summary>
-
-`$onReactionAdd` and `$onReactionRemove`.
-
-</details>
-
-<details class="changelog-disclosure"><summary><small>Members (2)</small></summary>
-
-`$onMemberUpdate` and `$onBoost`.
-
-</details>
-
-<details class="changelog-disclosure"><summary><small>Voice (4)</small></summary>
-
-`$onVoiceJoin`, `$onVoiceLeave`, `$onVoiceMove`, and `$onVoiceUpdate`.
-
-</details>
-
-<details class="changelog-disclosure"><summary><small>Channels (3)</small></summary>
-
-`$onChannelCreate`, `$onChannelUpdate`, and `$onChannelDelete`.
-
-</details>
-
-<details class="changelog-disclosure"><summary><small>Threads and forum posts (3)</small></summary>
-
-`$onThreadCreate`, `$onThreadUpdate`, and `$onThreadDelete`.
-
-</details>
-
-<details class="changelog-disclosure"><summary><small>Roles (3)</small></summary>
-
-`$onRoleCreate`, `$onRoleUpdate`, and `$onRoleDelete`.
-
-</details>
-
-<details class="changelog-disclosure"><summary><small>Server and bot (5)</small></summary>
-
-`$onServerUpdate`, `$onInviteCreate`, `$onInviteDelete`, `$onBotJoin`, and `$onBotLeave`.
-
-</details>
-
-<details class="changelog-disclosure"><summary><small>Moderation (2)</small></summary>
-
-`$onAuditLog` and `$onAutoModAction`.
-
-</details>
-
-<details class="changelog-disclosure"><summary><small>Scheduled events (3)</small></summary>
-
-`$onEventCreate`, `$onEventUpdate`, and `$onEventDelete`.
-
-</details>
-
-</details>
-
-<details class="changelog-disclosure"><summary><small>14 BDScript 2 Canvas functions</small></summary>
-
-`$canvasCreate[]`, `$canvasAttach[]`, `$canvasRect[]`, `$canvasCircle[]`, `$canvasLine[]`, `$canvasProgressBar[]`, `$canvasGradient[]`, `$canvasImage[]`, `$canvasAvatar[]`, `$canvasEmoji[]`, `$canvasBlur[]`, `$canvasText[]`, `$canvasWrapText[]`, and `$canvasMeasureText[]`.
-
-</details>
-
-<details class="changelog-disclosure"><summary><small>9 JSON, date, text, and role functions</small></summary>
-
-<details class="changelog-disclosure"><summary><small>JSON (1)</small></summary>
-
-`$jsonKeys[]`.
-
-</details>
-
-<details class="changelog-disclosure"><summary><small>Dates (3)</small></summary>
-
-`$weekday[]`, `$calendarWeek[]`, and `$parseDate[]`.
-
-</details>
-
-<details class="changelog-disclosure"><summary><small>Text (3)</small></summary>
-
-`$startsWith[]`, `$endsWith[]`, and `$reverseText[]`.
-
-</details>
-
-<details class="changelog-disclosure"><summary><small>Roles (2)</small></summary>
-
-`$hasAllRoles[]` and `$hasAnyRole[]`.
-
-</details>
-
-</details>
+- Added `$forwardMessage[]`.
+- Added `$silent`.
+- Added `$suppressEmbeds[]`.
+- Added `$addMessageSticker[]`.
+- Added `$getMessages[]`.
+- Added `$pinnedMessages[]`.
+- Added `$deleteMessages[]`.
+- Added `$searchMessages[]`.
+- Added `$newPoll[]`.
+- Added `$addPollAnswer[]`.
+- Added `$pollResult[]`.
+- Added `$pollVoters[]`.
+- Added `$endPoll[]`.
+- Added `$removeUserReaction[]`.
+- Added `$channelData[]`.
+- Added `$modifyVoiceChannel[]`.
+- Added `$deleteChannelPerms[]`.
+- Added `$followChannel[]`.
+- Added `$startForumPost[]`.
+- Added `$forumTags[]`.
+- Added `$addForumTag[]`.
+- Added `$deleteForumTag[]`.
+- Added `$setPostTags[]`.
+- Added `$modifyForum[]`.
+- Added `$joinThread[]`.
+- Added `$leaveThread[]`.
+- Added `$threadMembers[]`.
+- Added `$activeThreads[]`.
+- Added `$archivedThreads[]`.
+- Added `$voiceChannelID`.
+- Added `$voiceMembers[]`.
+- Added `$voiceUserCount[]`.
+- Added `$moveMember[]`.
+- Added `$disconnectMember[]`.
+- Added `$serverMute[]`.
+- Added `$serverDeafen[]`.
+- Added `$startStage[]`.
+- Added `$endStage[]`.
+- Added `$stageTopic[]`.
+- Added `$inviteToSpeak[]`.
+- Added `$setVoiceStatus[]`.
+- Added `$soundboardSounds[]`.
+- Added `$addSoundboardSound[]`.
+- Added `$deleteSoundboardSound[]`.
+- Added `$serverData[]`.
+- Added `$modifyServer[]`.
+- Added `$auditLog[]`.
+- Added `$pauseInvites[]`.
+- Added `$pauseDMs[]`.
+- Added `$pruneCount[]`.
+- Added `$prune[]`.
+- Added `$welcomeScreen[]`.
+- Added `$modifyWelcomeScreen[]`.
+- Added `$onboarding[]`.
+- Added `$modifyOnboarding[]`.
+- Added `$serverWidget[]`.
+- Added `$integrations[]`.
+- Added `$deleteIntegration[]`.
+- Added `$memberData[]`.
+- Added `$userData[]`.
+- Added `$searchMembers[]`.
+- Added `$bulkBan[]`.
+- Added `$setMemberFlags[]`.
+- Added `$roleData[]`.
+- Added `$setRolePosition[]`.
+- Added `$roleIcon[]`.
+- Added `$roleGradient[]`.
+- Added `$emojiData[]`.
+- Added `$modifyEmoji[]`.
+- Added `$appEmoji[]`.
+- Added `$addAppEmoji[]`.
+- Added `$deleteAppEmoji[]`.
+- Added `$serverStickers[]`.
+- Added `$stickerData[]`.
+- Added `$modifySticker[]`.
+- Added `$createInvite[]`.
+- Added `$deleteInvite[]`.
+- Added `$serverInvites[]`.
+- Added `$channelInvites[]`.
+- Added `$webhookModify[]`.
+- Added `$channelWebhooks[]`.
+- Added `$webhookEditMessage[]`.
+- Added `$webhookDeleteMessage[]`.
+- Added `$interactionData[]`.
+- Added `$followUp[]`.
+- Added `$editFollowUp[]`.
+- Added `$deleteFollowUp[]`.
+- Added `$newAutoModRule[]`.
+- Added `$addAutoModKeyword[]`.
+- Added `$addAutoModAction[]`.
+- Added `$autoModExempt[]`.
+- Added `$createAutoModRule[]`.
+- Added `$autoModRules[]`.
+- Added `$deleteAutoModRule[]`.
+- Added `$createEvent[]`.
+- Added `$modifyEvent[]`.
+- Added `$deleteEvent[]`.
+- Added `$eventData[]`.
+- Added `$eventUsers[]`.
+- Added `$serverEvents[]`.
+- Added `$setBotStatus[]`.
+- Added `$modifyBotMember[]`.
+- Added `$hasEntitlement[]`.
+- Added `$userEntitlements[]`.
+- Added `$consumeEntitlement[]`.
+- Added `$skus[]`.
+- Updated `$getMessage[]`.
+- Updated `$createChannel[]`.
+- Updated `$startThread[]`.
+- Updated `$banID[]`.
+- Updated `$webhookSend[]`.
+- Updated `$getReactions[]`.
+- Updated `$reactionCount[]`.
+- Updated `$getInviteInfo[]`.
+- Added `$abs[]`.
+- Added `$pow[]`.
+- Added `$clamp[]`.
+- Added `$average[]`.
+- Added `$median[]`.
+- Added `$truncate[]`.
+- Added `$percentage[]`.
+- Added `$sign[]`.
+- Added `$abbreviateNumber[]`.
+- Added `$toOrdinal[]`.
+- Added `$progressBar[]`.
+- Added `$formatDuration[]`.
+- Added `$romanNumeral[]`.
+- Added `$randomInt[]`.
+- Added `$randomWeighted[]`.
+- Added `$listSum[]`.
+- Added `$jsonArraySum[]`.
+- Added `$convertBase[]`.
+- Added `$gcd[]`.
+- Added `$lcm[]`.
+- Added `$isPrime[]`.
+- Added `$factorial[]`.
+- Added `$bitwise[]`.
+- Added `$logarithm[]`.
+- Added `$sine[]`.
+- Added `$cosine[]`.
+- Added `$tangent[]`.
+- Added `$mathConstant[]`.
+- Improved `$sqrt[]`.
+- Improved `$calculate[]`.
+- Improved `$modulo[]`.
+- Improved `$numberSeparator[]`.
+- Improved `$random[]`.
+- Added `$onMessageUpdate`.
+- Added `$onBulkDelete`.
+- Added `$onPinsUpdate`.
+- Added `$onPollVote`.
+- Added `$onPollVoteRemove`.
+- Added `$onReactionAdd`.
+- Added `$onReactionRemove`.
+- Added `$onMemberUpdate`.
+- Added `$onBoost`.
+- Added `$onVoiceJoin`.
+- Added `$onVoiceLeave`.
+- Added `$onVoiceMove`.
+- Added `$onVoiceUpdate`.
+- Added `$onChannelCreate`.
+- Added `$onChannelUpdate`.
+- Added `$onChannelDelete`.
+- Added `$onThreadCreate`.
+- Added `$onThreadUpdate`.
+- Added `$onThreadDelete`.
+- Added `$onRoleCreate`.
+- Added `$onRoleUpdate`.
+- Added `$onRoleDelete`.
+- Added `$onServerUpdate`.
+- Added `$onInviteCreate`.
+- Added `$onInviteDelete`.
+- Added `$onBotJoin`.
+- Added `$onBotLeave`.
+- Added `$onAuditLog`.
+- Added `$onAutoModAction`.
+- Added `$onEventCreate`.
+- Added `$onEventUpdate`.
+- Added `$onEventDelete`.
+- Added `$onInteractionPrefix[]`.
+- Added `$triggerData[]`.
+- `$onMemberUpdate` and `$onBoost` require the Server Members Intent.
+- Added `$canvasCreate[]`.
+- Added `$canvasAttach[]`.
+- Added `$canvasRect[]`.
+- Added `$canvasCircle[]`.
+- Added `$canvasLine[]`.
+- Added `$canvasProgressBar[]`.
+- Added `$canvasGradient[]`.
+- Added `$canvasImage[]`.
+- Added `$canvasAvatar[]`.
+- Added `$canvasEmoji[]`.
+- Added `$canvasBlur[]`.
+- Added `$canvasText[]`.
+- Added `$canvasWrapText[]`.
+- Added `$canvasMeasureText[]`.
+- Added `$jsonKeys[]`.
+- Added `$weekday[]`.
+- Added `$calendarWeek[]`.
+- Added `$parseDate[]`.
+- Added `$startsWith[]`.
+- Added `$endsWith[]`.
+- Added `$reverseText[]`.
+- Added `$hasAllRoles[]`.
+- Added `$hasAnyRoles[]`.
 
 <details><summary>Previous Updates</summary>
 
