@@ -453,58 +453,39 @@ Added Components V2 functions:
 # 2025
 
 ## December
-
 - Added "Sign out other sessions" button
 - Smoother animations in the app
-- Redesigned Premium Points shop
+- Redesigned Premium Points shop 
 - A lot of app bug fixes
 - HTTP Timeout Limit: 5s > 35s
+- Fixed `$ceil[]`
+- Fixed `$floor[]`
+- Fixed `$getLeaderboardPosition[]`
 - AI Quota: 5000 > 10000
 - Log Quota: 1500 > 3000
 - Updated BDFD App icon for Android
 
-<details class="changelog-disclosure">
-<summary><span class="changelog-title">BDScript functions</span><span class="changelog-count">3</span></summary>
-
-- Fixed `$ceil[]`
-- Fixed `$floor[]`
-- Fixed `$getLeaderboardPosition[]`
-</details>
-
 <details><summary>Previous Updates</summary>
 
 ## November
-
-- Major improvements to hosting infrastructure
+- Major improvements to hosting infrastructure 
 - Reworked bot status preview
 - HTTP Timeout Limit: 15s > 5s
 
 ## October
-
 - Added setting to disable code highlighting in the command editor
 
 ## September
-
 - Updated BDFD App icon for iOS 26
 - Reworked bot list
 
 ## July
-
-<details class="changelog-disclosure">
-<summary><span class="changelog-title">BDScript functions</span><span class="changelog-count">1</span></summary>
-
 - BDScript bug fixes
-</details>
 
 ## February
-
 - Fixed app crashing during premium points purchases
 
 ## January
-
-<details class="changelog-disclosure">
-<summary><span class="changelog-title">BDScript functions</span><span class="changelog-count">24</span></summary>
-
 - Added `$afkChannelID`
 - Added `$afkTimeout[]`
 - Added `$boostLevel`
@@ -529,17 +510,12 @@ Added Components V2 functions:
 - Added `$threadMessageCount`
 - Added `$threadUserCount`
 - Added `$voiceUserLimit[]`
-</details>
 
 </details>
 
 # 2024
-
+   
 ## August
-
-<details class="changelog-disclosure">
-<summary><span class="changelog-title">BDScript functions</span><span class="changelog-count">7</span></summary>
-
 - Added `$log[]`
 - Added `$logQuota`
 - Added `$suppressErrorLogging`
@@ -547,48 +523,27 @@ Added Components V2 functions:
 - Added `$floor[]`
 - Added `$sqrt[]`
 - Added `$isInteger[]`
-</details>
 
 <details><summary>Previous Updates</summary>
 
 ## July
-
-<details class="changelog-disclosure">
-<summary><span class="changelog-title">BDScript functions</span><span class="changelog-count">3</span></summary>
-
 - Added `$setUserRoles[]`
 - Added `$getLeaderboardPosition[]`
 - Added `$isBooster[]`
-</details>
 
 ## June
-
-<details class="changelog-disclosure">
-<summary><span class="changelog-title">BDScript functions</span><span class="changelog-count">2</span></summary>
-
 - Added `$ai[]`
 - Added `$aiQuota`
-</details>
 
 ## March
-
 - Fixed the bot sometimes duplicating its answer
-
-<details class="changelog-disclosure">
-<summary><span class="changelog-title">BDScript functions</span><span class="changelog-count">1</span></summary>
-
 - Fixed `$onlyForIDs[]` not working correctly on big nodes
-</details>
 
 </details>
 
 # 2023
 
 ## June
-
-<details class="changelog-disclosure">
-<summary><span class="changelog-title">BDScript functions</span><span class="changelog-count">13</span></summary>
-
 - Fixed custom images not always being displayed
 - Allowed for empty string values in `$jsonSetString[]`
 - Added `$jsonArraySort[]`
@@ -602,57 +557,31 @@ Added Components V2 functions:
 - Added `$displayName[]`
 - Added `$userBadges[]`
 - Added `$userBannerColor[]`
-</details>
 
 <details><summary>Previous Updates</summary>
 
 ## May
-
-<details class="changelog-disclosure">
-<summary><span class="changelog-title">BDScript functions</span><span class="changelog-count">1</span></summary>
-
 - Fixed `$min[]` and `$max[]` not working with floats
-</details>
 
 ## April
-
 - Fixed caching timeout information
 
 ## March
-
-<details class="changelog-disclosure">
-<summary><span class="changelog-title">Callbacks</span><span class="changelog-count">1</span></summary>
-
 - Fixed callbacks not always getting detected
-</details>
-
-<details class="changelog-disclosure">
-<summary><span class="changelog-title">BDScript functions</span><span class="changelog-count">5</span></summary>
-
 - Fixed JSON functions inability to correctly return an object
 - Fixed `$jsonArrayPop[]` and `$jsonArrayShift[]` only working once on an array
 - Fixed a bug where `$jsonArrayPop[]` and `$jsonArrayShift[]` would stop execution when trying to operate on an empty array
 - Fixed `$round[]` adding trailing zeros
 - Added `$removeAllComponents`
-</details>
 
 ## February
-
-<details class="changelog-disclosure">
-<summary><span class="changelog-title">BDScript functions</span><span class="changelog-count">5</span></summary>
-
 - Fixed caching issues for leaderboards
 - Added `$jsonArrayShift[]`
 - Added `$jsonArrayUnshift[]`
 - Added `$jsonArrayPop[]`
 - Added `$jsonJoinArray[]`
-</details>
 
 ## January
-
-<details class="changelog-disclosure">
-<summary><span class="changelog-title">BDScript functions</span><span class="changelog-count">25</span></summary>
-
 - Added `$jsonParse[]`
 - Added `$jsonClear`
 - Added `$jsonStringify`
@@ -678,32 +607,22 @@ Added Components V2 functions:
 - Fixed `$addTextInput[]` not working with empty values
 - Added `$jsonSetString[]`
 - Added `$jsonArrayIndex[]`
-</details>
 
 </details>
 
 # 2022
 
 ## December
-
-<details class="changelog-disclosure">
-<summary><span class="changelog-title">BDScript functions</span><span class="changelog-count">6</span></summary>
-
 - Added limit on input numbers to 2<sup>128</sup> on the basic math functions
 - Fixed BDScript 2 having problems with handling unicode characters
 - Fixed `$stop` causing undefined behaviour
 - Added `$getBanReason[]`
 - Fixed caching issues for the text splitting functions
 - Fixed issues with custom images
-</details>
 
 <details><summary>Previous Updates</summary>
 
 ## November
-
-<details class="changelog-disclosure">
-<summary><span class="changelog-title">BDScript functions</span><span class="changelog-count">9</span></summary>
-
 - Deprecated `$userJoinedDiscord[]` in favor of `$creationDate[]`
 - Added `Format` argument to `$creationDate[]`
 - Added `$editSplitText[]`
@@ -713,13 +632,8 @@ Added Components V2 functions:
 - Added `$resetChannelVar[]`
 - Added `channel` option to `$variablesCount[]`
 - Fixed BDScript 2's escaping not working in some cases
-</details>
 
 ## October
-
-<details class="changelog-disclosure">
-<summary><span class="changelog-title">BDScript functions</span><span class="changelog-count">17</span></summary>
-
 - Added `$publishMessage[]`
 - Made `$useChannel[]` work with message components
 - Added `$channelPosition[]`
@@ -736,49 +650,33 @@ Added Components V2 functions:
 - Added `$httpGetHeader[]`
 - Added `$botOwnerID`
 - Added `$repliedMessageID`
-- Added `$parentID`
-</details>
-
 - Fixed the guild list fetching issue
+- Added `$parentID`
 
 ## September
-
-<details class="changelog-disclosure">
-<summary><span class="changelog-title">BDScript functions</span><span class="changelog-count">9</span></summary>
-
 - Added `channelID` field to `$awaitFunc[]`
 - Added `$trimContent`
+- Fixed fetching guilds not always working in the app
 - Added `$slashID`
+- Fixed slash command reordering
+- Added intent autodetection 
 - Added `globaluser` option to `$variablesCount[]`
 - Added support for big numbers in the math functions
+- Added new text tutorial
 - Fixed `$checkUserPerms[]` ignoring channel permissions
 - Fixed `$addReactions[]` not working on slash commands
 - Fixed `Ticket number` argument not working in `$newTicket[]`
 - Fixed `$httpAddHeader[]`
-</details>
-
-- Fixed fetching guilds not always working in the app
-- Fixed slash command reordering
-- Added intent autodetection
-- Added new text tutorial
+- Fixed some callbacks not being detected as callbacks
 - Fixed attachments not working in slash commands
 
-<details class="changelog-disclosure">
-<summary><span class="changelog-title">Callbacks</span><span class="changelog-count">1</span></summary>
-
-- Fixed some callbacks not being detected as callbacks
-</details>
-
 ## August
-
-<details class="changelog-disclosure">
-<summary><span class="changelog-title">BDScript functions</span><span class="changelog-count">12</span></summary>
-
 - Added `$scriptLanguage`
 - Fixed `$stop` breaking `$if[]`
 - Renamed `$customImage[]` argument to `Custom image tag`
 - Added `$hypesquad[]`
 - Added `$dmChannelID[]`
+- Fixed the app's max choices limit
 - Fixed `$registerGuildCommands[]` removing previously registered commands
 - Fixed `$reply` not working in DMs
 - Made it possible to return milliseconds and nanoseconds in `$getTimestamp[]`
@@ -786,92 +684,53 @@ Added Components V2 functions:
 - Fixed `$url[]` returning an error when no input was provided
 - Added `$userServerAvatar[]`
 - Fixed `$cropText[]` not supporting unicode
-</details>
-
-- Fixed the app's max choices limit
 - Not putting required slash command options on top no longer breaks the commands
 
 ## July
-
 - Added hex to the color picker
-- App now sends notification when bot hosting is expired
-- Fixed verification of slash command names
-
-<details class="changelog-disclosure">
-<summary><span class="changelog-title">BDScript functions</span><span class="changelog-count">5</span></summary>
-
 - Fixed `$executionTime` not working inside embed fields
+- App now sends notification when bot hosting is expired
 - Added `$sendNotification[]` for premium bots
 - Made it possible to use only one option in a select menu
 - Fixed `$editChannelPerms[]`
+- Fixed verification of slash command names
 - Fixed `$sort` not working with `-1` as return amount
-</details>
 
 ## June
-
-<details class="changelog-disclosure">
-<summary><span class="changelog-title">BDScript functions</span><span class="changelog-count">4</span></summary>
-
 - Fixed `$onlyBotChannelPerms[]`
 - Fixed description verification in `$addSelectMenuOption[]` and `$editSelectMenuOption[]`
 - Updated limits of select menu options
 - Fixed updating components which are refering to `$messageID`
-</details>
 
 ## May
-
 - Fixed token issues
 - Fixed disappearing slash command options
+- `AllowedMentions` field is now used in `$channelSendMessage[]`, `$sendEmbedMessage[]` and `$sendMessage[]`
 - Fixed black screen after bot creation
 - Fixed in-app tutorial
-
-<details class="changelog-disclosure">
-<summary><span class="changelog-title">BDScript functions</span><span class="changelog-count">5</span></summary>
-
-- `AllowedMentions` field is now used in `$channelSendMessage[]`, `$sendEmbedMessage[]` and `$sendMessage[]`
 - Fixed escaping response in interactions
 - Fixed cooldown error messages
 - Fixed empty values in variables not getting saved
 - Fixed userID being ignored when guildID is passed to `$getUserVar[]`
-</details>
 
 ## April
-
-<details class="changelog-disclosure">
-<summary><span class="changelog-title">BDScript functions</span><span class="changelog-count">1</span></summary>
-
 - Added `"return ID of the ticket message"` argument to `$newTicket[]`
-</details>
-
 - Fixed disappearing slash commands from the app's state
 
 ## March
-
-<details class="changelog-disclosure">
-<summary><span class="changelog-title">BDScript functions</span><span class="changelog-count">5</span></summary>
-
 - Added `$toTitleCase[]`
+- Fixed invite permission calculator
 - Fixed `$suppressErrors[]` and `$embedSuppressErrors[]` getting ignored by components errors
 - Fixed updating some components
 - Added `$registerGuildCommands[]`
 - Added `$unregisterGuildCommands[]`
-</details>
-
-- Fixed invite permission calculator
-
-<details class="changelog-disclosure">
-<summary><span class="changelog-title">Callbacks</span><span class="changelog-count">1</span></summary>
-
 - Added `/callback_list`, `/callback_tag_list`, and `/callback/:callback_tag` endpoints to public BDFD API
-</details>
 
 ## February
-
-<details class="changelog-disclosure">
-<summary><span class="changelog-title">BDScript functions</span><span class="changelog-count">11</span></summary>
-
 - `$httpResult[]` can return JSON now
 - Fixed `$httpResult[]` not working with multiple requests
+- Saving a command in the webapp no longer restarts the bots
+- Optimized slash commands resynchronization
 - Fixed custom images not working after saving a command
 - Made it possible to escape `\` by using `\\`
 - Removed user permission check for `$ban[]`, `$banID[]`, `$unban[]` and `$unbanID[]`
@@ -881,87 +740,59 @@ Added Components V2 functions:
 - Deprecated `$channelIDFromName[]`, use `$channelID[]` instead
 - Added `$onlyForCategories[]`
 - Fixed `$modifyChannelPerms[]` ignoring last permission
-</details>
-
-- Saving a command in the webapp no longer restarts the bots
-- Optimized slash commands resynchronization
-
-<details class="changelog-disclosure">
-<summary><span class="changelog-title">Callbacks</span><span class="changelog-count">4</span></summary>
-
 - Added `$onAutoComplete[]` callback
 - Added `$autoCompleteOptionName`
 - Added `$autoCompleteOptionValue`
 - Added `$appendOptionSuggestion[]`
-</details>
 
 ## January
-
-<details class="changelog-disclosure">
-<summary><span class="changelog-title">BDScript functions</span><span class="changelog-count">9</span></summary>
-
 - Added `$unescape[]`
 - Added a neutral permission (`/<perm>`) to `$modifyChannelPerms[]`
+- Added stop bot button in the app
+- Added restart bot button in the app
 - Added `$editChannelPerms[]` (replacement for the deprecated `$modifyChannelPerms[]`)
 - Added `$roleGrant[]` (replacement for the deprecated `$giveRole[]` and `$takeRole[]`)
 - Fixed component functions inside `$async[]` scope
 - Increased the limit of http functions in one command to `5`
 - Fixed `$userPerms[]`
 - Fixed some bugs regarding math commands
-- Added `$serverDescription[]`
-</details>
-
-- Added stop bot button in the app
-- Added restart bot button in the app
 - Added public BDFD API
+- Added `$serverDescription[]`
 
 </details>
 
 # 2021
 
 ## December
-
 - Saving a command no longer causes the bot to restart
-- Fixed the issue with some bots not starting with invalid intents enabled
-- Fixed the role cache
-- Slash command's option description is now required
-- Added sharding
-- Improved interaction handling
-- Fixed getting invites
-- Added debug information inside the app for translators
-- Added missing permissions
-- Fixed unintentional server restarts
-
-<details class="changelog-disclosure">
-<summary><span class="changelog-title">BDScript functions</span><span class="changelog-count">9</span></summary>
-
 - Fixed `$noMentionMessage[]` in BDScript 2
 - Added `$timeout[]` and `$untimeout[]`
 - `$mute[]` and `$unmute[]` has been marked as deprecated
 - Added `guildID` argument to `$getUserVar[]` and `$setUserVar[]`
+- Fixed the issue with some bots not starting with invalid intents enabled
+- Fixed the role cache
+- Slash command's option description is now required
 - Added `$shardID[]`
+- Added sharding
+- Improved interaction handling
+- Added `$defer`
+- Fixed getting invites
+- Added debug information inside the app for translators
 - Fixed `$serverNames`
 - Added `%` *(modulo)* to `$calculate[]`
 - Fixed removing custom images
+- Added missing permissions
+- Fixed unintentional server restarts
 - The last argument in `$replaceText[]` is now optional
-</details>
-
-<details class="changelog-disclosure">
-<summary><span class="changelog-title">Callbacks</span><span class="changelog-count">1</span></summary>
-
-- Added `$defer`
-</details>
 
 <details><summary>Previous Updates</summary>
 
 ## November
-
-<details class="changelog-disclosure">
-<summary><span class="changelog-title">BDScript functions</span><span class="changelog-count">13</span></summary>
-
 - Added `$reply[]`
 - Added `$trimSpace[]`
 - Added `$url[]`
+- Upgraded the database
+- Sped up the node starting time
 - Added `$botCommands[]`
 - Added `$unpinMessage[]`
 - Added `$pinMessage[]`
@@ -972,16 +803,8 @@ Added Components V2 functions:
 - `$random[]` now can use decimals
 - Added `$'randomChannelID` (BDScript Unstable only)
 - Fixed `$textSplit[]` removing space
-</details>
-
-- Upgraded the database
-- Sped up the node starting time
 
 ## October
-
-<details class="changelog-disclosure">
-<summary><span class="changelog-title">BDScript functions</span><span class="changelog-count">13</span></summary>
-
 - Added `$deleteMessage[]`
 - Added `$hostingExpireTime[]`
 - Added timestamp option to `$premiumExpireTime`
@@ -989,26 +812,19 @@ Added Components V2 functions:
 - Fixed `image` parameter in `$sendEmbedMessage[]` and `$webhookSend[]`
 - Fixed caching issue for `$serverIcon`
 - Made it possible to use empty labels in the buttons
+- New UI
+- Added search bar in the variables section
+- Made it possible to use `https://youtu.be/` URL in the streaming statuses
 - Added `$getTextSplitIndex[]`
 - Added `$serverChannelExists[]`
 - Fixed `$changeUsername[]` and `$changeUsernameWithID[]` not working on the current bot
 - Made `$ephemeral` work with the buttons
 - Fixed global variables not getting saved
 - Fixed `$deletecommand` not getting catched by `$try` block
-</details>
-
-- New UI
-- Added search bar in the variables section
-- Made it possible to use `https://youtu.be/` URL in the streaming statuses
 - Made it possible to open function's wiki article from the functions list
 
 ## September
-
 - Updated ToS
-
-<details class="changelog-disclosure">
-<summary><span class="changelog-title">BDScript functions</span><span class="changelog-count">11</span></summary>
-
 - Fixed `$executionTime` not working in embeds
 - Added `$botNode`
 - Added `$isBanned[]`
@@ -1020,13 +836,8 @@ Added Components V2 functions:
 - Added `$userPerms[]`
 - Added `$serverNames[]`
 - Improved variables lookup time
-</details>
 
 ## August
-
-<details class="changelog-disclosure">
-<summary><span class="changelog-title">BDScript functions</span><span class="changelog-count">27</span></summary>
-
 - Added `$webhookTitle[]`
 - Added `$webhookDescription[]`
 - Added `$webhookFooter[]`
@@ -1037,6 +848,7 @@ Added Components V2 functions:
 - Removed permission check from `$deleteChannelsByName[]`
 - Removed permission check from `$deleteChannels[]`
 - Removed permission check from `$createChannel[]`
+- Fixed the issue with bots not working in threads
 - Added `$startThread[]`
 - Added `$webhookColor[]`
 - Fixed optional field in `$getServerVar[]`
@@ -1044,6 +856,10 @@ Added Components V2 functions:
 - Added `$webhookDelete[]`
 - Added `$webhookSend[]`
 - Removed permission check from `$modifyChannelPerms[]`
+- Made it possible to use multiple `$onInteraction[]`s
+- Added `$onInteraction` callback (without `[]`)
+- Added `$customID`
+- Made it possible to use different scripting languages in callbacks
 - Added `$editThread[]`
 - Added `$threadAddMember[]`
 - Added `$threadRemoveMember[]`
@@ -1054,25 +870,9 @@ Added Components V2 functions:
 - Fixed and optimised `$setVar[]`
 - Added `$sendEmbedMessage[]`
 - Fixed condition parsing in `$if[]` for the normal BDScript and BDScript Unstable (BDScript 2 didn't have any issues)
-</details>
-
-- Fixed the issue with bots not working in threads
 - Made command saving faster
 
-<details class="changelog-disclosure">
-<summary><span class="changelog-title">Callbacks</span><span class="changelog-count">4</span></summary>
-
-- Made it possible to use multiple `$onInteraction[]`s
-- Added `$onInteraction` callback (without `[]`)
-- Added `$customID`
-- Made it possible to use different scripting languages in callbacks
-</details>
-
 ## July
-
-<details class="changelog-disclosure">
-<summary><span class="changelog-title">BDScript functions</span><span class="changelog-count">29</span></summary>
-
 - Added `$getTimestamp`
 - Added support for decimals in the math functions
 - Added `$newSelectMenu[]`
@@ -1102,13 +902,8 @@ Added Components V2 functions:
 - Added `$allowUserMentions[]`
 - Added `$guildExists[]`
 - Fixed `$serverVerificationLvl`
-</details>
 
 ## June
-
-<details class="changelog-disclosure">
-<summary><span class="changelog-title">BDScript functions</span><span class="changelog-count">22</span></summary>
-
 - Fixed `$sendMessage[]` not working in normal BDScript
 - Fixed `$checkUserPerms[]`
 - Added BDScript 2 script language
@@ -1118,6 +913,7 @@ Added Components V2 functions:
    - `$optOff[]`
    - `$stop[]`
    - `$var[]`
+- Added customizable code highlighting
 - Fixed `$lowestRole` and `$highestRole`
 - Added `$isBoolean[]`
 - Made it possible to add 5 buttons per row
@@ -1136,53 +932,30 @@ Added Components V2 functions:
 - Added support for multiple embeds
 - Added `$httpAddHeader[]`
 - Added `$httpRemoveHeader[]`
-</details>
-
-- Added customizable code highlighting
 
 ## May
-
-<details class="changelog-disclosure">
-<summary><span class="changelog-title">Callbacks</span><span class="changelog-count">2</span></summary>
-
 - Fixed a bug which allowed executing certain types of callbacks as normal commands
-- Added `$onInteraction[]` callback
-</details>
-
 - Fixed member caching issue
 - Fixed caching bots
 - Fixed changing tokens in the webapp
-- Fixed some issues with slash commands
-
-<details class="changelog-disclosure">
-<summary><span class="changelog-title">BDScript functions</span><span class="changelog-count">5</span></summary>
-
 - Fixed `$isUserDMEnabled[]`
 - Added `$addButton[]`
 - Added `$editButton[]`
 - Added `$removeButtons` and `$removeButtons[]`
+- Added `$onInteraction[]` callback
+- Fixed some issues with slash commands
 - Added `$c[]`
-</details>
 
 ## April
-
-<details class="changelog-disclosure">
-<summary><span class="changelog-title">BDScript functions</span><span class="changelog-count">3</span></summary>
-
 - Added `$httpGet[]`, `$httpPost[]`, `$httpPut[]`, `$httpDelete[]` and `$httpPatch[]`
+- Improved overall caching
 - Added `$httpResult[]`
 - Made command execution faster
-</details>
-
-- Improved overall caching
 
 ## March
-
-<details class="changelog-disclosure">
-<summary><span class="changelog-title">BDScript functions</span><span class="changelog-count">16</span></summary>
-
 - Added `$cropText[]`
 - Added `userID` field to `$awaitFunc[]`
+- Fixed removing normal commands and slash commands
 - Added `$removeLinks[]`
 - Made returning authorID optional in `$findUser[]`
 - Added `$slowmode[]`
@@ -1191,6 +964,7 @@ Added Components V2 functions:
 - Fixed setting NSFW in `$modifyChannel[]`
 - Fixed `$userJoined[]` and `$userJoinedDiscord[]`
 - Added `$editMessage[]`
+- Fixed caching for new members.
 - Added `$slashCommandsCount`
 - Added `$botID`
 - Added more permissions:
@@ -1200,99 +974,65 @@ Added Components V2 functions:
    - `EmbedLinks`
    - `ExternalEmojis`
 - Added `$serverCooldown[]`
+- Fixed an issue with not expiring app bans
 - Fixed some issues with `[` and `]`
 - Fixed problems with slash commands and cooldowns
-</details>
-
-- Fixed removing normal commands and slash commands
-- Fixed caching for new members.
-- Fixed an issue with not expiring app bans
 
 ## February
-
-<details class="changelog-disclosure">
-<summary><span class="changelog-title">BDScript functions</span><span class="changelog-count">7</span></summary>
-
 - Added `$sendMessage[]`
 - Added `$reply`
+- Added slash commands
 - Fixed mentions in `$findChannel[]`
 - Improved performance in the command interpreter
+- Optimized reaction handlers
 - Added `$isSlash`
 - Added new optional field to `$message[]`
 - Fixed semicolons in `$channelSendMessage[]`
-</details>
-
-- Added slash commands
-- Optimized reaction handlers
 
 ## January
-
 - Fixed a problem with statuses not showing up
 - Fixed an issue with mentions not working
 - Fixed loading bots from database
-- Fixed issues with streaming status
-
-<details class="changelog-disclosure">
-<summary><span class="changelog-title">BDScript functions</span><span class="changelog-count">8</span></summary>
-
 - Increased duration to 40 minutes for `$deleteIn[]`, `$editIn[]`, `$editEmbedIn[]`, `$replyIn[]`
 - Added if statements (`$if[]`, `$else`, `$endif`)
 - GuildID is now returned instead of `everyone` in `$lowestRole[]` and `$highestRole[]`
 - Space commands have been removed (you can still use `$alwaysReply`)
 - Added `$channelTopic[]`
-- Fixed the issue with tags/discriminators not working for `$userID[]` and `$findUser[]`
+- Fixed issues with streaming status
+- Fixed the issue with tags/discriminators not working for `$userID[]` and `$findUser[]` 
 - Added `$findChannel[]` and `$channelExists[]`
 - Added `$userJoined[]` and `$userJoinedDiscord[]`
-</details>
 
 </details>
 
 # 2020
 
 ## December
-
-<details class="changelog-disclosure">
-<summary><span class="changelog-title">BDScript functions</span><span class="changelog-count">6</span></summary>
-
 - Timezones in `$time[]` has been fixed
+- Updated Discord API version
+- Added Competing presence
 - Added `$botLeave[]`
 - Fix for `$getLeaderboardValue[]`
 - Added `userID` option to `$resetUserVar`
 - Added `serverID` option to `$serverOwner`
 - Added `$premiumExpireTime`
-</details>
-
-- Updated Discord API version
-- Added Competing presence
 
 <details><summary>Previous Updates</summary>
 
 ## November
-
 - Fixed disappearing bot status
-- Improved caching
-- Awaited commands are now available for everyone
-- Fixed problems with DMs
-
-<details class="changelog-disclosure">
-<summary><span class="changelog-title">BDScript functions</span><span class="changelog-count">5</span></summary>
-
 - Fixed `$serverCount` in bot status
-- Functions that require privileged intents are now marked accordingly
+- Improved caching
+- Functions that require privileged intents are now marked accordingly 
 - Added `$getLeaderboardValue[]`
 - Added `$awaitReactions[]`
+- Awaited commands are now available for everyone
 - Added awaited reactions
-</details>
+- Fixed problems with DMs
 
 ## October
-
 - Optimized memory usage
 - Added member and presence intents
-- Fixed reconnecting bots to gateway
-
-<details class="changelog-disclosure">
-<summary><span class="changelog-title">BDScript functions</span><span class="changelog-count">9</span></summary>
-
 - Added `$editEmbedIn[]`
 - Added `serverID` field to server variables
 - Allowed using awaited functions in awaited commands
@@ -1302,31 +1042,20 @@ Added Components V2 functions:
 - Added `$usedEmoji`
 - `$deletecommand` sends an error now
 - Fixed `$serverVerificationLvl` not working on very high verification servers
-</details>
+- Fixed reconnecting bots to gateway
 
 ## September
-
-<details class="changelog-disclosure">
-<summary><span class="changelog-title">BDScript functions</span><span class="changelog-count">4</span></summary>
-
 - Added `$ignoreTriggerCase` for premium bots
+- Fixed caching guilds
 - `$findUser[]` & `$findRole[]` are no longer case sensitive
 - `$findUser[]` returns authorID if no user found
-- Fixed weird brackets in embeds
-</details>
-
-- Fixed caching guilds
 - Added awaited commands for premium bots
+- Fixed weird brackets in embeds
 - Added trigger list in the app
 
 ## August
-
 - Migrated to the new infrastructure (new database and API)
 - Premium released
-
-<details class="changelog-disclosure">
-<summary><span class="changelog-title">BDScript functions</span><span class="changelog-count">8</span></summary>
-
 - Fixed `$isMentionable[]`
 - Fixed `$isHoisted[]`
 - Added `$removeSplitTextElement[]`
@@ -1335,77 +1064,41 @@ Added Components V2 functions:
 - Added `$findUser[]`
 - Added `$findRole[]`
 - Added `$disableSpecialEscaping`
-</details>
 
 ## July
-
-<details class="changelog-disclosure">
-<summary><span class="changelog-title">BDScript functions</span><span class="changelog-count">7</span></summary>
-
 - Renamed `$splitText[]` to `$getSplitText[]` to avoid confusion _(`$splitText[]` still works)_
 - Added `$joinSplitText[]`
 - Added `$getInviteInfo[]`
 - Added `$guildID[]`
 - Fixed `$numberSeparator[]` in the bot's status
 - `$roleID[]` and `$channelID[]` no longer stop code execution
-- Added `$getTextSplitLength`
-</details>
-
-<details class="changelog-disclosure">
-<summary><span class="changelog-title">Callbacks</span><span class="changelog-count">1</span></summary>
-
 - Enabled BDScript Unstable for callbacks
-</details>
+- Added `$getTextSplitLength`
 
 ## June
-
-<details class="changelog-disclosure">
-<summary><span class="changelog-title">BDScript functions</span><span class="changelog-count">3</span></summary>
-
 - Fixed `$getReactions[]` in BDScript Unstable
 - Fixed bracket escaping for some commands in BDScript Unstable
 - Fixed `$modifyChannel[]` (random slowmodes added on channels)
-</details>
 
 ## May
-
-<details class="changelog-disclosure">
-<summary><span class="changelog-title">BDScript functions</span><span class="changelog-count">3</span></summary>
-
 - Fixed `$onlyBotPerms[]`
+- Bot Designer List Open Beta
 - Added `$botListDescription[]` and `$botListHide`
 - Fixed brackets issue in `$serverNames`
-</details>
-
-- Bot Designer List Open Beta
 - Other bug fixing for Bot Designer and Bot Designer List
 
 ## April
-
-<details class="changelog-disclosure">
-<summary><span class="changelog-title">BDScript functions</span><span class="changelog-count">8</span></summary>
-
 - Fixed `$serverIcon`
 - Added `$changeCooldownTime[]`
+- Disabled `$randomUserID`, `$'randomUserID`, `$deleteIn` and `$dm` in `$onMessageDelete`
 - Fixed `$addField[]`
 - Added error message in `$getServerVar[]` when provided variable does not exist
 - Fixed `$userID[]` to not stop code execution, if user is not found
 - Added `$botLeave`
 - Removed permission check from `$clear` command.
 - Fixed `$isAdmin[]`
-</details>
-
-<details class="changelog-disclosure">
-<summary><span class="changelog-title">Callbacks</span><span class="changelog-count">1</span></summary>
-
-- Disabled `$randomUserID`, `$'randomUserID`, `$deleteIn` and `$dm` in `$onMessageDelete`
-</details>
 
 ## March
-
-<details class="changelog-disclosure">
-<summary><span class="changelog-title">BDScript functions</span><span class="changelog-count">18</span></summary>
-
 - Added `$getReactions[]` and `$userReacted[]`
 - New command interpreter
 - Added to new parser:
@@ -1430,13 +1123,8 @@ Added Components V2 functions:
 - Fixed permissions in some commands
 - Fixed `$onlyPerms[]`
 - Fixed the bug with `$` command prefix and `$message`
-</details>
 
 ## February
-
-<details class="changelog-disclosure">
-<summary><span class="changelog-title">BDScript functions</span><span class="changelog-count">25</span></summary>
-
 - Fixed errors in `$addField`
 - Added `$serverRegion`
 - Added `$serverOwner`
@@ -1456,31 +1144,17 @@ Added Components V2 functions:
 - Added new option to `$mentioned[]`
 - When `userID` is not provided in `$discriminator[]`, the author's ID will be used
 - Added `$argCount[]`
-- Added `$roleExists[]` and `$roleExists[]`
+- Added `$roleExists[]` and `$roleExists[]` 
 - Added `$varExistError[]`
 - Removed permissions check for `$kick[]` function
 - Fixed brackets issue in `$message` and `$noMentionMessage`
 - Fixed `$globalUserLeaderboard[]`
 - `$repeatMessage[]` won't send an error when there is `0` provided
-</details>
 
 ## January
-
 - Final premium preparations
 - Space commands for premium bots
-- iOS release
-- Fixed problems with timezones
-- Improved servers response time by over 10x
-
-<details class="changelog-disclosure">
-<summary><span class="changelog-title">BDJS</span><span class="changelog-count">1</span></summary>
-
 - Added `sendChannelMessage()` to JS
-</details>
-
-<details class="changelog-disclosure">
-<summary><span class="changelog-title">BDScript functions</span><span class="changelog-count">21</span></summary>
-
 - Added `$isNumber[]`
 - Better description for` $replaceText[]`
 - Removed `#` from `$getRoleColor[]`
@@ -1489,8 +1163,10 @@ Added Components V2 functions:
 - Added `$getServerVar[]` in command's name for premium bots
 - Added custom separators to `$numberSeparator[]`
 - Fixed issue with `+` and `-` in `$numberSeparator[]`
+- iOS release
 - Added `$isBot[]`
 - Added `userID` option to `$takeRole[]`
+- Fixed problems with timezones
 - `@everyone` role shows up now when it's a highest/lowest role in `$highestRole/$lowestRole`
 - `@everyone` role now works in `$rolePosition[]`
 - Added multi-line support for `$replaceText[]`
@@ -1499,27 +1175,18 @@ Added Components V2 functions:
 - Added `roleID` and `userID` to `$modifyChannelPerms[]`
 - Added `$authorOfMessage[]`
 - Added `$userID[]`
+- Improved servers response time by over 10x
 - Fixed issues with `$setServerVar[]` and `$setUserVar[]`
 - Added multi-line support for `$textSplit[]`
 - Fixed brackets in `$username`
-</details>
 
 </details>
 
 # 2019
 
 ## December
-
 - Fixed high ping issues
 - Fixed whole bunch of other issues
-- Created status website <https://status.botdesignerdiscord.com>
-- Web version of *Bot Designer for Discord* has been moved to new address <https://botdesignerdiscord.com>
-- Fixed some issues in web version
-- Preparations for premium points
-
-<details class="changelog-disclosure">
-<summary><span class="changelog-title">BDJS</span><span class="changelog-count">1</span></summary>
-
 - Added to JS:
     - authorId,
     - channelId,
@@ -1536,33 +1203,19 @@ Added Components V2 functions:
     - kickWithReason(),
     - removeRole(),
     - createRole()
-</details>
-
-<details class="changelog-disclosure">
-<summary><span class="changelog-title">BDScript functions</span><span class="changelog-count">1</span></summary>
-
+- Created status website <https://status.botdesignerdiscord.com>
+- Web version of *Bot Designer for Discord* has been moved to new address <https://botdesignerdiscord.com>
+- Fixed some issues in web version
 - Fixed `$banID[]`
-</details>
+- Preparations for premium points
 
 <details><summary>Previous Updates</summary>
 
 ## November
-
-<details class="changelog-disclosure">
-<summary><span class="changelog-title">BDScript functions</span><span class="changelog-count">1</span></summary>
-
 - Added `$rolePosition[]`
-</details>
-
 - Released translation strings to volunteers
-- Released new stable version
-
-<details class="changelog-disclosure">
-<summary><span class="changelog-title">BDJS</span><span class="changelog-count">1</span></summary>
-
 - Added `kick()` and `ban()` to JS
-</details>
-
+- Released new stable version
 </details>
 
 ```admonish abstract title="Flowchart Changelog"
