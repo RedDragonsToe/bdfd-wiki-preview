@@ -1000,16 +1000,17 @@ details {
 .content main > .changelog-disclosure > summary {
 	min-height: 4.8rem;
 	font-size: 1.65rem;
-	padding: 1.25rem 1.4rem;
-	background: var(--card-bg);
-	background: color-mix(in srgb, var(--card-bg) 84%, var(--link-color));
-	border-color: color-mix(in srgb, var(--link-color) 24%, transparent);
+	padding: 1rem 0.65rem;
+	background: transparent;
+	border-width: 0 0 1px;
+	border-color: color-mix(in srgb, var(--link-color) 18%, transparent);
+	border-radius: 0.4rem;
 }
 
 .content main > .changelog-disclosure > summary:hover,
 .content main > .changelog-disclosure[open] > summary {
-	background: var(--card-hover);
-	border-color: color-mix(in srgb, var(--link-color) 42%, transparent);
+	background: color-mix(in srgb, var(--card-hover) 28%, transparent);
+	border-bottom-color: color-mix(in srgb, var(--link-color) 30%, transparent);
 }
 
 .changelog-title {
@@ -1022,8 +1023,9 @@ details {
 	padding: 0.25rem 0.7rem;
 	border-radius: 999px;
 	background: var(--card-hover);
-	background: color-mix(in srgb, var(--link-color) 16%, var(--card-bg));
-	color: var(--text-primary);
+	background: color-mix(in srgb, var(--link-color) 8%, var(--card-bg));
+	border: 1px solid color-mix(in srgb, var(--link-color) 18%, transparent);
+	color: var(--text-secondary);
 	font-size: 1.25rem;
 	font-variant-numeric: tabular-nums;
 	line-height: 1.4;
@@ -1046,13 +1048,13 @@ details {
 
 .changelog-disclosure .changelog-disclosure > summary:hover,
 .changelog-disclosure .changelog-disclosure[open] > summary {
-	background: color-mix(in srgb, var(--card-hover) 72%, transparent);
+	background: color-mix(in srgb, var(--card-hover) 28%, transparent);
 	border-bottom-color: color-mix(in srgb, var(--link-color) 30%, transparent);
 }
 
 .changelog-disclosure .changelog-disclosure > summary .changelog-count {
 	background: var(--card-bg);
-	background: color-mix(in srgb, var(--card-bg) 78%, var(--link-color));
+	background: color-mix(in srgb, var(--card-bg) 90%, var(--link-color));
 	color: var(--text-secondary);
 	font-size: 1.2rem;
 }
