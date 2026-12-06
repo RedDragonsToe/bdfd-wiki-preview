@@ -8,6 +8,8 @@
 
 # 2026
 
+<details><summary>Previous Updates</summary>
+
 ## January
 Added Components V2 functions:
 - Added `$addTextDisplay[]`
@@ -68,6 +70,8 @@ Added Components V2 functions:
 - Added `$addAttachment[]`, `$addFile[]`, and `$addSelectDefaultValue[]`; updated `$addButtonCV2[]` and `$addStringSelectOption[]`.
 - Added utility functions `$banCount[]`, `$botCount[]`, `$findGuild[]`, `$channelPerms[]`, `$cloneChannel[]`, `$addSticker[]`, `$deleteStickers[]`, `$deleteEmojis[]`, `$reactionCount[]`, `$emojisFromMessage[]`, and `$findNumbers[]`.
 - Improved modal validation and error messages.
+
+</details>
 
 ## December
 - Added 106 BDScript functions:
