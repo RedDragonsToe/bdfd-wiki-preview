@@ -4,6 +4,10 @@
 .editPage {
   visibility: hidden;
 }
+
+.content main {
+  max-width: 1100px;
+}
 </style>
 
 # 2026
