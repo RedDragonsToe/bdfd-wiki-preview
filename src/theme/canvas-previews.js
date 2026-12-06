@@ -222,12 +222,22 @@
 					const y = numberArg(args, 3, 0);
 					const size = numberArg(args, 4, 16);
 					const maxWidth = numberArg(args, 7, 0);
-					const text = createShape(preview, "bdfd-preview-text", x, y, maxWidth || canvasWidth - x, size * 1.5, canvasWidth, canvasHeight);
+					const align = args[6] || "left";
+					let width = maxWidth;
+					if (!width) {
+						width = align === "right" ? x
+							: align === "center" ? Math.min(x, canvasWidth - x) * 2
+								: canvasWidth - x;
+					}
+					let left = x;
+					if (align === "right") left -= width;
+					else if (align === "center") left -= width / 2;
+					const text = createShape(preview, "bdfd-preview-text", left, y, width, size * 1.5, canvasWidth, canvasHeight);
 					text.textContent = args[1] || "";
 					text.style.font = fontFor(size, args[8] || "regular");
 					text.style.fontSize = scaledLength(size, canvasWidth);
 					text.style.color = args[5] || "#FFFFFF";
-					text.style.textAlign = args[6] || "left";
+					text.style.textAlign = align;
 					text.style.whiteSpace = "nowrap";
 					break;
 				}

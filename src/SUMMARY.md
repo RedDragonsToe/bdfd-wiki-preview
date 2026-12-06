@@ -140,7 +140,7 @@
         - [$canvasRect](./bdscript/canvasRect.md)
         - [$canvasText](./bdscript/canvasText.md)
         - [$canvasWrapText](./bdscript/canvasWrapText.md)
-        - [Complete example: Welcome card](./bdscript/canvasWelcomeCard.md)
+        - [Welcome card example](./bdscript/canvasWelcomeCard.md)
     - [User]()
         - [$authorAvatar](./bdscript/authorAvatar.md)
         - [$authorID](./bdscript/authorID.md)
