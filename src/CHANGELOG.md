@@ -9,6 +9,10 @@
 # 2026
 
 ## December
+<details class="changelog-disclosure"><summary><small>106 BDScript functions</small></summary>
+
+<details class="changelog-disclosure"><summary><small>Messages and polls (14)</small></summary>
+
 - Added `$forwardMessage[]`.
 - Added `$silent`.
 - Added `$suppressEmbeds[]`.
@@ -23,6 +27,11 @@
 - Added `$pollVoters[]`.
 - Added `$endPoll[]`.
 - Added `$removeUserReaction[]`.
+
+</details>
+
+<details class="changelog-disclosure"><summary><small>Channels, forums, and threads (15)</small></summary>
+
 - Added `$channelData[]`.
 - Added `$modifyVoiceChannel[]`.
 - Added `$deleteChannelPerms[]`.
@@ -38,6 +47,11 @@
 - Added `$threadMembers[]`.
 - Added `$activeThreads[]`.
 - Added `$archivedThreads[]`.
+
+</details>
+
+<details class="changelog-disclosure"><summary><small>Voice, stages, and soundboards (15)</small></summary>
+
 - Added `$voiceChannelID`.
 - Added `$voiceMembers[]`.
 - Added `$voiceUserCount[]`.
@@ -53,6 +67,11 @@
 - Added `$soundboardSounds[]`.
 - Added `$addSoundboardSound[]`.
 - Added `$deleteSoundboardSound[]`.
+
+</details>
+
+<details class="changelog-disclosure"><summary><small>Servers (14)</small></summary>
+
 - Added `$serverData[]`.
 - Added `$modifyServer[]`.
 - Added `$auditLog[]`.
@@ -67,6 +86,11 @@
 - Added `$serverWidget[]`.
 - Added `$integrations[]`.
 - Added `$deleteIntegration[]`.
+
+</details>
+
+<details class="changelog-disclosure"><summary><small>Members and roles (9)</small></summary>
+
 - Added `$memberData[]`.
 - Added `$userData[]`.
 - Added `$searchMembers[]`.
@@ -76,6 +100,11 @@
 - Added `$setRolePosition[]`.
 - Added `$roleIcon[]`.
 - Added `$roleGradient[]`.
+
+</details>
+
+<details class="changelog-disclosure"><summary><small>Emojis, stickers, invites, and webhooks (16)</small></summary>
+
 - Added `$emojiData[]`.
 - Added `$modifyEmoji[]`.
 - Added `$appEmoji[]`.
@@ -92,6 +121,11 @@
 - Added `$channelWebhooks[]`.
 - Added `$webhookEditMessage[]`.
 - Added `$webhookDeleteMessage[]`.
+
+</details>
+
+<details class="changelog-disclosure"><summary><small>Interactions, AutoMod, and events (17)</small></summary>
+
 - Added `$interactionData[]`.
 - Added `$followUp[]`.
 - Added `$editFollowUp[]`.
@@ -109,12 +143,22 @@
 - Added `$eventData[]`.
 - Added `$eventUsers[]`.
 - Added `$serverEvents[]`.
+
+</details>
+
+<details class="changelog-disclosure"><summary><small>Bot and monetization (6)</small></summary>
+
 - Added `$setBotStatus[]`.
 - Added `$modifyBotMember[]`.
 - Added `$hasEntitlement[]`.
 - Added `$userEntitlements[]`.
 - Added `$consumeEntitlement[]`.
 - Added `$skus[]`.
+
+</details>
+
+<details class="changelog-disclosure"><summary><small>Expanded functions (8)</small></summary>
+
 - Updated `$getMessage[]`.
 - Updated `$createChannel[]`.
 - Updated `$startThread[]`.
@@ -123,6 +167,15 @@
 - Updated `$getReactions[]`.
 - Updated `$reactionCount[]`.
 - Updated `$getInviteInfo[]`.
+
+</details>
+
+</details>
+
+<details class="changelog-disclosure"><summary><small>28 math and utility functions</small></summary>
+
+<details class="changelog-disclosure"><summary><small>Numbers (8)</small></summary>
+
 - Added `$abs[]`.
 - Added `$pow[]`.
 - Added `$clamp[]`.
@@ -131,15 +184,35 @@
 - Added `$truncate[]`.
 - Added `$percentage[]`.
 - Added `$sign[]`.
+
+</details>
+
+<details class="changelog-disclosure"><summary><small>Display (5)</small></summary>
+
 - Added `$abbreviateNumber[]`.
 - Added `$toOrdinal[]`.
 - Added `$progressBar[]`.
 - Added `$formatDuration[]`.
 - Added `$romanNumeral[]`.
+
+</details>
+
+<details class="changelog-disclosure"><summary><small>Random (2)</small></summary>
+
 - Added `$randomInt[]`.
 - Added `$randomWeighted[]`.
+
+</details>
+
+<details class="changelog-disclosure"><summary><small>Lists (2)</small></summary>
+
 - Added `$listSum[]`.
 - Added `$jsonArraySum[]`.
+
+</details>
+
+<details class="changelog-disclosure"><summary><small>Advanced (11)</small></summary>
+
 - Added `$convertBase[]`.
 - Added `$gcd[]`.
 - Added `$lcm[]`.
@@ -151,46 +224,117 @@
 - Added `$cosine[]`.
 - Added `$tangent[]`.
 - Added `$mathConstant[]`.
+
+</details>
+
+<details class="changelog-disclosure"><summary><small>Improved functions (5)</small></summary>
+
 - Improved `$sqrt[]`.
 - Improved `$calculate[]`.
 - Improved `$modulo[]`.
 - Improved `$numberSeparator[]`.
 - Improved `$random[]`.
+
+</details>
+
+</details>
+
+<details class="changelog-disclosure"><summary><small>32 event triggers</small></summary>
+
+<details class="changelog-disclosure"><summary><small>Messages (5)</small></summary>
+
 - Added `$onMessageUpdate`.
 - Added `$onBulkDelete`.
 - Added `$onPinsUpdate`.
 - Added `$onPollVote`.
 - Added `$onPollVoteRemove`.
+
+</details>
+
+<details class="changelog-disclosure"><summary><small>Premium reactions (2)</small></summary>
+
 - Added `$onReactionAdd`.
 - Added `$onReactionRemove`.
+
+</details>
+
+<details class="changelog-disclosure"><summary><small>Members (2)</small></summary>
+
 - Added `$onMemberUpdate`.
 - Added `$onBoost`.
+- `$onMemberUpdate` and `$onBoost` require the Server Members Intent.
+
+</details>
+
+<details class="changelog-disclosure"><summary><small>Voice (4)</small></summary>
+
 - Added `$onVoiceJoin`.
 - Added `$onVoiceLeave`.
 - Added `$onVoiceMove`.
 - Added `$onVoiceUpdate`.
+
+</details>
+
+<details class="changelog-disclosure"><summary><small>Channels (3)</small></summary>
+
 - Added `$onChannelCreate`.
 - Added `$onChannelUpdate`.
 - Added `$onChannelDelete`.
+
+</details>
+
+<details class="changelog-disclosure"><summary><small>Threads and forum posts (3)</small></summary>
+
 - Added `$onThreadCreate`.
 - Added `$onThreadUpdate`.
 - Added `$onThreadDelete`.
+
+</details>
+
+<details class="changelog-disclosure"><summary><small>Roles (3)</small></summary>
+
 - Added `$onRoleCreate`.
 - Added `$onRoleUpdate`.
 - Added `$onRoleDelete`.
+
+</details>
+
+<details class="changelog-disclosure"><summary><small>Server and bot (5)</small></summary>
+
 - Added `$onServerUpdate`.
 - Added `$onInviteCreate`.
 - Added `$onInviteDelete`.
 - Added `$onBotJoin`.
 - Added `$onBotLeave`.
+
+</details>
+
+<details class="changelog-disclosure"><summary><small>Moderation (2)</small></summary>
+
 - Added `$onAuditLog`.
 - Added `$onAutoModAction`.
+
+</details>
+
+<details class="changelog-disclosure"><summary><small>Scheduled events (3)</small></summary>
+
 - Added `$onEventCreate`.
 - Added `$onEventUpdate`.
 - Added `$onEventDelete`.
+
+</details>
+
+<details class="changelog-disclosure"><summary><small>Related trigger functions (2)</small></summary>
+
 - Added `$onInteractionPrefix[]`.
 - Added `$triggerData[]`.
-- `$onMemberUpdate` and `$onBoost` require the Server Members Intent.
+
+</details>
+
+</details>
+
+<details class="changelog-disclosure"><summary><small>14 BDScript 2 Canvas functions</small></summary>
+
 - Added `$canvasCreate[]`.
 - Added `$canvasAttach[]`.
 - Added `$canvasRect[]`.
@@ -205,15 +349,41 @@
 - Added `$canvasText[]`.
 - Added `$canvasWrapText[]`.
 - Added `$canvasMeasureText[]`.
+
+</details>
+
+<details class="changelog-disclosure"><summary><small>9 JSON, date, text, and role functions</small></summary>
+
+<details class="changelog-disclosure"><summary><small>JSON (1)</small></summary>
+
 - Added `$jsonKeys[]`.
+
+</details>
+
+<details class="changelog-disclosure"><summary><small>Dates (3)</small></summary>
+
 - Added `$weekday[]`.
 - Added `$calendarWeek[]`.
 - Added `$parseDate[]`.
+
+</details>
+
+<details class="changelog-disclosure"><summary><small>Text (3)</small></summary>
+
 - Added `$startsWith[]`.
 - Added `$endsWith[]`.
 - Added `$reverseText[]`.
+
+</details>
+
+<details class="changelog-disclosure"><summary><small>Roles (2)</small></summary>
+
 - Added `$hasAllRoles[]`.
 - Added `$hasAnyRoles[]`.
+
+</details>
+
+</details>
 
 <details><summary>Previous Updates</summary>
 
