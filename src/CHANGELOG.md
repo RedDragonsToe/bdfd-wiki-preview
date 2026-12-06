@@ -15,51 +15,51 @@
 - Added 32 event triggers, plus `$onInteractionPrefix[]` and `$triggerData[]`; `$onMemberUpdate` and `$onBoost` require the Server Members Intent.
 - Added 14 BDScript 2 Canvas functions and 9 functions for JSON, dates, text, and roles.
 
-<details><summary><small>106 BDScript functions</small></summary>
+<details class="changelog-disclosure"><summary><small>106 BDScript functions</small></summary>
 
-<details><summary><small>Messages and polls (14)</small></summary>
+<details class="changelog-disclosure"><summary><small>Messages and polls (14)</small></summary>
 
 `$forwardMessage[]`, `$silent`, `$suppressEmbeds[]`, `$addMessageSticker[]`, `$getMessages[]`, `$pinnedMessages[]`, `$deleteMessages[]`, `$searchMessages[]`, `$newPoll[]`, `$addPollAnswer[]`, `$pollResult[]`, `$pollVoters[]`, `$endPoll[]`, and `$removeUserReaction[]`.
 
 </details>
 
-<details><summary><small>Channels, forums, and threads (15)</small></summary>
+<details class="changelog-disclosure"><summary><small>Channels, forums, and threads (15)</small></summary>
 
 `$channelData[]`, `$modifyVoiceChannel[]`, `$deleteChannelPerms[]`, `$followChannel[]`, `$startForumPost[]`, `$forumTags[]`, `$addForumTag[]`, `$deleteForumTag[]`, `$setPostTags[]`, `$modifyForum[]`, `$joinThread[]`, `$leaveThread[]`, `$threadMembers[]`, `$activeThreads[]`, and `$archivedThreads[]`.
 
 </details>
 
-<details><summary><small>Voice, stages, and soundboards (15)</small></summary>
+<details class="changelog-disclosure"><summary><small>Voice, stages, and soundboards (15)</small></summary>
 
 `$voiceChannelID`, `$voiceMembers[]`, `$voiceUserCount[]`, `$moveMember[]`, `$disconnectMember[]`, `$serverMute[]`, `$serverDeafen[]`, `$startStage[]`, `$endStage[]`, `$stageTopic[]`, `$inviteToSpeak[]`, `$setVoiceStatus[]`, `$soundboardSounds[]`, `$addSoundboardSound[]`, and `$deleteSoundboardSound[]`.
 
 </details>
 
-<details><summary><small>Servers (14)</small></summary>
+<details class="changelog-disclosure"><summary><small>Servers (14)</small></summary>
 
 `$serverData[]`, `$modifyServer[]`, `$auditLog[]`, `$pauseInvites[]`, `$pauseDMs[]`, `$pruneCount[]`, `$prune[]`, `$welcomeScreen[]`, `$modifyWelcomeScreen[]`, `$onboarding[]`, `$modifyOnboarding[]`, `$serverWidget[]`, `$integrations[]`, and `$deleteIntegration[]`.
 
 </details>
 
-<details><summary><small>Members and roles (9)</small></summary>
+<details class="changelog-disclosure"><summary><small>Members and roles (9)</small></summary>
 
 `$memberData[]`, `$userData[]`, `$searchMembers[]`, `$bulkBan[]`, `$setMemberFlags[]`, `$roleData[]`, `$setRolePosition[]`, `$roleIcon[]`, and `$roleGradient[]`.
 
 </details>
 
-<details><summary><small>Emojis, stickers, invites, and webhooks (16)</small></summary>
+<details class="changelog-disclosure"><summary><small>Emojis, stickers, invites, and webhooks (16)</small></summary>
 
 `$emojiData[]`, `$modifyEmoji[]`, `$appEmoji[]`, `$addAppEmoji[]`, `$deleteAppEmoji[]`, `$serverStickers[]`, `$stickerData[]`, `$modifySticker[]`, `$createInvite[]`, `$deleteInvite[]`, `$serverInvites[]`, `$channelInvites[]`, `$webhookModify[]`, `$channelWebhooks[]`, `$webhookEditMessage[]`, and `$webhookDeleteMessage[]`.
 
 </details>
 
-<details><summary><small>Interactions, AutoMod, and events (17)</small></summary>
+<details class="changelog-disclosure"><summary><small>Interactions, AutoMod, and events (17)</small></summary>
 
 `$interactionData[]`, `$followUp[]`, `$editFollowUp[]`, `$deleteFollowUp[]`, `$newAutoModRule[]`, `$addAutoModKeyword[]`, `$addAutoModAction[]`, `$autoModExempt[]`, `$createAutoModRule[]`, `$autoModRules[]`, `$deleteAutoModRule[]`, `$createEvent[]`, `$modifyEvent[]`, `$deleteEvent[]`, `$eventData[]`, `$eventUsers[]`, and `$serverEvents[]`.
 
 </details>
 
-<details><summary><small>Bot and monetization (6)</small></summary>
+<details class="changelog-disclosure"><summary><small>Bot and monetization (6)</small></summary>
 
 `$setBotStatus[]`, `$modifyBotMember[]`, `$hasEntitlement[]`, `$userEntitlements[]`, `$consumeEntitlement[]`, and `$skus[]`.
 
@@ -67,33 +67,33 @@
 
 </details>
 
-<details><summary><small>28 math and utility functions</small></summary>
+<details class="changelog-disclosure"><summary><small>28 math and utility functions</small></summary>
 
-<details><summary><small>Numbers (8)</small></summary>
+<details class="changelog-disclosure"><summary><small>Numbers (8)</small></summary>
 
 `$abs[]`, `$pow[]`, `$clamp[]`, `$average[]`, `$median[]`, `$truncate[]`, `$percentage[]`, and `$sign[]`.
 
 </details>
 
-<details><summary><small>Display (5)</small></summary>
+<details class="changelog-disclosure"><summary><small>Display (5)</small></summary>
 
 `$abbreviateNumber[]`, `$toOrdinal[]`, `$progressBar[]`, `$formatDuration[]`, and `$romanNumeral[]`.
 
 </details>
 
-<details><summary><small>Random (2)</small></summary>
+<details class="changelog-disclosure"><summary><small>Random (2)</small></summary>
 
 `$randomInt[]` and `$randomWeighted[]`.
 
 </details>
 
-<details><summary><small>Lists (2)</small></summary>
+<details class="changelog-disclosure"><summary><small>Lists (2)</small></summary>
 
 `$listSum[]` and `$jsonArraySum[]`.
 
 </details>
 
-<details><summary><small>Advanced (11)</small></summary>
+<details class="changelog-disclosure"><summary><small>Advanced (11)</small></summary>
 
 `$convertBase[]`, `$gcd[]`, `$lcm[]`, `$isPrime[]`, `$factorial[]`, `$bitwise[]`, `$logarithm[]`, `$sine[]`, `$cosine[]`, `$tangent[]`, and `$mathConstant[]`.
 
@@ -101,63 +101,63 @@
 
 </details>
 
-<details><summary><small>32 event triggers</small></summary>
+<details class="changelog-disclosure"><summary><small>32 event triggers</small></summary>
 
-<details><summary><small>Messages (5)</small></summary>
+<details class="changelog-disclosure"><summary><small>Messages (5)</small></summary>
 
 `$onMessageUpdate`, `$onBulkDelete`, `$onPinsUpdate`, `$onPollVote`, and `$onPollVoteRemove`.
 
 </details>
 
-<details><summary><small>Premium reactions (2)</small></summary>
+<details class="changelog-disclosure"><summary><small>Premium reactions (2)</small></summary>
 
 `$onReactionAdd` and `$onReactionRemove`.
 
 </details>
 
-<details><summary><small>Members (2)</small></summary>
+<details class="changelog-disclosure"><summary><small>Members (2)</small></summary>
 
 `$onMemberUpdate` and `$onBoost`.
 
 </details>
 
-<details><summary><small>Voice (4)</small></summary>
+<details class="changelog-disclosure"><summary><small>Voice (4)</small></summary>
 
 `$onVoiceJoin`, `$onVoiceLeave`, `$onVoiceMove`, and `$onVoiceUpdate`.
 
 </details>
 
-<details><summary><small>Channels (3)</small></summary>
+<details class="changelog-disclosure"><summary><small>Channels (3)</small></summary>
 
 `$onChannelCreate`, `$onChannelUpdate`, and `$onChannelDelete`.
 
 </details>
 
-<details><summary><small>Threads and forum posts (3)</small></summary>
+<details class="changelog-disclosure"><summary><small>Threads and forum posts (3)</small></summary>
 
 `$onThreadCreate`, `$onThreadUpdate`, and `$onThreadDelete`.
 
 </details>
 
-<details><summary><small>Roles (3)</small></summary>
+<details class="changelog-disclosure"><summary><small>Roles (3)</small></summary>
 
 `$onRoleCreate`, `$onRoleUpdate`, and `$onRoleDelete`.
 
 </details>
 
-<details><summary><small>Server and bot (5)</small></summary>
+<details class="changelog-disclosure"><summary><small>Server and bot (5)</small></summary>
 
 `$onServerUpdate`, `$onInviteCreate`, `$onInviteDelete`, `$onBotJoin`, and `$onBotLeave`.
 
 </details>
 
-<details><summary><small>Moderation (2)</small></summary>
+<details class="changelog-disclosure"><summary><small>Moderation (2)</small></summary>
 
 `$onAuditLog` and `$onAutoModAction`.
 
 </details>
 
-<details><summary><small>Scheduled events (3)</small></summary>
+<details class="changelog-disclosure"><summary><small>Scheduled events (3)</small></summary>
 
 `$onEventCreate`, `$onEventUpdate`, and `$onEventDelete`.
 
@@ -165,33 +165,33 @@
 
 </details>
 
-<details><summary><small>14 BDScript 2 Canvas functions</small></summary>
+<details class="changelog-disclosure"><summary><small>14 BDScript 2 Canvas functions</small></summary>
 
 `$canvasCreate[]`, `$canvasAttach[]`, `$canvasRect[]`, `$canvasCircle[]`, `$canvasLine[]`, `$canvasProgressBar[]`, `$canvasGradient[]`, `$canvasImage[]`, `$canvasAvatar[]`, `$canvasEmoji[]`, `$canvasBlur[]`, `$canvasText[]`, `$canvasWrapText[]`, and `$canvasMeasureText[]`.
 
 </details>
 
-<details><summary><small>9 JSON, date, text, and role functions</small></summary>
+<details class="changelog-disclosure"><summary><small>9 JSON, date, text, and role functions</small></summary>
 
-<details><summary><small>JSON (1)</small></summary>
+<details class="changelog-disclosure"><summary><small>JSON (1)</small></summary>
 
 `$jsonKeys[]`.
 
 </details>
 
-<details><summary><small>Dates (3)</small></summary>
+<details class="changelog-disclosure"><summary><small>Dates (3)</small></summary>
 
 `$weekday[]`, `$calendarWeek[]`, and `$parseDate[]`.
 
 </details>
 
-<details><summary><small>Text (3)</small></summary>
+<details class="changelog-disclosure"><summary><small>Text (3)</small></summary>
 
 `$startsWith[]`, `$endsWith[]`, and `$reverseText[]`.
 
 </details>
 
-<details><summary><small>Roles (2)</small></summary>
+<details class="changelog-disclosure"><summary><small>Roles (2)</small></summary>
 
 `$hasAllRoles[]` and `$hasAnyRole[]`.
 

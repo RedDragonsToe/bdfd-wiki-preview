@@ -944,6 +944,33 @@ details {
 	padding: 0 10px 10px 10px;
 	transition: 0.3s;
 }
+
+.changelog-disclosure {
+	border: 0;
+	border-radius: 0;
+	margin: 0.25rem 0;
+	padding: 0;
+}
+
+.changelog-disclosure:hover {
+	border-color: transparent;
+}
+
+.changelog-disclosure > summary {
+	background: transparent;
+	border-radius: 0;
+	font-weight: 600;
+	margin-top: 0;
+	padding: 0.25rem 0;
+}
+
+.changelog-disclosure .changelog-disclosure {
+	margin-left: 0.75rem;
+}
+
+.changelog-disclosure .changelog-disclosure > summary {
+	font-weight: 400;
+}
 /* Code Block Buttons */
 
 pre:hover > .buttons {
