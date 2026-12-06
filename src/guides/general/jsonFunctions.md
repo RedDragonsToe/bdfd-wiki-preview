@@ -480,28 +480,28 @@ $jsonPretty[4]
   verified: true
   content: |
     {
-        "computer": [
-            {
-                "apps": {
-                    "games": [
-                        "GTA 5",
-                        "RDR 2",
-                        "CS:GO",
-                        "Cyberpunk 2077"
-                    ],
-                    "software": [
-                        "BlueStacks",
-                        "Krita",
-                        "Visual Studio Code"
-                    ]
-                }
-            },
-            {
-                "cpu": "Intel",
-                "gpu": "NVIDIA",
-                "ram": "XPG"
-            }
-        ]
+        "computer": [
+            {
+                "apps": {
+                    "games": [
+                        "GTA 5",
+                        "RDR 2",
+                        "CS:GO",
+                        "Cyberpunk 2077"
+                    ],
+                    "software": [
+                        "BlueStacks",
+                        "Krita",
+                        "Visual Studio Code"
+                    ]
+                }
+            },
+            {
+                "cpu": "Intel",
+                "gpu": "NVIDIA",
+                "ram": "XPG"
+            }
+        ]
     }
 ```
 
