@@ -452,6 +452,7 @@
         - [$jsonClear](./bdscript/jsonClear.md)
         - [$jsonExists](./bdscript/jsonExists.md)
         - [$jsonJoinArray](./bdscript/jsonJoinArray.md)
+        - [$jsonKeys](./bdscript/jsonKeys.md)
         - [$jsonParse](./bdscript/jsonParse.md)
         - [$jsonPretty](./bdscript/jsonPretty.md)
         - [$jsonSet](./bdscript/jsonSet.md)
