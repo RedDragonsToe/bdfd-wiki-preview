@@ -50,7 +50,23 @@ Tag: $json[tag]
 Age: $json[identity;age] years old
 ```
 
-![](https://user-images.githubusercontent.com/70456337/217574893-2f962a57-f56c-49cd-8009-4dbeecbf7822.png)
+``` discord yaml
+- user_id: 729343563401265193
+  username: nya
+  color: "#EE7908"
+  content: |
+    !json
+
+- user_id: 566613317972394004
+  username: Fluffy-nyah
+  color: "#748BD4"
+  bot: true
+  verified: true
+  content: |
+    Username: NightNutSky
+    Tag: 6700
+    Age: 16 years old
+```
 
 #### With Arrays
 ```
@@ -73,7 +89,23 @@ Games: $json[computer;0;apps;games]
 Brands: CPU - $json[computer;1;cpu], GPU - $json[computer;1;gpu], RAM - $json[computer;1;ram]
 ```
 
-![](https://user-images.githubusercontent.com/70456337/213921257-2f5cdcb5-8abb-45fb-8342-9512804bcb75.png)
+``` discord yaml
+- user_id: 729343563401265193
+  username: NightNutSky
+  color: "#EE7908"
+  content: |
+    !json
+
+- user_id: 566613317972394004
+  username: Fluffy-nyah
+  color: "#748BD4"
+  bot: true
+  verified: true
+  content: |
+    Software: [BlueStacks, Krita, Visual Studio Code]
+    Games: [GTA 5, RDR 2, CS:GO, Cyberpunk 2077]
+    Brands: CPU - Intel, GPU - NVIDIA, RAM - XPG
+```
 
 ## $jsonSet
 `$jsonSet` sets or replaces the value at the specified JSON key.
@@ -111,7 +143,26 @@ Tag: $json[tag]
 Age: $json[identity;age] years old]
 ```
 
-![](https://user-images.githubusercontent.com/70456337/214134724-9ea1a4fb-177e-473f-a5ca-a326829a135d.png)
+``` discord yaml
+- user_id: 729343563401265193
+  username: NightNutSky
+  color: "#EE7908"
+  content: |
+    !json
+
+- user_id: 566613317972394004
+  username: Fluffy-nyah
+  color: "#748BD4"
+  bot: true
+  verified: true
+  content: |
+    Username: NightNutSky
+    Tag: 6700
+    Age: 16 years old
+    Username: Priyanuj
+    Tag: 2626
+    Age: 19 years old
+```
 
 ## $jsonSetString
 `$jsonSetString` function sets or replaces the value at the specified JSON key. Always sets the value as a string.
@@ -138,7 +189,21 @@ $jsonSetString[Key;...;Value]
 
     Balance key was set to: $json[balance]
     ```
-    ![](https://user-images.githubusercontent.com/70456337/216845249-1ff900bd-ff1f-466d-bd60-b616aa90e334.png)
+    ``` discord yaml
+    - user_id: 729343563401265193
+      username: nya
+      color: "#EE7908"
+      content: |
+        !json 788895455566645444567
+
+    - user_id: 566613317972394004
+      username: Fluffy-nyah
+      color: "#748BD4"
+      bot: true
+      verified: true
+      content: |
+        ❌ Function $jsonSet at 4:27 returned an error: number out of range in position 2, valid range -9223372036854775808 - 9223372036854775807
+    ```
 - `$jsonSetString`
     ```
     $nomention
@@ -148,7 +213,21 @@ $jsonSetString[Key;...;Value]
 
     Balance key was set to: $json[balance]
     ```
-    ![](https://user-images.githubusercontent.com/70456337/216845276-62748993-567a-4022-bf59-69a77a37bc32.png)
+    ``` discord yaml
+    - user_id: 729343563401265193
+      username: nya
+      color: "#EE7908"
+      content: |
+        !json 788895455566645444567
+
+    - user_id: 566613317972394004
+      username: Fluffy-nyah
+      color: "#748BD4"
+      bot: true
+      verified: true
+      content: |
+        Balance key was set to: 788895455566645444567
+    ```
 
 If we set this value as a number manually, we'll encounter issues.
 ```
@@ -160,7 +239,21 @@ $jsonParse[{
 Balance key: $json[balance]
 ```
 
-![](https://user-images.githubusercontent.com/70456337/216845297-44217351-0485-4249-a19d-edabbe9b71fb.png)
+``` discord yaml
+- user_id: 729343563401265193
+  username: nya
+  color: "#EE7908"
+  content: |
+    !json
+
+- user_id: 566613317972394004
+  username: Fluffy-nyah
+  color: "#748BD4"
+  bot: true
+  verified: true
+  content: |
+    Balance key: 7.888954555666454e+20
+```
 
 ```
 $nomention
@@ -171,7 +264,21 @@ $jsonParse[{
 Balance key: $json[balance]
 ```
 
-![](https://user-images.githubusercontent.com/70456337/216845304-07a48e0c-65e7-4229-90a8-f705201dfdd5.png)
+``` discord yaml
+- user_id: 729343563401265193
+  username: nya
+  color: "#EE7908"
+  content: |
+    !json
+
+- user_id: 566613317972394004
+  username: Fluffy-nyah
+  color: "#748BD4"
+  bot: true
+  verified: true
+  content: |
+    Balance key: 788895455566645444567
+```
 
 > Therefore, we should set big numbers as strings.
 
@@ -211,7 +318,26 @@ Tag: $json[tag]
 Age: $json[identity;age] years old]
 ```
 
-![](https://user-images.githubusercontent.com/70456337/213921355-924d2647-86ff-4fc8-ac76-8edff1f82b51.png)
+``` discord yaml
+- user_id: 729343563401265193
+  username: NightNutSky
+  color: "#EE7908"
+  content: |
+    !json
+
+- user_id: 566613317972394004
+  username: Fluffy-nyah
+  color: "#748BD4"
+  bot: true
+  verified: true
+  content: |
+    Username: NightNutSky
+    Tag: 6700
+    Age: 16 years old
+    Username:
+    Tag:
+    Age: years old
+```
 
 ## $jsonClear
 `$jsonClear` clears out the current JSON object.
@@ -237,7 +363,22 @@ $jsonClear
 Username: $optOff[$json[username]]
 ```
 
-![](https://user-images.githubusercontent.com/70456337/214381794-e94ba5e7-b90e-4c0e-971b-ca6b350928ee.png)
+``` discord yaml
+- user_id: 729343563401265193
+  username: NightNutSky
+  color: "#EE7908"
+  content: |
+    !json
+
+- user_id: 566613317972394004
+  username: Fluffy-nyah
+  color: "#748BD4"
+  bot: true
+  verified: true
+  content: |
+    Username: NightNutSky
+    Username:
+```
 
 ## $jsonExists
 `$jsonExists` checks if the specified JSON key exists in the current JSON object.
@@ -284,7 +425,21 @@ $jsonParse[{
 $jsonStringify
 ```
 
-![](https://user-images.githubusercontent.com/70456337/214134823-84ec207e-ab31-4ec1-8d80-ecab50701d96.png)
+``` discord yaml
+- user_id: 729343563401265193
+  username: NightNutSky
+  color: "#EE7908"
+  content: |
+    !json
+
+- user_id: 566613317972394004
+  username: Fluffy-nyah
+  color: "#748BD4"
+  bot: true
+  verified: true
+  content: |
+    {"computer":[{"apps":{"games":["GTA 5","RDR 2","CS:GO","Cyberpunk 2077"],"software":["BlueStacks","Krita","Visual Studio Code"]}},{"cpu":"Intel","gpu":"NVIDIA","ram":"XPG"}]}
+```
 
 ## $jsonPretty
 `$jsonPretty` turns the current JSON object into a pretty string value.
@@ -311,7 +466,44 @@ $jsonPretty[4]
 
 > For the output to really be pretty, we have to use the [`$disableInnerSpaceRemoval`](../../bdscript/disableInnerSpaceRemoval.md) function.
 
-![](https://user-images.githubusercontent.com/70456337/214135087-1ea9ed9c-40ab-4c29-b5c6-d0da83478487.png)
+``` discord yaml
+- user_id: 729343563401265193
+  username: NightNutSky
+  color: "#EE7908"
+  content: |
+    !json
+
+- user_id: 566613317972394004
+  username: Fluffy-nyah
+  color: "#748BD4"
+  bot: true
+  verified: true
+  content: |
+    {
+        "computer": [
+            {
+                "apps": {
+                    "games": [
+                        "GTA 5",
+                        "RDR 2",
+                        "CS:GO",
+                        "Cyberpunk 2077"
+                    ],
+                    "software": [
+                        "BlueStacks",
+                        "Krita",
+                        "Visual Studio Code"
+                    ]
+                }
+            },
+            {
+                "cpu": "Intel",
+                "gpu": "NVIDIA",
+                "ram": "XPG"
+            }
+        ]
+    }
+```
 
 ## $jsonArray
 `$jsonArray` marks a specified JSON key as an array.
@@ -340,7 +532,28 @@ Array `games` key:
 $optOff[$jsonPretty[4]]
 ```
 
-![](https://user-images.githubusercontent.com/70456337/214134895-216af646-c494-4328-a43d-a93e6c13859d.png)
+``` discord yaml
+- user_id: 729343563401265193
+  username: NightNutSky
+  color: "#EE7908"
+  content: |
+    !json
+
+- user_id: 566613317972394004
+  username: Fluffy-nyah
+  color: "#748BD4"
+  bot: true
+  verified: true
+  content: |
+    Non-array games key:
+    {
+      "games": ""
+    }
+    Array games key:
+    {
+      "games": []
+    }
+```
 
 ## $jsonArrayCount
 `$jsonArrayCount` counts the elements in the specified JSON key.
@@ -373,7 +586,49 @@ $onlyIf[$jsonExists[computer;0;apps;$message]==true;The specified category doesn
 The count of the `$message` apps is $jsonArrayCount[computer;0;apps;$message]. 
 ```
 
-![](https://user-images.githubusercontent.com/70456337/213921410-502456f6-b2dc-4423-849f-40f7adecdc40.png)
+``` discord yaml
+- user_id: 729343563401265193
+  username: NightNutSky
+  color: "#EE7908"
+  content: |
+    !json hello
+
+- user_id: 566613317972394004
+  username: Fluffy-nyah
+  color: "#748BD4"
+  bot: true
+  verified: true
+  content: |
+    The specified category doesn't exist! Available categories are `software` and `games`
+
+- user_id: 729343563401265193
+  username: NightNutSky
+  color: "#EE7908"
+  content: |
+    !json software
+
+- user_id: 566613317972394004
+  username: Fluffy-nyah
+  color: "#748BD4"
+  bot: true
+  verified: true
+  content: |
+    The count of the `software` apps is 3.
+
+- user_id: 729343563401265193
+  username: NightNutSky
+  color: "#EE7908"
+  content: |
+    !json games
+
+- user_id: 566613317972394004
+  username: Fluffy-nyah
+  color: "#748BD4"
+  bot: true
+  verified: true
+  content: |
+    The count of the `games` apps is 4.
+```
 
 ## $jsonArrayIndex
 `$jsonArrayIndex` gets the array index of a given value.
@@ -408,7 +663,21 @@ $jsonParse[{
 The $message's index in `apps/software` is $jsonArrayIndex[computer;0;apps;software;$message].
 ```
 
-![](https://user-images.githubusercontent.com/70456337/216845225-6830bc2b-616c-4fc6-932e-ed38be86cd4b.png)
+``` discord yaml
+- user_id: 729343563401265193
+  username: nya
+  color: "#EE7908"
+  content: |
+    !json Krita
+
+- user_id: 566613317972394004
+  username: Fluffy-nyah
+  color: "#748BD4"
+  bot: true
+  verified: true
+  content: |
+    The Krita's index in `apps/software` is 1.
+```
 
 ## $jsonArrayAppend
 `$jsonArrayAppend` appends the value at the end of the specified JSON key.
@@ -448,7 +717,22 @@ A new app was added to the `$message[1]` category!
 Current apps in the `$message[1]` category: $json[computer;0;apps;$message[1]]
 ```
 
-![](https://user-images.githubusercontent.com/70456337/219880948-4e641b49-6f74-4b7d-939c-c1b30a96807c.png)
+``` discord yaml
+- user_id: 729343563401265193
+  username: NightNutSky
+  color: "#EE7908"
+  content: |
+    !json software ShareX
+
+- user_id: 566613317972394004
+  username: Fluffy-nyah
+  color: "#748BD4"
+  bot: true
+  verified: true
+  content: |
+    A new app was added to the `software` category!
+    Current apps in the `software` category: [BlueStacks, Krita, Visual Studio Code, ShareX]
+```
 
 ## $jsonArrayPop
 `$jsonArrayPop` function removes the last element of an array and returns the removed element.
@@ -474,7 +758,23 @@ Current music:
 > $jsonJoinArray[music;, ]
 ```
 
-![](https://user-images.githubusercontent.com/70456337/222919990-19229a8d-9e01-49bd-865a-7d5d8a243525.png)
+``` discord yaml
+- user_id: 729343563401265193
+  username: NightNutSky
+  color: "#EE7908"
+  content: |
+    !json
+
+- user_id: 566613317972394004
+  username: Fluffy-nyah
+  color: "#748BD4"
+  bot: true
+  verified: true
+  content: |
+    Removed: Tokyo - Leat'eq
+    Current music:
+    > Paranoid - MADKID, Ping! 2 - Exyl
+```
 
 ## $jsonArrayShift
 `$jsonArrayShift` function removes the first element of an array and returns the removed element.
@@ -500,7 +800,23 @@ Current music:
 > $jsonJoinArray[music;, ]
 ```
 
-![](https://user-images.githubusercontent.com/70456337/222919976-4e9d3110-7a5f-4653-bcdd-ceaa8bfa58db.png)
+``` discord yaml
+- user_id: 729343563401265193
+  username: NightNutSky
+  color: "#EE7908"
+  content: |
+    !json
+
+- user_id: 566613317972394004
+  username: Fluffy-nyah
+  color: "#748BD4"
+  bot: true
+  verified: true
+  content: |
+    Removed: Paranoid - MADKID
+    Current music:
+    > Ping! 2 - Exyl, Tokyo - Leat'eq
+```
 
 ## $jsonArrayUnshift
 `$jsonArrayUnshift` function adds the value in the front of the array.
@@ -527,7 +843,22 @@ Music:
 > $jsonJoinArray[music;, ]
 ```
 
-![](https://user-images.githubusercontent.com/70456337/222920006-b4547509-d0bd-49b8-b2cd-9d6510f61df1.png)
+``` discord yaml
+- user_id: 729343563401265193
+  username: NightNutSky
+  color: "#EE7908"
+  content: |
+    !json
+
+- user_id: 566613317972394004
+  username: Fluffy-nyah
+  color: "#748BD4"
+  bot: true
+  verified: true
+  content: |
+    Music:
+    > Side Character - Cloudfodder, Paranoid - MADKID, Ping! 2 - Exyl, Tokyo - Leat'eq
+```
 
 ## $jsonArraySort
 `$jsonArraySort` sorts a specific JSON array in ascending order.
@@ -555,7 +886,22 @@ After sorting:
 > $json[data]
 ```
 
-![](https://github.com/caramellya-mei/bdfd-wiki/assets/115384748/f2dbdac1-31bb-4c60-ba93-cf7239829e09)
+``` discord yaml
+- user_id: 729343563401265193
+  username: NightNutSky
+  color: "#EE7908"
+  content: |
+    !json
+
+- user_id: 566613317972394004
+  username: Fluffy-nyah
+  color: "#748BD4"
+  bot: true
+  verified: true
+  content: |
+    After sorting:
+    > [2, 10, 30, Apples, Oranges, apple, banana]
+```
 
 ## $jsonArrayReverse
 `$jsonArrayReverse` reverses the order of a specific JSON array.
@@ -581,7 +927,22 @@ After reversing:
 > $json[fruits]
 ```
 
-![](https://github.com/caramellya-mei/bdfd-wiki/assets/115384748/25fe08af-ce52-4079-afb4-aa4c7537c25a)
+``` discord yaml
+- user_id: 729343563401265193
+  username: NightNutSky
+  color: "#EE7908"
+  content: |
+    !json
+
+- user_id: 566613317972394004
+  username: Fluffy-nyah
+  color: "#748BD4"
+  bot: true
+  verified: true
+  content: |
+    After reversing:
+    > [grape, banana, orange, apple]
+```
 
 ## $jsonJoinArray
 `$jsonJoinArray` function joins a JSON array under the specified key with the given separator.
@@ -610,4 +971,19 @@ Music:
 
 > We separated the list with `, `.
 
-![](https://user-images.githubusercontent.com/70456337/222919940-4476268b-2e2c-4c2c-afab-e70fbb88c507.png)
+``` discord yaml
+- user_id: 729343563401265193
+  username: NightNutSky
+  color: "#EE7908"
+  content: |
+    !json
+
+- user_id: 566613317972394004
+  username: Fluffy-nyah
+  color: "#748BD4"
+  bot: true
+  verified: true
+  content: |
+    Music:
+    > Paranoid - MADKID, Ping! 2 - Exyl, Tokyo - Leat'eq
+```

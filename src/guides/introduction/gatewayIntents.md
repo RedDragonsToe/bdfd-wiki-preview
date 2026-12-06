@@ -43,6 +43,8 @@ This intent is primarily required to fetch the entire list of guild members, and
 The following callbacks require this intent:
 - [`$onJoined[]`](../../callbacks/onJoined.md)
 - [`$onLeave[]`](../../callbacks/onLeave.md)
+- [`$onMemberUpdate[]`](../../callbacks/onMemberUpdate.md)
+- [`$onBoost[]`](../../callbacks/onBoost.md)
 
 #### Message Content Intent
 Unlike the two intents above, Message Content Intent doesn't allow for any new events.
