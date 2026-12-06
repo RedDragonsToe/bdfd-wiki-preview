@@ -9,9 +9,9 @@
 # 2026
 
 ## December
-<details class="changelog-disclosure"><summary><small>106 BDScript functions</small></summary>
+<details class="changelog-disclosure"><summary><span class="changelog-title">BDScript functions</span><span class="changelog-count">106</span></summary>
 
-<details class="changelog-disclosure"><summary><small>Messages and polls (14)</small></summary>
+<details class="changelog-disclosure"><summary><span class="changelog-title">Messages and polls</span><span class="changelog-count">14</span></summary>
 
 - Added [`$forwardMessage[]`](./bdscript/forwardMessage.md).
 - Added [`$silent`](./bdscript/silent.md).
@@ -30,7 +30,7 @@
 
 </details>
 
-<details class="changelog-disclosure"><summary><small>Channels, forums, and threads (15)</small></summary>
+<details class="changelog-disclosure"><summary><span class="changelog-title">Channels, forums, and threads</span><span class="changelog-count">15</span></summary>
 
 - Added [`$channelData[]`](./bdscript/channelData.md).
 - Added [`$modifyVoiceChannel[]`](./bdscript/modifyVoiceChannel.md).
@@ -50,7 +50,7 @@
 
 </details>
 
-<details class="changelog-disclosure"><summary><small>Voice, stages, and soundboards (15)</small></summary>
+<details class="changelog-disclosure"><summary><span class="changelog-title">Voice, stages, and soundboards</span><span class="changelog-count">15</span></summary>
 
 - Added [`$voiceChannelID`](./bdscript/voiceChannelID.md).
 - Added [`$voiceMembers[]`](./bdscript/voiceMembers.md).
@@ -70,7 +70,7 @@
 
 </details>
 
-<details class="changelog-disclosure"><summary><small>Servers (14)</small></summary>
+<details class="changelog-disclosure"><summary><span class="changelog-title">Servers</span><span class="changelog-count">14</span></summary>
 
 - Added `$serverData[]`.
 - Added [`$modifyServer[]`](./bdscript/modifyServer.md).
@@ -89,7 +89,7 @@
 
 </details>
 
-<details class="changelog-disclosure"><summary><small>Members and roles (9)</small></summary>
+<details class="changelog-disclosure"><summary><span class="changelog-title">Members and roles</span><span class="changelog-count">9</span></summary>
 
 - Added `$memberData[]`.
 - Added `$userData[]`.
@@ -103,7 +103,7 @@
 
 </details>
 
-<details class="changelog-disclosure"><summary><small>Emojis, stickers, invites, and webhooks (16)</small></summary>
+<details class="changelog-disclosure"><summary><span class="changelog-title">Emojis, stickers, invites, and webhooks</span><span class="changelog-count">16</span></summary>
 
 - Added `$emojiData[]`.
 - Added [`$modifyEmoji[]`](./bdscript/modifyEmoji.md).
@@ -124,7 +124,7 @@
 
 </details>
 
-<details class="changelog-disclosure"><summary><small>Interactions, AutoMod, and events (17)</small></summary>
+<details class="changelog-disclosure"><summary><span class="changelog-title">Interactions, AutoMod, and events</span><span class="changelog-count">17</span></summary>
 
 - Added [`$interactionData[]`](./bdscript/interactionData.md).
 - Added [`$followUp[]`](./bdscript/followUp.md).
@@ -146,7 +146,7 @@
 
 </details>
 
-<details class="changelog-disclosure"><summary><small>Bot and monetization (6)</small></summary>
+<details class="changelog-disclosure"><summary><span class="changelog-title">Bot and monetization</span><span class="changelog-count">6</span></summary>
 
 - Added [`$setBotStatus[]`](./bdscript/setBotStatus.md).
 - Added [`$modifyBotMember[]`](./bdscript/modifyBotMember.md).
@@ -157,7 +157,7 @@
 
 </details>
 
-<details class="changelog-disclosure"><summary><small>Expanded functions (8)</small></summary>
+<details class="changelog-disclosure"><summary><span class="changelog-title">Expanded functions</span><span class="changelog-count">8</span></summary>
 
 - Updated [`$getMessage[]`](./bdscript/getMessage.md).
 - Updated [`$createChannel[]`](./bdscript/createChannel.md).
@@ -172,9 +172,9 @@
 
 </details>
 
-<details class="changelog-disclosure"><summary><small>28 math and utility functions</small></summary>
+<details class="changelog-disclosure"><summary><span class="changelog-title">math and utility functions</span><span class="changelog-count">28</span></summary>
 
-<details class="changelog-disclosure"><summary><small>Numbers (8)</small></summary>
+<details class="changelog-disclosure"><summary><span class="changelog-title">Numbers</span><span class="changelog-count">8</span></summary>
 
 - Added [`$abs[]`](./bdscript/abs.md).
 - Added [`$pow[]`](./bdscript/pow.md).
@@ -187,7 +187,7 @@
 
 </details>
 
-<details class="changelog-disclosure"><summary><small>Display (5)</small></summary>
+<details class="changelog-disclosure"><summary><span class="changelog-title">Display</span><span class="changelog-count">5</span></summary>
 
 - Added [`$abbreviateNumber[]`](./bdscript/abbreviateNumber.md).
 - Added [`$toOrdinal[]`](./bdscript/toOrdinal.md).
@@ -197,21 +197,21 @@
 
 </details>
 
-<details class="changelog-disclosure"><summary><small>Random (2)</small></summary>
+<details class="changelog-disclosure"><summary><span class="changelog-title">Random</span><span class="changelog-count">2</span></summary>
 
 - Added `$randomInt[]`.
 - Added [`$randomWeighted[]`](./bdscript/randomWeighted.md).
 
 </details>
 
-<details class="changelog-disclosure"><summary><small>Lists (2)</small></summary>
+<details class="changelog-disclosure"><summary><span class="changelog-title">Lists</span><span class="changelog-count">2</span></summary>
 
 - Added [`$listSum[]`](./bdscript/listSum.md).
 - Added [`$jsonArraySum[]`](./bdscript/jsonArraySum.md).
 
 </details>
 
-<details class="changelog-disclosure"><summary><small>Advanced (11)</small></summary>
+<details class="changelog-disclosure"><summary><span class="changelog-title">Advanced</span><span class="changelog-count">11</span></summary>
 
 - Added [`$convertBase[]`](./bdscript/convertBase.md).
 - Added [`$gcd[]`](./bdscript/gcd.md).
@@ -227,7 +227,7 @@
 
 </details>
 
-<details class="changelog-disclosure"><summary><small>Improved functions (5)</small></summary>
+<details class="changelog-disclosure"><summary><span class="changelog-title">Improved functions</span><span class="changelog-count">5</span></summary>
 
 - Improved [`$sqrt[]`](./bdscript/sqrt.md).
 - Improved [`$calculate[]`](./bdscript/calculate.md).
@@ -239,9 +239,9 @@
 
 </details>
 
-<details class="changelog-disclosure"><summary><small>32 event triggers</small></summary>
+<details class="changelog-disclosure"><summary><span class="changelog-title">event triggers</span><span class="changelog-count">32</span></summary>
 
-<details class="changelog-disclosure"><summary><small>Messages (5)</small></summary>
+<details class="changelog-disclosure"><summary><span class="changelog-title">Messages</span><span class="changelog-count">5</span></summary>
 
 - Added [`$onMessageUpdate`](./callbacks/onMessageUpdate.md).
 - Added [`$onBulkDelete`](./callbacks/onBulkDelete.md).
@@ -251,14 +251,14 @@
 
 </details>
 
-<details class="changelog-disclosure"><summary><small>Premium reactions (2)</small></summary>
+<details class="changelog-disclosure"><summary><span class="changelog-title">Premium reactions</span><span class="changelog-count">2</span></summary>
 
 - Added [`$onReactionAdd`](./callbacks/onReactionAdd.md).
 - Added [`$onReactionRemove`](./callbacks/onReactionRemove.md).
 
 </details>
 
-<details class="changelog-disclosure"><summary><small>Members (2)</small></summary>
+<details class="changelog-disclosure"><summary><span class="changelog-title">Members</span><span class="changelog-count">2</span></summary>
 
 - Added [`$onMemberUpdate`](./callbacks/onMemberUpdate.md).
 - Added [`$onBoost`](./callbacks/onBoost.md).
@@ -266,7 +266,7 @@
 
 </details>
 
-<details class="changelog-disclosure"><summary><small>Voice (4)</small></summary>
+<details class="changelog-disclosure"><summary><span class="changelog-title">Voice</span><span class="changelog-count">4</span></summary>
 
 - Added [`$onVoiceJoin`](./callbacks/onVoiceJoin.md).
 - Added [`$onVoiceLeave`](./callbacks/onVoiceLeave.md).
@@ -275,7 +275,7 @@
 
 </details>
 
-<details class="changelog-disclosure"><summary><small>Channels (3)</small></summary>
+<details class="changelog-disclosure"><summary><span class="changelog-title">Channels</span><span class="changelog-count">3</span></summary>
 
 - Added [`$onChannelCreate`](./callbacks/onChannelCreate.md).
 - Added [`$onChannelUpdate`](./callbacks/onChannelUpdate.md).
@@ -283,7 +283,7 @@
 
 </details>
 
-<details class="changelog-disclosure"><summary><small>Threads and forum posts (3)</small></summary>
+<details class="changelog-disclosure"><summary><span class="changelog-title">Threads and forum posts</span><span class="changelog-count">3</span></summary>
 
 - Added [`$onThreadCreate`](./callbacks/onThreadCreate.md).
 - Added [`$onThreadUpdate`](./callbacks/onThreadUpdate.md).
@@ -291,7 +291,7 @@
 
 </details>
 
-<details class="changelog-disclosure"><summary><small>Roles (3)</small></summary>
+<details class="changelog-disclosure"><summary><span class="changelog-title">Roles</span><span class="changelog-count">3</span></summary>
 
 - Added [`$onRoleCreate`](./callbacks/onRoleCreate.md).
 - Added [`$onRoleUpdate`](./callbacks/onRoleUpdate.md).
@@ -299,7 +299,7 @@
 
 </details>
 
-<details class="changelog-disclosure"><summary><small>Server and bot (5)</small></summary>
+<details class="changelog-disclosure"><summary><span class="changelog-title">Server and bot</span><span class="changelog-count">5</span></summary>
 
 - Added [`$onServerUpdate`](./callbacks/onServerUpdate.md).
 - Added [`$onInviteCreate`](./callbacks/onInviteCreate.md).
@@ -309,14 +309,14 @@
 
 </details>
 
-<details class="changelog-disclosure"><summary><small>Moderation (2)</small></summary>
+<details class="changelog-disclosure"><summary><span class="changelog-title">Moderation</span><span class="changelog-count">2</span></summary>
 
 - Added [`$onAuditLog`](./callbacks/onAuditLog.md).
 - Added [`$onAutoModAction`](./callbacks/onAutoModAction.md).
 
 </details>
 
-<details class="changelog-disclosure"><summary><small>Scheduled events (3)</small></summary>
+<details class="changelog-disclosure"><summary><span class="changelog-title">Scheduled events</span><span class="changelog-count">3</span></summary>
 
 - Added [`$onEventCreate`](./callbacks/onEventCreate.md).
 - Added [`$onEventUpdate`](./callbacks/onEventUpdate.md).
@@ -324,7 +324,7 @@
 
 </details>
 
-<details class="changelog-disclosure"><summary><small>Related trigger functions (2)</small></summary>
+<details class="changelog-disclosure"><summary><span class="changelog-title">Related trigger functions</span><span class="changelog-count">2</span></summary>
 
 - Added [`$onInteractionPrefix[]`](./callbacks/onInteractionPrefix.md).
 - Added [`$triggerData[]`](./bdscript/triggerData.md).
@@ -333,7 +333,7 @@
 
 </details>
 
-<details class="changelog-disclosure"><summary><small>14 BDScript 2 Canvas functions</small></summary>
+<details class="changelog-disclosure"><summary><span class="changelog-title">BDScript 2 Canvas functions</span><span class="changelog-count">14</span></summary>
 
 - Added [`$canvasCreate[]`](./bdscript/canvasCreate.md).
 - Added [`$canvasAttach[]`](./bdscript/canvasAttach.md).
@@ -352,15 +352,15 @@
 
 </details>
 
-<details class="changelog-disclosure"><summary><small>9 JSON, date, text, and role functions</small></summary>
+<details class="changelog-disclosure"><summary><span class="changelog-title">JSON, date, text, and role functions</span><span class="changelog-count">9</span></summary>
 
-<details class="changelog-disclosure"><summary><small>JSON (1)</small></summary>
+<details class="changelog-disclosure"><summary><span class="changelog-title">JSON</span><span class="changelog-count">1</span></summary>
 
 - Added [`$jsonKeys[]`](./bdscript/jsonKeys.md).
 
 </details>
 
-<details class="changelog-disclosure"><summary><small>Dates (3)</small></summary>
+<details class="changelog-disclosure"><summary><span class="changelog-title">Dates</span><span class="changelog-count">3</span></summary>
 
 - Added `$weekday[]`.
 - Added `$calendarWeek[]`.
@@ -368,7 +368,7 @@
 
 </details>
 
-<details class="changelog-disclosure"><summary><small>Text (3)</small></summary>
+<details class="changelog-disclosure"><summary><span class="changelog-title">Text</span><span class="changelog-count">3</span></summary>
 
 - Added `$startsWith[]`.
 - Added `$endsWith[]`.
@@ -376,7 +376,7 @@
 
 </details>
 
-<details class="changelog-disclosure"><summary><small>Roles (2)</small></summary>
+<details class="changelog-disclosure"><summary><span class="changelog-title">Roles</span><span class="changelog-count">2</span></summary>
 
 - Added `$hasAllRoles[]`.
 - Added `$hasAnyRoles[]`.
