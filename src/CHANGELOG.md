@@ -149,7 +149,7 @@
 }
 
 .changelog-explorer {
-  --figure-accent: var(--link-color);
+  --changelog-accent: var(--link-color);
   border-block: 1px solid color-mix(in srgb, var(--link-color) 20%, transparent);
   margin: 0 0 3rem;
   padding: 1.25rem 0 1.5rem;
@@ -200,116 +200,88 @@ main [hidden] {
 .changelog-year-field {
   align-items: center;
   display: grid;
-  gap: 0.5rem 0.25rem;
+  gap: 0.35rem 0.75rem;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  min-height: 15rem;
+  grid-template-rows: auto minmax(7.5rem, auto) auto;
+  min-height: 17rem;
   padding: 0.35rem 0 0.6rem;
 }
 
-.changelog-figure {
-  align-items: center;
+.changelog-year-link {
   appearance: none;
   background: transparent;
   border: 0;
-  color: var(--text-secondary);
+  border-bottom: 2px solid color-mix(in srgb, var(--changelog-accent) 42%, transparent);
+  color: var(--changelog-accent);
   cursor: pointer;
-  display: flex;
-  flex-direction: column;
   font: inherit;
-  gap: 0.45rem;
+  font-size: clamp(1.2rem, 2.4vw, 1.8rem);
+  font-weight: 700;
   justify-self: center;
+  letter-spacing: -0.03em;
+  line-height: 1;
   min-width: 0;
-  padding: 0.4rem;
+  padding: 0.35em 0.1em 0.45em;
   text-align: center;
-  text-decoration: none;
+  transition:
+    border-color 180ms ease-out,
+    transform 180ms ease-out;
 }
 
-.changelog-figure-mark {
-  --mark-size: 5.25rem;
-  display: block;
-  filter: drop-shadow(0 7px 13px color-mix(in srgb, var(--figure-accent) 25%, transparent));
-  position: relative;
-  width: var(--mark-size);
+.changelog-year-link:nth-of-type(-n + 4) {
+  grid-row: 1;
 }
 
-.changelog-figure-mark::before {
-  background: radial-gradient(ellipse, color-mix(in srgb, var(--figure-accent) 48%, transparent), transparent 70%);
-  border-radius: 50%;
-  content: "";
-  filter: blur(12px);
-  inset: 12%;
-  opacity: 0.7;
-  position: absolute;
-  transform: scale(1.2);
+.changelog-year-link:nth-of-type(n + 5) {
+  grid-row: 3;
 }
 
-.changelog-figure-mark svg {
-  animation: changelog-figure-float 6.5s ease-in-out var(--float-delay, 0s) infinite;
-  display: block;
-  height: auto;
-  overflow: visible;
-  position: relative;
-  transform-box: fill-box;
-  transform-origin: center;
-  width: 100%;
-}
-
-.changelog-figure-mark .figure-shell {
-  fill: color-mix(in srgb, var(--figure-accent) 20%, var(--card-bg));
-  stroke: var(--figure-accent);
-  stroke-width: 2;
-}
-
-.changelog-figure-mark .figure-facets {
-  fill: none;
-  opacity: 0.52;
-  stroke: var(--figure-accent);
-  stroke-width: 1.5;
-}
-
-.changelog-figure-mark .figure-code {
-  fill: none;
-  stroke: var(--text-primary);
-  stroke-linecap: square;
-  stroke-linejoin: bevel;
-  stroke-width: 5;
-}
-
-.changelog-figure-mark .figure-dot {
-  fill: var(--text-primary);
-}
-
-.changelog-year-figure:nth-child(4n + 2) {
-  margin-top: 1.2rem;
-}
-
-.changelog-year-figure:nth-child(4n + 3) {
-  margin-top: -0.5rem;
-}
-
-.changelog-year-figure:nth-child(4n) {
-  margin-top: 0.7rem;
+.changelog-year-link:hover,
+.changelog-year-link:focus-visible {
+  border-color: var(--changelog-accent);
+  transform: translateY(-2px);
 }
 
 .changelog-year-label {
-  color: var(--text-secondary);
-  font-size: 1.05em;
-  font-weight: 650;
-  line-height: 1.2;
+  color: inherit;
 }
 
-.changelog-figure:hover .changelog-figure-mark,
-.changelog-figure:focus-visible .changelog-figure-mark {
-  filter: drop-shadow(0 9px 18px color-mix(in srgb, var(--figure-accent) 48%, transparent));
+.changelog-brand-mark {
+  --mark-size: 7.5rem;
+  animation: changelog-brand-float 6.5s ease-in-out infinite;
+  display: block;
+  grid-column: 2 / span 2;
+  grid-row: 2;
+  justify-self: center;
+  perspective: 900px;
+  position: relative;
+  transform-style: preserve-3d;
+  width: var(--mark-size);
 }
 
-.changelog-figure:hover .changelog-year-label,
-.changelog-figure:focus-visible .changelog-year-label {
-  color: var(--text-primary);
+.changelog-brand-mark::before {
+  background: color-mix(in srgb, var(--changelog-accent) 58%, #24143f);
+  border-radius: 20%;
+  content: "";
+  inset: 0;
+  position: absolute;
+  transform: translate3d(7px, 8px, -8px) rotateY(-12deg) rotateX(7deg);
 }
 
-.changelog-year-figure:focus-visible,
-.changelog-month-figure:focus-visible,
+.changelog-brand-mark img {
+  border-radius: 20%;
+  display: block;
+  height: auto;
+  position: relative;
+  transform: translateZ(8px) rotateY(-12deg) rotateX(7deg);
+  filter:
+    drop-shadow(0 10px 14px color-mix(in srgb, var(--changelog-accent) 24%, transparent))
+    drop-shadow(0 20px 24px rgb(0 0 0 / 24%));
+  width: 100%;
+}
+
+.changelog-year-link:focus-visible,
+.changelog-month-link:focus-visible,
 .changelog-years-back:focus-visible {
   outline: 2px solid var(--link-color);
   outline-offset: 4px;
@@ -323,22 +295,27 @@ main [hidden] {
 }
 
 .changelog-year-anchor {
+  align-items: center;
   display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
   justify-content: center;
   padding-top: 0.25rem;
 }
 
-.changelog-year-anchor .changelog-figure-mark {
+.changelog-year-anchor .changelog-brand-mark {
   --mark-size: 4.5rem;
 }
 
-.changelog-year-anchor .changelog-year-figure {
-  cursor: pointer;
+.changelog-selected-year {
+  color: var(--changelog-accent);
+  font-size: 1.05em;
+  font-weight: 700;
 }
 
 .changelog-month-panel {
-  background: color-mix(in srgb, var(--figure-accent) 5%, var(--card-bg));
-  border: 1px solid color-mix(in srgb, var(--figure-accent) 24%, transparent);
+  background: color-mix(in srgb, var(--changelog-accent) 5%, var(--card-bg));
+  border: 1px solid color-mix(in srgb, var(--changelog-accent) 24%, transparent);
   border-radius: 10px;
   box-shadow: 0 10px 24px rgb(0 0 0 / 18%);
   min-width: 0;
@@ -347,7 +324,7 @@ main [hidden] {
 }
 
 .changelog-month-panel::before {
-  background: color-mix(in srgb, var(--figure-accent) 58%, transparent);
+  background: color-mix(in srgb, var(--changelog-accent) 58%, transparent);
   content: "";
   height: 1px;
   left: -0.85rem;
@@ -409,36 +386,25 @@ main [hidden] {
   margin-top: 0.65rem;
 }
 
-.changelog-month-figure {
-  align-items: center;
-  border-radius: 6px;
-  color: var(--text-secondary);
-  display: flex;
-  gap: 0.4rem;
+.changelog-month-link {
+  border-bottom: 1px solid color-mix(in srgb, var(--changelog-accent) 34%, transparent);
+  color: var(--changelog-accent);
+  display: block;
+  line-height: 1.4;
   min-width: 0;
-  padding: 0.2rem 0.3rem;
+  padding: 0.3rem 0.1rem;
   text-decoration: none;
-  text-underline-offset: 0.2em;
-}
-
-.changelog-month-figure .changelog-figure-mark {
-  --mark-size: 2.1rem;
-  flex: 0 0 var(--mark-size);
-}
-
-.changelog-month-figure .figure-code {
-  stroke-width: 6;
 }
 
 .changelog-month-label {
   font-size: 0.9em;
-  line-height: 1.25;
   overflow-wrap: anywhere;
 }
 
-.changelog-month-figure:hover,
-.changelog-month-figure[aria-current="location"] {
-  background: color-mix(in srgb, var(--figure-accent) 11%, transparent);
+.changelog-month-link:hover,
+.changelog-month-link[aria-current="location"] {
+  background: color-mix(in srgb, var(--changelog-accent) 11%, transparent);
+  border-color: var(--changelog-accent);
   color: var(--text-primary);
 }
 
@@ -457,60 +423,48 @@ main [hidden] {
   width: 1px;
 }
 
-@keyframes changelog-figure-float {
+@keyframes changelog-brand-float {
   0%, 100% {
-    transform: translateY(0) rotate(-1deg);
+    transform: translateY(0);
   }
   50% {
-    transform: translateY(-5px) rotate(1deg);
+    transform: translateY(-7px);
   }
 }
 
 @media (max-width: 700px) {
   .changelog-year-field {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    min-height: 18rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto minmax(7.5rem, auto) auto auto;
+    min-height: 22rem;
   }
 
-  .changelog-year-figure {
-    margin-block-start: 0;
+  .changelog-year-link:nth-of-type(n) {
+    grid-row: auto;
   }
 
-  .changelog-year-figure:nth-child(3n + 2) {
-    margin-block-start: 1rem;
+  .changelog-brand-mark {
+    grid-column: 1 / -1;
+    grid-row: 3;
   }
 
-  .changelog-year-figure:nth-child(3n) {
-    margin-block-start: -0.35rem;
+  .changelog-month-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 520px) {
   .changelog-year-detail:not([hidden]) {
     gap: 0.5rem;
-    grid-template-columns: 4.5rem minmax(0, 1fr);
+    grid-template-columns: 3.8rem minmax(0, 1fr);
   }
 
-  .changelog-year-anchor .changelog-figure-mark {
-    --mark-size: 3.6rem;
+  .changelog-year-anchor .changelog-brand-mark {
+    --mark-size: 3.3rem;
   }
 
   .changelog-month-panel {
     padding: 0.65rem;
-  }
-
-  .changelog-month-grid {
-    gap: 0.15rem 0.2rem;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .changelog-month-figure {
-    gap: 0.25rem;
-    padding-inline: 0.1rem;
-  }
-
-  .changelog-month-figure .changelog-figure-mark {
-    --mark-size: 1.75rem;
   }
 
   .changelog-month-label {
@@ -523,7 +477,7 @@ main [hidden] {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .changelog-figure-mark svg {
+  .changelog-brand-mark {
     animation: none;
   }
 }

@@ -65,29 +65,22 @@ if (changelogIndex) {
 		const status = explorer.querySelector(".changelog-explorer-status");
 		const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-		function createFigureMark() {
+		function createBrandMark() {
 			const mark = document.createElement("span");
-			mark.className = "changelog-figure-mark";
-			mark.setAttribute("aria-hidden", "true");
-			mark.innerHTML = `
-				<svg viewBox="0 0 96 96" focusable="false">
-					<path class="figure-shell" d="M48 4 87 27v42L48 92 9 69V27Z"></path>
-					<path class="figure-facets" d="M48 4v44m39-21L48 48 9 27m39 21v44"></path>
-					<path class="figure-code" d="m36 34-8 8 8 8m24-16 8 8-8 8"></path>
-					<circle class="figure-dot" cx="43" cy="42" r="2.2"></circle>
-					<circle class="figure-dot" cx="48" cy="42" r="2.2"></circle>
-					<circle class="figure-dot" cx="53" cy="42" r="2.2"></circle>
-				</svg>
-			`;
+			mark.className = "changelog-brand-mark";
+			const logo = document.createElement("img");
+			logo.src = "./assets/logo192.png";
+			logo.alt = "BDFD logo";
+			mark.append(logo);
 			return mark;
 		}
 
-		function animateMove(button, from, to) {
-			if (reducedMotion.matches || !from.width || !to.width || typeof button.animate !== "function") {
+		function animateMove(element, from, to) {
+			if (reducedMotion.matches || !from.width || !to.width || typeof element.animate !== "function") {
 				return;
 			}
 
-			button.animate(
+			element.animate(
 				[
 					{
 						transform: `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${from.width / to.width})`,
@@ -120,20 +113,19 @@ if (changelogIndex) {
 					.filter((month) => month.label && month.href);
 
 				const button = document.createElement("button");
-				button.className = "changelog-figure changelog-year-figure";
+				button.className = "changelog-year-link";
 				button.type = "button";
 				button.dataset.order = String(order);
 				button.setAttribute("aria-controls", "changelog-month-panel");
 				button.setAttribute("aria-expanded", "false");
 				button.setAttribute("aria-label", `Explore ${year} and its ${months.length} months`);
-				button.style.setProperty("--figure-accent", accents[order % accents.length]);
-				button.style.setProperty("--float-delay", `${-order * 0.43}s`);
+				button.style.setProperty("--changelog-accent", accents[order % accents.length]);
 
 				const label = document.createElement("span");
 				label.className = "changelog-year-label";
 				label.textContent = year;
 
-				button.append(createFigureMark(), label);
+				button.append(label);
 
 				return {
 					year,
@@ -147,6 +139,8 @@ if (changelogIndex) {
 			.filter(Boolean);
 
 		if (entries.length) {
+			const brandMark = createBrandMark();
+
 			function prepareHistory() {
 				const main = document.querySelector("main");
 				const missingYear = entries.find((entry) => {
@@ -279,18 +273,17 @@ if (changelogIndex) {
 
 			function makeMonthLink(month, entry, monthOrder) {
 				const link = document.createElement("a");
-				link.className = "changelog-month-figure";
+				link.className = "changelog-month-link";
 				link.href = month.href;
 				link.style.setProperty(
-					"--figure-accent",
+					"--changelog-accent",
 					accents[(entry.order + monthOrder + 1) % accents.length],
 				);
-				link.style.setProperty("--float-delay", `${-monthOrder * 0.37}s`);
 
 				const label = document.createElement("span");
 				label.className = "changelog-month-label";
 				label.textContent = month.label;
-				link.append(createFigureMark(), label);
+				link.append(label);
 
 				link.addEventListener("click", () => {
 					status.textContent = `Opening ${month.label} ${entry.year} updates.`;
@@ -314,15 +307,17 @@ if (changelogIndex) {
 					showYears({ animate: false, focus: false });
 				}
 
-				const button = entry.button;
-				const from = button.getBoundingClientRect();
+				const from = brandMark.getBoundingClientRect();
 
 				yearField.hidden = true;
 				yearDetail.hidden = false;
-				yearAnchor.replaceChildren(button);
-				button.classList.add("is-selected");
-				button.setAttribute("aria-expanded", "true");
-				monthPanel.style.setProperty("--figure-accent", entry.accent);
+				const selectedYear = document.createElement("span");
+				selectedYear.className = "changelog-selected-year";
+				selectedYear.textContent = entry.year;
+				yearAnchor.replaceChildren(brandMark, selectedYear);
+				entry.button.setAttribute("aria-expanded", "true");
+				brandMark.style.setProperty("--changelog-accent", entry.accent);
+				monthPanel.style.setProperty("--changelog-accent", entry.accent);
 				monthHeading.textContent = `Months in ${entry.year}`;
 				allUpdatesLink.href = entry.allUpdatesHref;
 				allUpdatesLink.textContent = `View all of ${entry.year}`;
@@ -332,17 +327,17 @@ if (changelogIndex) {
 				explorer.dataset.state = "months";
 				activeEntry = entry;
 
-				const to = button.getBoundingClientRect();
+				const to = brandMark.getBoundingClientRect();
 				if (animate) {
-					animateMove(button, from, to);
+					animateMove(brandMark, from, to);
 				}
 
 				syncCurrentMonth(window.location.hash);
 				status.textContent = `Months in ${entry.year} are shown. Choose one to read its updates.`;
 				if (focus) {
 					requestAnimationFrame(() => {
-						if (activeEntry === entry && button.isConnected) {
-							button.focus({ preventScroll: true });
+						if (activeEntry === entry && brandMark.isConnected) {
+							backButton.focus({ preventScroll: true });
 						}
 					});
 				}
@@ -356,22 +351,20 @@ if (changelogIndex) {
 				hideHistory();
 				const entry = activeEntry;
 				const button = entry.button;
-				const from = button.getBoundingClientRect();
+				const from = brandMark.getBoundingClientRect();
 
-				button.classList.remove("is-selected");
 				button.setAttribute("aria-expanded", "false");
 				yearDetail.hidden = true;
 				yearField.hidden = false;
-				const next = Array.from(yearField.children).find(
-					(child) => Number(child.dataset.order) > entry.order,
-				);
-				yearField.insertBefore(button, next || null);
+				yearAnchor.replaceChildren();
+				brandMark.style.removeProperty("--changelog-accent");
+				yearField.append(brandMark);
 				explorer.dataset.state = "years";
 				activeEntry = null;
 
-				const to = button.getBoundingClientRect();
+				const to = brandMark.getBoundingClientRect();
 				if (animate) {
-					animateMove(button, from, to);
+					animateMove(brandMark, from, to);
 				}
 				if (focus) {
 					button.focus();
@@ -396,6 +389,7 @@ if (changelogIndex) {
 				});
 				yearField.append(entry.button);
 			}
+			yearField.append(brandMark);
 
 			backButton.addEventListener("click", () => showYears({ clearHash: true }));
 			document.addEventListener("keydown", (event) => {
