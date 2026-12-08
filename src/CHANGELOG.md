@@ -155,6 +155,10 @@
   padding: 1.25rem 0 1.5rem;
 }
 
+.changelog-explorer [hidden] {
+  display: none !important;
+}
+
 .changelog-explorer-heading {
   margin-bottom: 0.75rem;
 }
