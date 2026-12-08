@@ -648,7 +648,7 @@
 </ul>
 </nav>
 </details>
-<script src="./theme/changelog-index.js" defer></script>
+<script src="./theme/changelog-index.js?v=0a7797ce" defer></script>
 
 # 2026
 
