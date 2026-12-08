@@ -283,20 +283,7 @@
 </ul>
 </nav>
 </details>
-<script>
-(() => {
-  const index = document.querySelector(".changelog-index");
-  if (!index) return;
-
-  const desktop = window.matchMedia("(min-width: 1500px)");
-  const syncIndex = () => {
-    index.open = desktop.matches;
-  };
-
-  syncIndex();
-  desktop.addEventListener("change", syncIndex);
-})();
-</script>
+<script src="./theme/changelog-index.js" defer></script>
 
 # 2026
 
