@@ -147,7 +147,135 @@ if (changelogIndex) {
 			.filter(Boolean);
 
 		if (entries.length) {
+			function prepareHistory() {
+				const main = document.querySelector("main");
+				const missingYear = entries.find((entry) => {
+					entry.yearHeading = document.getElementById(entry.year);
+					return entry.yearHeading?.tagName !== "H1";
+				});
+				const missingMonth = entries.flatMap((entry) =>
+					entry.months
+						.map((month) => {
+							month.heading = document.getElementById(month.href.slice(1));
+							return month.heading?.tagName === "H2" ? null : `${entry.year} ${month.label}`;
+						})
+						.filter(Boolean),
+				);
+
+				if (!main || missingYear || missingMonth.length) {
+					console.error("Unable to enhance the changelog because a year or month heading is missing.", {
+						missingYear: missingYear?.year,
+						missingMonth,
+					});
+					throw new Error("Changelog navigation could not be initialized.");
+				}
+
+				const archives = Array.from(main.querySelectorAll("details")).filter(
+					(disclosure) =>
+						disclosure.querySelector(":scope > summary")?.textContent.trim() === "Previous Updates",
+				);
+
+				for (const archive of archives) {
+					archive.classList.add("changelog-archive");
+					archive.hidden = true;
+					archive.open = false;
+				}
+
+				const sections = new Map();
+				for (const entry of entries) {
+					entry.yearHeading.hidden = true;
+
+					for (const month of entry.months) {
+						const section = document.createElement("section");
+						section.className = "changelog-month-content";
+						section.hidden = true;
+						month.heading.before(section);
+
+						let node = month.heading;
+						while (node) {
+							const next = node.nextSibling;
+							if (node !== month.heading && node.nodeType === Node.ELEMENT_NODE) {
+								if (node.matches("h1, h2")) {
+									break;
+								}
+
+								if (
+									node.matches("details") &&
+									node.querySelector(":scope > summary")?.textContent.trim() === "Previous Updates"
+								) {
+									break;
+								}
+							}
+
+							section.append(node);
+							node = next;
+						}
+
+						month.content = section;
+						sections.set(month.href, section);
+					}
+				}
+
+				const notes = Array.from(main.children).filter((element) =>
+					element.classList.contains("admonition"),
+				);
+				for (const note of notes) {
+					note.hidden = true;
+				}
+
+				return { archives, notes, sections };
+			}
+
+			const history = prepareHistory();
 			let activeEntry = null;
+
+			function hideHistory() {
+				for (const section of history.sections.values()) {
+					section.hidden = true;
+				}
+				for (const entry of entries) {
+					entry.yearHeading.hidden = true;
+				}
+				for (const archive of history.archives) {
+					archive.hidden = true;
+					archive.open = false;
+				}
+				for (const note of history.notes) {
+					note.hidden = true;
+				}
+			}
+
+			function showMonth(entry, month) {
+				hideHistory();
+				entry.yearHeading.hidden = false;
+				month.content.hidden = false;
+
+				const archive = month.content.closest(".changelog-archive");
+				if (archive) {
+					archive.hidden = false;
+					archive.open = true;
+				}
+
+				status.textContent = `Showing ${month.label} ${entry.year} updates.`;
+				requestAnimationFrame(() => month.content.scrollIntoView({ block: "start" }));
+			}
+
+			function showYearUpdates(entry) {
+				hideHistory();
+				entry.yearHeading.hidden = false;
+
+				for (const month of entry.months) {
+					month.content.hidden = false;
+					const archive = month.content.closest(".changelog-archive");
+					if (archive) {
+						archive.hidden = false;
+						archive.open = true;
+					}
+				}
+
+				status.textContent = `Showing all ${entry.year} updates.`;
+				requestAnimationFrame(() => entry.yearHeading.scrollIntoView({ block: "start" }));
+			}
 
 			function makeMonthLink(month, entry, monthOrder) {
 				const link = document.createElement("a");
@@ -210,7 +338,7 @@ if (changelogIndex) {
 				}
 
 				syncCurrentMonth(window.location.hash);
-				status.textContent = `Months in ${entry.year} are shown. Choose one to jump to its updates.`;
+				status.textContent = `Months in ${entry.year} are shown. Choose one to read its updates.`;
 				if (focus) {
 					requestAnimationFrame(() => {
 						if (activeEntry === entry && button.isConnected) {
@@ -220,11 +348,12 @@ if (changelogIndex) {
 				}
 			}
 
-			function showYears({ animate = true, focus = true } = {}) {
+			function showYears({ animate = true, focus = true, clearHash = false } = {}) {
 				if (!activeEntry) {
 					return;
 				}
 
+				hideHistory();
 				const entry = activeEntry;
 				const button = entry.button;
 				const from = button.getBoundingClientRect();
@@ -247,13 +376,20 @@ if (changelogIndex) {
 				if (focus) {
 					button.focus();
 				}
+				if (clearHash && window.location.hash) {
+					window.history.replaceState(
+						null,
+						"",
+						window.location.pathname + window.location.search,
+					);
+				}
 				status.textContent = "Choose a year to browse its updates.";
 			}
 
 			for (const entry of entries) {
 				entry.button.addEventListener("click", () => {
 					if (activeEntry === entry) {
-						showYears();
+						showYears({ clearHash: true });
 					} else {
 						showYear(entry, { focus: true });
 					}
@@ -261,11 +397,11 @@ if (changelogIndex) {
 				yearField.append(entry.button);
 			}
 
-			backButton.addEventListener("click", () => showYears());
+			backButton.addEventListener("click", () => showYears({ clearHash: true }));
 			document.addEventListener("keydown", (event) => {
 				if (event.key === "Escape" && activeEntry) {
 					event.preventDefault();
-					showYears();
+					showYears({ clearHash: true });
 				}
 			});
 
@@ -287,8 +423,15 @@ if (changelogIndex) {
 				if (entry) {
 					if (activeEntry !== entry) {
 						showYear(entry, { animate: false, focus: false });
-					} else {
+					}
+
+					const month = entry.months.find((candidate) => candidate.href === hash);
+					if (month) {
 						syncCurrentMonth(hash);
+						showMonth(entry, month);
+					} else {
+						syncCurrentMonth("");
+						showYearUpdates(entry);
 					}
 				}
 			}

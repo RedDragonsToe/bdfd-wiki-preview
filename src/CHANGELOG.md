@@ -159,6 +159,22 @@
   display: none !important;
 }
 
+main [hidden] {
+  display: none !important;
+}
+
+.changelog-archive > summary {
+  display: none;
+}
+
+.changelog-month-content {
+  margin-bottom: 2.5rem;
+}
+
+.changelog-month-content > h2 {
+  scroll-margin-top: 1.5rem;
+}
+
 .changelog-explorer-heading {
   margin-bottom: 0.75rem;
 }
@@ -648,7 +664,7 @@
 </ul>
 </nav>
 </details>
-<script src="./theme/changelog-index.js?v=0a7797ce" defer></script>
+<script src="./theme/changelog-index.js?v=1a9d8c2f" defer></script>
 
 # 2026
 
