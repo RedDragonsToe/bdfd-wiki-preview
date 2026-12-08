@@ -212,7 +212,7 @@ if (changelogIndex) {
 				syncCurrentMonth(window.location.hash);
 				status.textContent = `Months in ${entry.year} are shown. Choose one to jump to its updates.`;
 				if (focus) {
-					button.focus();
+					button.focus({ preventScroll: true });
 				}
 			}
 
@@ -251,7 +251,7 @@ if (changelogIndex) {
 					if (activeEntry === entry) {
 						showYears();
 					} else {
-						showYear(entry);
+						showYear(entry, { focus: true });
 					}
 				});
 				yearField.append(entry.button);
