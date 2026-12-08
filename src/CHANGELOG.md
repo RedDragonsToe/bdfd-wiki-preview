@@ -27,9 +27,9 @@
   border-radius: 6px;
   color: var(--text-secondary);
   display: flex;
-  font-size: 0.9rem;
+  font-size: 1em;
   font-weight: 600;
-  padding: 0.45rem 0.65rem;
+  padding: 0.45em 0.65em;
 }
 
 .changelog-index > summary::before,
@@ -37,12 +37,12 @@
   border-bottom: 1.5px solid var(--link-color);
   border-right: 1.5px solid var(--link-color);
   content: "";
-  flex: 0 0 6px;
-  height: 6px;
-  margin-right: 0.6rem;
+  flex: 0 0 7px;
+  height: 7px;
+  margin-right: 0.6em;
   transform: rotate(-45deg);
   transition: transform 120ms ease-out;
-  width: 6px;
+  width: 7px;
 }
 
 .changelog-index[open] > summary::before,
@@ -54,10 +54,10 @@
   background: var(--card-bg);
   border: 1px solid color-mix(in srgb, var(--link-color) 18%, transparent);
   border-radius: 8px;
-  margin-top: 0.4rem;
+  margin-top: 0.4em;
   max-height: 60vh;
   overflow-y: auto;
-  padding: 0.45rem;
+  padding: 0.45em;
 }
 
 .changelog-index-years,
@@ -68,14 +68,14 @@
 }
 
 .changelog-index-years > li + li {
-  margin-top: 0.15rem;
+  margin-top: 0.15em;
 }
 
 .changelog-index-year > summary {
   border-radius: 4px;
   color: var(--text-secondary);
-  font-size: 0.9rem;
-  padding: 0.3rem 0.4rem;
+  font-size: 1em;
+  padding: 0.35em 0.45em;
 }
 
 .changelog-index-year[open] > summary,
@@ -85,16 +85,16 @@
 }
 
 .changelog-index-year > ul {
-  padding: 0.1rem 0 0.35rem 1.1rem;
+  padding: 0.1em 0 0.45em 1.1em;
 }
 
 .changelog-index-year a {
   border-radius: 4px;
   color: var(--text-secondary);
   display: block;
-  font-size: 0.8rem;
-  line-height: 1.35;
-  padding: 0.18rem 0.3rem;
+  font-size: 0.9em;
+  line-height: 1.4;
+  padding: 0.2em 0.35em;
   text-decoration: none;
 }
 
@@ -109,7 +109,7 @@
   outline-offset: 2px;
 }
 
-@media (min-width: 1500px) {
+@media (min-width: 1600px) {
   .changelog-index {
     background: var(--card-bg);
     border: 1px solid color-mix(in srgb, var(--link-color) 18%, transparent);
@@ -117,19 +117,19 @@
     margin: 0;
     max-height: calc(100vh - 112px);
     overflow-y: auto;
-    padding: 0.45rem;
+    padding: 0.45em;
     position: fixed;
     left: calc(50% + 552px);
     right: auto;
     top: 88px;
-    width: 168px;
+    width: 210px;
     z-index: 20;
   }
 
   .changelog-index > summary {
     border: 0;
     border-radius: 4px;
-    padding: 0.3rem 0.4rem 0.55rem;
+    padding: 0.35em 0.45em 0.55em;
   }
 
   .changelog-index > nav {
