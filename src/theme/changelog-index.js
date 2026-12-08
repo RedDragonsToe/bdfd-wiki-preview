@@ -212,7 +212,11 @@ if (changelogIndex) {
 				syncCurrentMonth(window.location.hash);
 				status.textContent = `Months in ${entry.year} are shown. Choose one to jump to its updates.`;
 				if (focus) {
-					button.focus({ preventScroll: true });
+					requestAnimationFrame(() => {
+						if (activeEntry === entry && button.isConnected) {
+							button.focus({ preventScroll: true });
+						}
+					});
 				}
 			}
 
@@ -258,7 +262,7 @@ if (changelogIndex) {
 			}
 
 			backButton.addEventListener("click", () => showYears());
-			explorer.addEventListener("keydown", (event) => {
+			document.addEventListener("keydown", (event) => {
 				if (event.key === "Escape" && activeEntry) {
 					event.preventDefault();
 					showYears();
