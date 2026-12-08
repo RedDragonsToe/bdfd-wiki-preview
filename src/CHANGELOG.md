@@ -5,10 +5,298 @@
   visibility: hidden;
 }
 
-.content main {
-  max-width: 1100px;
+.changelog-index {
+  color: var(--text-secondary);
+  margin: 0 0 1.5rem;
+}
+
+.changelog-index > summary,
+.changelog-index-year > summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.changelog-index > summary::-webkit-details-marker,
+.changelog-index-year > summary::-webkit-details-marker {
+  display: none;
+}
+
+.changelog-index > summary {
+  align-items: center;
+  border: 1px solid color-mix(in srgb, var(--link-color) 20%, transparent);
+  border-radius: 6px;
+  color: var(--text-secondary);
+  display: flex;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.45rem 0.65rem;
+}
+
+.changelog-index > summary::before,
+.changelog-index-year > summary::before {
+  border-bottom: 1.5px solid var(--link-color);
+  border-right: 1.5px solid var(--link-color);
+  content: "";
+  flex: 0 0 6px;
+  height: 6px;
+  margin-right: 0.6rem;
+  transform: rotate(-45deg);
+  transition: transform 120ms ease-out;
+  width: 6px;
+}
+
+.changelog-index[open] > summary::before,
+.changelog-index-year[open] > summary::before {
+  transform: rotate(45deg);
+}
+
+.changelog-index > nav {
+  background: var(--card-bg);
+  border: 1px solid color-mix(in srgb, var(--link-color) 18%, transparent);
+  border-radius: 8px;
+  margin-top: 0.4rem;
+  max-height: 60vh;
+  overflow-y: auto;
+  padding: 0.45rem;
+}
+
+.changelog-index-years,
+.changelog-index-year > ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.changelog-index-years > li + li {
+  margin-top: 0.15rem;
+}
+
+.changelog-index-year > summary {
+  border-radius: 4px;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  padding: 0.3rem 0.4rem;
+}
+
+.changelog-index-year[open] > summary,
+.changelog-index-year > summary:hover {
+  background: color-mix(in srgb, var(--link-color) 8%, var(--card-bg));
+  color: var(--text-primary);
+}
+
+.changelog-index-year > ul {
+  padding: 0.1rem 0 0.35rem 1.1rem;
+}
+
+.changelog-index-year a {
+  border-radius: 4px;
+  color: var(--text-secondary);
+  display: block;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  padding: 0.18rem 0.3rem;
+  text-decoration: none;
+}
+
+.changelog-index-year a:hover {
+  background: color-mix(in srgb, var(--link-color) 10%, var(--card-bg));
+  color: var(--link-color);
+}
+
+.changelog-index a:focus-visible,
+.changelog-index summary:focus-visible {
+  outline: 2px solid var(--link-color);
+  outline-offset: 2px;
+}
+
+@media (min-width: 1500px) {
+  .changelog-index {
+    background: var(--card-bg);
+    border: 1px solid color-mix(in srgb, var(--link-color) 18%, transparent);
+    border-radius: 8px;
+    margin: 0;
+    max-height: calc(100vh - 112px);
+    overflow-y: auto;
+    padding: 0.45rem;
+    position: fixed;
+    right: 24px;
+    top: 88px;
+    width: 168px;
+    z-index: 20;
+  }
+
+  .changelog-index > summary {
+    border: 0;
+    border-radius: 4px;
+    padding: 0.3rem 0.4rem 0.55rem;
+  }
+
+  .changelog-index > nav {
+    border: 0;
+    margin-top: 0;
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .changelog-index > summary::before,
+  .changelog-index-year > summary::before {
+    transition: none;
+  }
 }
 </style>
+
+<details class="changelog-index">
+<summary>Browse updates</summary>
+<nav aria-label="Changelog by year">
+<ul class="changelog-index-years">
+  <li>
+    <details class="changelog-index-year" open>
+      <summary>2026</summary>
+      <ul>
+        <li><a href="#2026">All updates</a></li>
+        <li><a href="#december">December</a></li>
+        <li><a href="#november">November</a></li>
+        <li><a href="#october">October</a></li>
+        <li><a href="#august">August</a></li>
+        <li><a href="#july">July</a></li>
+        <li><a href="#june">June</a></li>
+        <li><a href="#april">April</a></li>
+        <li><a href="#february">February</a></li>
+        <li><a href="#january">January</a></li>
+      </ul>
+    </details>
+  </li>
+  <li>
+    <details class="changelog-index-year">
+      <summary>2025</summary>
+      <ul>
+        <li><a href="#2025">All updates</a></li>
+        <li><a href="#december-1">December</a></li>
+        <li><a href="#november-1">November</a></li>
+        <li><a href="#october-1">October</a></li>
+        <li><a href="#september">September</a></li>
+        <li><a href="#july-1">July</a></li>
+        <li><a href="#february-1">February</a></li>
+        <li><a href="#january-1">January</a></li>
+      </ul>
+    </details>
+  </li>
+  <li>
+    <details class="changelog-index-year">
+      <summary>2024</summary>
+      <ul>
+        <li><a href="#2024">All updates</a></li>
+        <li><a href="#august-1">August</a></li>
+        <li><a href="#july-2">July</a></li>
+        <li><a href="#june-1">June</a></li>
+        <li><a href="#march">March</a></li>
+      </ul>
+    </details>
+  </li>
+  <li>
+    <details class="changelog-index-year">
+      <summary>2023</summary>
+      <ul>
+        <li><a href="#2023">All updates</a></li>
+        <li><a href="#june-2">June</a></li>
+        <li><a href="#may">May</a></li>
+        <li><a href="#april-1">April</a></li>
+        <li><a href="#march-1">March</a></li>
+        <li><a href="#february-2">February</a></li>
+        <li><a href="#january-2">January</a></li>
+      </ul>
+    </details>
+  </li>
+  <li>
+    <details class="changelog-index-year">
+      <summary>2022</summary>
+      <ul>
+        <li><a href="#2022">All updates</a></li>
+        <li><a href="#december-2">December</a></li>
+        <li><a href="#november-2">November</a></li>
+        <li><a href="#october-2">October</a></li>
+        <li><a href="#september-1">September</a></li>
+        <li><a href="#august-2">August</a></li>
+        <li><a href="#july-3">July</a></li>
+        <li><a href="#june-3">June</a></li>
+        <li><a href="#may-1">May</a></li>
+        <li><a href="#april-2">April</a></li>
+        <li><a href="#march-2">March</a></li>
+        <li><a href="#february-3">February</a></li>
+        <li><a href="#january-3">January</a></li>
+      </ul>
+    </details>
+  </li>
+  <li>
+    <details class="changelog-index-year">
+      <summary>2021</summary>
+      <ul>
+        <li><a href="#2021">All updates</a></li>
+        <li><a href="#december-3">December</a></li>
+        <li><a href="#november-3">November</a></li>
+        <li><a href="#october-3">October</a></li>
+        <li><a href="#september-2">September</a></li>
+        <li><a href="#august-3">August</a></li>
+        <li><a href="#july-4">July</a></li>
+        <li><a href="#june-4">June</a></li>
+        <li><a href="#may-2">May</a></li>
+        <li><a href="#april-3">April</a></li>
+        <li><a href="#march-3">March</a></li>
+        <li><a href="#february-4">February</a></li>
+        <li><a href="#january-4">January</a></li>
+      </ul>
+    </details>
+  </li>
+  <li>
+    <details class="changelog-index-year">
+      <summary>2020</summary>
+      <ul>
+        <li><a href="#2020">All updates</a></li>
+        <li><a href="#december-4">December</a></li>
+        <li><a href="#november-4">November</a></li>
+        <li><a href="#october-4">October</a></li>
+        <li><a href="#september-3">September</a></li>
+        <li><a href="#august-4">August</a></li>
+        <li><a href="#july-5">July</a></li>
+        <li><a href="#june-5">June</a></li>
+        <li><a href="#may-3">May</a></li>
+        <li><a href="#april-4">April</a></li>
+        <li><a href="#march-4">March</a></li>
+        <li><a href="#february-5">February</a></li>
+        <li><a href="#january-5">January</a></li>
+      </ul>
+    </details>
+  </li>
+  <li>
+    <details class="changelog-index-year">
+      <summary>2019</summary>
+      <ul>
+        <li><a href="#2019">All updates</a></li>
+        <li><a href="#december-5">December</a></li>
+        <li><a href="#november-5">November</a></li>
+      </ul>
+    </details>
+  </li>
+</ul>
+</nav>
+</details>
+<script>
+(() => {
+  const index = document.querySelector(".changelog-index");
+  if (!index) return;
+
+  const desktop = window.matchMedia("(min-width: 1500px)");
+  const syncIndex = () => {
+    index.open = desktop.matches;
+  };
+
+  syncIndex();
+  desktop.addEventListener("change", syncIndex);
+})();
+</script>
 
 # 2026
 
