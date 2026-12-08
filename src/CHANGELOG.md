@@ -27,7 +27,7 @@
   border-radius: 6px;
   color: var(--text-secondary);
   display: flex;
-  font-size: 1em;
+  font-size: 1.1em;
   font-weight: 600;
   padding: 0.45em 0.65em;
 }
@@ -74,7 +74,7 @@
 .changelog-index-year > summary {
   border-radius: 4px;
   color: var(--text-secondary);
-  font-size: 1em;
+  font-size: 1.1em;
   padding: 0.35em 0.45em;
 }
 
@@ -92,7 +92,7 @@
   border-radius: 4px;
   color: var(--text-secondary);
   display: block;
-  font-size: 0.9em;
+  font-size: 1em;
   line-height: 1.4;
   padding: 0.2em 0.35em;
   text-decoration: none;
@@ -122,7 +122,7 @@
     left: calc(50% + 552px);
     right: auto;
     top: 88px;
-    width: 210px;
+    width: min(240px, calc(50vw - 591px));
     z-index: 20;
   }
 
