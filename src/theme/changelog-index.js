@@ -65,13 +65,32 @@ if (changelogIndex) {
 		const status = explorer.querySelector(".changelog-explorer-status");
 		const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-		function createBrandMark() {
+		function createFolderMark(includeLogo = false) {
 			const mark = document.createElement("span");
-			mark.className = "changelog-brand-mark";
-			const logo = document.createElement("img");
-			logo.src = "./assets/logo192.png";
-			logo.alt = "BDFD logo";
-			mark.append(logo);
+			mark.className = "changelog-folder-mark";
+			mark.setAttribute("aria-hidden", "true");
+
+			const shell = document.createElement("span");
+			shell.className = "changelog-folder-shell";
+
+			const depth = document.createElement("span");
+			depth.className = "changelog-folder-depth";
+
+			const body = document.createElement("span");
+			body.className = "changelog-folder-body";
+
+			const face = document.createElement("span");
+			face.className = "changelog-folder-face";
+			if (includeLogo) {
+				const logo = document.createElement("img");
+				logo.className = "changelog-folder-logo";
+				logo.src = "./assets/logo192.png";
+				logo.alt = "";
+				face.append(logo);
+			}
+
+			shell.append(depth, body, face);
+			mark.append(shell);
 			return mark;
 		}
 
@@ -120,17 +139,20 @@ if (changelogIndex) {
 				button.setAttribute("aria-expanded", "false");
 				button.setAttribute("aria-label", `Explore ${year} and its ${months.length} months`);
 				button.style.setProperty("--changelog-accent", accents[order % accents.length]);
+				const folderMark = createFolderMark(true);
+				folderMark.style.setProperty("--folder-delay", `${-order * 0.55}s`);
 
 				const label = document.createElement("span");
 				label.className = "changelog-year-label";
 				label.textContent = year;
 
-				button.append(label);
+				button.append(folderMark, label);
 
 				return {
 					year,
 					order,
 					button,
+					folderMark,
 					months,
 					allUpdatesHref: allUpdates.getAttribute("href"),
 					accent: accents[order % accents.length],
@@ -139,8 +161,6 @@ if (changelogIndex) {
 			.filter(Boolean);
 
 		if (entries.length) {
-			const brandMark = createBrandMark();
-
 			function prepareHistory() {
 				const main = document.querySelector("main");
 				const missingYear = entries.find((entry) => {
@@ -280,10 +300,11 @@ if (changelogIndex) {
 					accents[(entry.order + monthOrder + 1) % accents.length],
 				);
 
+				const folderMark = createFolderMark();
 				const label = document.createElement("span");
 				label.className = "changelog-month-label";
 				label.textContent = month.label;
-				link.append(label);
+				link.append(folderMark, label);
 
 				link.addEventListener("click", () => {
 					status.textContent = `Opening ${month.label} ${entry.year} updates.`;
@@ -307,16 +328,17 @@ if (changelogIndex) {
 					showYears({ animate: false, focus: false });
 				}
 
-				const from = brandMark.getBoundingClientRect();
+				const folderMark = entry.folderMark;
+				const from = folderMark.getBoundingClientRect();
 
 				yearField.hidden = true;
 				yearDetail.hidden = false;
 				const selectedYear = document.createElement("span");
 				selectedYear.className = "changelog-selected-year";
 				selectedYear.textContent = entry.year;
-				yearAnchor.replaceChildren(brandMark, selectedYear);
+				yearAnchor.replaceChildren(folderMark, selectedYear);
 				entry.button.setAttribute("aria-expanded", "true");
-				brandMark.style.setProperty("--changelog-accent", entry.accent);
+				folderMark.style.setProperty("--changelog-accent", entry.accent);
 				monthPanel.style.setProperty("--changelog-accent", entry.accent);
 				monthHeading.textContent = `Months in ${entry.year}`;
 				allUpdatesLink.href = entry.allUpdatesHref;
@@ -327,16 +349,16 @@ if (changelogIndex) {
 				explorer.dataset.state = "months";
 				activeEntry = entry;
 
-				const to = brandMark.getBoundingClientRect();
+				const to = folderMark.getBoundingClientRect();
 				if (animate) {
-					animateMove(brandMark, from, to);
+					animateMove(folderMark, from, to);
 				}
 
 				syncCurrentMonth(window.location.hash);
 				status.textContent = `Months in ${entry.year} are shown. Choose one to read its updates.`;
 				if (focus) {
 					requestAnimationFrame(() => {
-						if (activeEntry === entry && brandMark.isConnected) {
+						if (activeEntry === entry && folderMark.isConnected) {
 							backButton.focus({ preventScroll: true });
 						}
 					});
@@ -351,20 +373,21 @@ if (changelogIndex) {
 				hideHistory();
 				const entry = activeEntry;
 				const button = entry.button;
-				const from = brandMark.getBoundingClientRect();
+				const folderMark = entry.folderMark;
+				const from = folderMark.getBoundingClientRect();
 
 				button.setAttribute("aria-expanded", "false");
 				yearDetail.hidden = true;
 				yearField.hidden = false;
 				yearAnchor.replaceChildren();
-				brandMark.style.removeProperty("--changelog-accent");
-				yearField.append(brandMark);
+				folderMark.style.removeProperty("--changelog-accent");
+				button.insertBefore(folderMark, button.firstChild);
 				explorer.dataset.state = "years";
 				activeEntry = null;
 
-				const to = brandMark.getBoundingClientRect();
+				const to = folderMark.getBoundingClientRect();
 				if (animate) {
-					animateMove(brandMark, from, to);
+					animateMove(folderMark, from, to);
 				}
 				if (focus) {
 					button.focus();
@@ -389,7 +412,6 @@ if (changelogIndex) {
 				});
 				yearField.append(entry.button);
 			}
-			yearField.append(brandMark);
 
 			backButton.addEventListener("click", () => showYears({ clearHash: true }));
 			document.addEventListener("keydown", (event) => {
