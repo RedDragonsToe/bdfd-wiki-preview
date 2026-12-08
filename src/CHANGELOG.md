@@ -119,7 +119,8 @@
     overflow-y: auto;
     padding: 0.45rem;
     position: fixed;
-    right: 24px;
+    left: calc(50% + 552px);
+    right: auto;
     top: 88px;
     width: 168px;
     z-index: 20;
