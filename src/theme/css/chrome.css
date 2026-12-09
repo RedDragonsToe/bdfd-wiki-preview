@@ -1527,6 +1527,38 @@ ul#searchresults span.teaser em {
 	background: rgba(255, 255, 255, 0.06);
 }
 
+.chapter li a.new-function-link {
+	align-items: center;
+	display: flex;
+	gap: 0.45rem;
+}
+
+.new-function-link-label {
+	flex: 1 1 auto;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.new-function-badge {
+	align-items: center;
+	background: color-mix(in srgb, var(--link-color) 14%, var(--card-bg));
+	border: 1px solid color-mix(in srgb, var(--link-color) 30%, transparent);
+	border-radius: 999px;
+	color: var(--link-color);
+	display: inline-flex;
+	flex: 0 0 auto;
+	font-size: 0.62rem;
+	font-weight: 700;
+	letter-spacing: 0.03em;
+	line-height: 1;
+	margin-left: auto;
+	padding: 0.15rem 0.4rem;
+}
+
+.chapter li a.new-function-link:hover .new-function-badge {
+	background: color-mix(in srgb, var(--link-color) 24%, var(--card-bg));
+}
+
 .functions-section + li .section li.chapter-item > div:first-child {
 	user-select: none;
 	width: 100%;
