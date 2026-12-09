@@ -240,6 +240,10 @@ main [hidden] {
   line-height: 1.2;
 }
 
+.changelog-year-link > .changelog-folder-mark {
+  margin-block: -4px 4px;
+}
+
 .changelog-folder-mark {
   --folder-size: 6.4rem;
   aspect-ratio: 1.2;
