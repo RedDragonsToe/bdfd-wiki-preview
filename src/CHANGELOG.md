@@ -288,18 +288,21 @@ main [hidden] {
 }
 
 .changelog-folder-page {
-  background: #e9e5f3;
-  border-radius: 2px 2px 0 0;
-  bottom: 66%;
-  left: calc(18% + var(--page-order) * 1.5px);
+  background: #eeeaf6;
+  border-radius: 4px 4px 0 0;
+  bottom: 48%;
+  left: calc(9% + var(--page-order) * 1.2px);
   position: absolute;
-  right: calc(18% + var(--page-order) * 1.5px);
-  top: calc(10% - var(--page-order) * 2px);
-  transform: translateZ(calc(2px + var(--page-order) * 0.5px));
+  right: calc(9% + var(--page-order) * 1.2px);
+  top: calc(-8% - var(--page-order) * 2px);
+  transform:
+    translateZ(calc(2px + var(--page-order) * 0.6px))
+    rotate(calc((var(--page-order) - 3) * 1deg));
+  box-shadow: 0 -1px 2px rgb(0 0 0 / 10%);
 }
 
 .changelog-folder-page:nth-child(even) {
-  background: #d3ccdf;
+  background: #d8d2e5;
 }
 
 .changelog-folder-face {
@@ -671,7 +674,7 @@ main [hidden] {
 </ul>
 </nav>
 </details>
-<script src="./theme/changelog-index.js?v=pages-20261209" defer></script>
+<script src="./theme/changelog-index.js?v=pages-css-20261209" defer></script>
 
 # 2026
 
