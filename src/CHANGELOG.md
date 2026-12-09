@@ -676,7 +676,7 @@ main [hidden] {
 <script src="./theme/changelog-index.js?v=folder-cap-4-20261209" defer></script>
 
 <details class="changelog-disclosure">
-<summary><span class="changelog-title">Recently added wiki pages</span><span class="changelog-count">74 functions</span></summary>
+<summary><span class="changelog-title">Recently added wikis</span><span class="changelog-count">74 functions</span></summary>
 
 <p>These wiki pages were added in December 2026 for functions that already existed in BDFD. The monthly history below continues to track when functions were added to the app.</p>
 
