@@ -244,9 +244,7 @@ main [hidden] {
   --folder-size: 6.4rem;
   aspect-ratio: 1.2;
   display: block;
-  filter:
-    drop-shadow(0 8px 10px color-mix(in srgb, var(--changelog-accent) 22%, transparent))
-    drop-shadow(0 15px 18px rgb(0 0 0 / 24%));
+  filter: drop-shadow(0 10px 12px rgb(0 0 0 / 28%));
   position: relative;
   transition: filter 180ms ease-out;
   width: var(--folder-size);
@@ -274,26 +272,14 @@ main [hidden] {
 }
 
 .changelog-folder-body {
-  background: linear-gradient(
-    145deg,
-    color-mix(in srgb, var(--changelog-accent) 87%, white),
-    color-mix(in srgb, var(--changelog-accent) 78%, #211a31)
-  );
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 28%);
+  background: color-mix(in srgb, var(--changelog-accent) 82%, #241d34);
   transform: translateZ(0);
 }
 
 .changelog-folder-face {
   align-items: center;
-  background: linear-gradient(
-    145deg,
-    color-mix(in srgb, var(--changelog-accent) 78%, white 22%),
-    color-mix(in srgb, var(--changelog-accent) 72%, #211a31)
-  );
+  background: color-mix(in srgb, var(--changelog-accent) 90%, #211a31);
   border-radius: 6px 6px 9px 9px;
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 34%),
-    inset 0 -3px 7px rgb(0 0 0 / 12%);
   display: flex;
   inset: 34% 1% 2%;
   justify-content: center;
@@ -303,16 +289,13 @@ main [hidden] {
 
 .changelog-folder-glyph {
   display: block;
-  filter: drop-shadow(0 1px 1px rgb(22 16 34 / 35%));
   height: auto;
   width: 72%;
 }
 
 .changelog-year-link:hover .changelog-folder-mark,
 .changelog-year-link:focus-visible .changelog-folder-mark {
-  filter:
-    drop-shadow(0 10px 12px color-mix(in srgb, var(--changelog-accent) 32%, transparent))
-    drop-shadow(0 17px 20px rgb(0 0 0 / 26%));
+  filter: drop-shadow(0 12px 14px rgb(0 0 0 / 34%));
 }
 
 .changelog-year-link:focus-visible,
