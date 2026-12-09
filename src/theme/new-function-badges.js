@@ -71,11 +71,8 @@
 		.then(({ functionSlugs, functionsSection }) => {
 			if (window.location.pathname.toLowerCase() === changelogUrl.pathname.toLowerCase()) {
 				for (const item of functionsSection.querySelectorAll("li")) {
-					const link = item.querySelector("a[href]");
-					const slug = link && getFunctionSlug(link.getAttribute("href"), changelogUrl);
 					if (
-						!slug ||
-						!functionSlugs.has(slug) ||
+						!item.textContent.trim().startsWith("Added ") ||
 						item.querySelector(".new-function-changelog-badge")
 					) {
 						continue;
@@ -84,7 +81,7 @@
 					const badge = document.createElement("span");
 					badge.className = "new-function-badge new-function-changelog-badge";
 					badge.textContent = "New";
-					link.after(document.createTextNode(" "), badge);
+					item.append(document.createTextNode(" "), badge);
 				}
 			}
 
