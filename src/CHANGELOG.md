@@ -672,7 +672,7 @@ main [hidden] {
 </ul>
 </nav>
 </details>
-<script src="./theme/changelog-index.js?v=pages-css-20261209" defer></script>
+<script src="./theme/changelog-index.js?v=stack-2px-20261209" defer></script>
 
 # 2026
 
