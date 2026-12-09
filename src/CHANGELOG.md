@@ -301,13 +301,11 @@ main [hidden] {
   transform: translateZ(5px);
 }
 
-.changelog-folder-logo {
-  border: 1px solid rgb(255 255 255 / 40%);
-  border-radius: 20%;
-  box-shadow: 0 3px 8px rgb(0 0 0 / 22%);
+.changelog-folder-glyph {
   display: block;
+  filter: drop-shadow(0 1px 1px rgb(22 16 34 / 35%));
   height: auto;
-  width: 36%;
+  width: 72%;
 }
 
 .changelog-year-link:hover .changelog-folder-mark,
@@ -664,7 +662,7 @@ main [hidden] {
 </ul>
 </nav>
 </details>
-<script src="./theme/changelog-index.js?v=folder-20261208" defer></script>
+<script src="./theme/changelog-index.js?v=glyph-20261209" defer></script>
 
 # 2026
 

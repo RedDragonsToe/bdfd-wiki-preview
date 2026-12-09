@@ -65,7 +65,7 @@ if (changelogIndex) {
 		const status = explorer.querySelector(".changelog-explorer-status");
 		const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-		function createFolderMark(includeLogo = false) {
+		function createFolderMark(includeGlyph = false) {
 			const mark = document.createElement("span");
 			mark.className = "changelog-folder-mark";
 			mark.setAttribute("aria-hidden", "true");
@@ -81,12 +81,31 @@ if (changelogIndex) {
 
 			const face = document.createElement("span");
 			face.className = "changelog-folder-face";
-			if (includeLogo) {
-				const logo = document.createElement("img");
-				logo.className = "changelog-folder-logo";
-				logo.src = "./assets/logo192.png";
-				logo.alt = "";
-				face.append(logo);
+			if (includeGlyph) {
+				const glyph = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+				glyph.classList.add("changelog-folder-glyph");
+				glyph.setAttribute("viewBox", "0 0 192 192");
+				glyph.setAttribute("aria-hidden", "true");
+				glyph.setAttribute("focusable", "false");
+
+				const brackets = document.createElementNS("http://www.w3.org/2000/svg", "path");
+				brackets.setAttribute("d", "M66 62 32 96l34 34M126 62l34 34-34 34");
+				brackets.setAttribute("fill", "none");
+				brackets.setAttribute("stroke", "#fff");
+				brackets.setAttribute("stroke-width", "11");
+				brackets.setAttribute("stroke-linejoin", "miter");
+				glyph.append(brackets);
+
+				for (const x of [70, 96, 122]) {
+					const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+					dot.setAttribute("cx", String(x));
+					dot.setAttribute("cy", "96");
+					dot.setAttribute("r", "6.5");
+					dot.setAttribute("fill", "#fff");
+					glyph.append(dot);
+				}
+
+				face.append(glyph);
 			}
 
 			shell.append(depth, body, face);
