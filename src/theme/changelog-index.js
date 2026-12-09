@@ -79,6 +79,9 @@ if (changelogIndex) {
 			const body = document.createElement("span");
 			body.className = "changelog-folder-body";
 
+			const pages = document.createElement("span");
+			pages.className = "changelog-folder-pages";
+
 			const face = document.createElement("span");
 			face.className = "changelog-folder-face";
 			if (includeGlyph) {
@@ -108,9 +111,14 @@ if (changelogIndex) {
 				face.append(glyph);
 			}
 
-			shell.append(depth, body, face);
+			shell.append(depth, body, pages, face);
 			mark.append(shell);
 			return mark;
+		}
+
+		function setFolderFill(folderMark, textAmount, maxTextAmount) {
+			const relativeAmount = Math.sqrt(textAmount / maxTextAmount);
+			folderMark.style.setProperty("--folder-fill", `${7 + relativeAmount * 14}%`);
 		}
 
 		function animateMove(element, from, to) {
@@ -260,6 +268,21 @@ if (changelogIndex) {
 			}
 
 			const history = prepareHistory();
+			const monthTextAmounts = entries.flatMap((entry) =>
+				entry.months.map((month) => {
+					month.textAmount = month.content.textContent.replace(/\s+/g, " ").trim().length;
+					return month.textAmount;
+				}),
+			);
+			const maxMonthTextAmount = Math.max(...monthTextAmounts, 1);
+			const yearTextAmounts = entries.map((entry) =>
+				entry.months.reduce((total, month) => total + month.textAmount, 0),
+			);
+			const maxYearTextAmount = Math.max(...yearTextAmounts, 1);
+			entries.forEach((entry, order) =>
+				setFolderFill(entry.folderMark, yearTextAmounts[order], maxYearTextAmount),
+			);
+
 			let activeEntry = null;
 
 			function hideHistory() {
@@ -320,6 +343,7 @@ if (changelogIndex) {
 				);
 
 				const folderMark = createFolderMark();
+				setFolderFill(folderMark, month.textAmount, maxMonthTextAmount);
 				const label = document.createElement("span");
 				label.className = "changelog-month-label";
 				label.textContent = month.label;

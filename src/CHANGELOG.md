@@ -280,6 +280,17 @@ main [hidden] {
   transform: translateZ(0);
 }
 
+.changelog-folder-pages {
+  background: #e9e5f3;
+  border-radius: 2px 2px 0 0;
+  bottom: 66%;
+  height: var(--folder-fill, 0%);
+  left: 18%;
+  position: absolute;
+  right: 18%;
+  transform: translateZ(2px);
+}
+
 .changelog-folder-face {
   align-items: center;
   background: color-mix(in srgb, var(--changelog-accent) 90%, #211a31);
@@ -649,7 +660,7 @@ main [hidden] {
 </ul>
 </nav>
 </details>
-<script src="./theme/changelog-index.js?v=glyph-20261209" defer></script>
+<script src="./theme/changelog-index.js?v=fill-20261209" defer></script>
 
 # 2026
 
