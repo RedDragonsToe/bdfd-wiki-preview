@@ -291,13 +291,11 @@ main [hidden] {
   background: #eeeaf6;
   border-radius: 4px 4px 0 0;
   bottom: 48%;
-  left: calc(9% + var(--page-order) * 1.2px);
+  left: calc(9% + var(--page-offset));
   position: absolute;
-  right: calc(9% + var(--page-order) * 1.2px);
-  top: calc(-8% - var(--page-order) * 2px + 4px);
-  transform:
-    translateZ(calc(2px + var(--page-order) * 0.6px))
-    rotate(calc((var(--page-order) - 3) * 1deg));
+  right: calc(9% - var(--page-offset));
+  top: calc(-8% + 4px);
+  transform: translateZ(calc(2px + var(--page-order) * 0.6px));
   box-shadow: 0 -1px 2px rgb(0 0 0 / 10%);
 }
 
