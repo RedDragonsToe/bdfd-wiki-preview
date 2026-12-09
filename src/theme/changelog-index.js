@@ -20,6 +20,7 @@ if (changelogIndex) {
 		"#bd9cff",
 		"#7eb8ed",
 	];
+	const MAX_FOLDER_PAGES = 3;
 
 	if (sourceYears.length) {
 		const explorer = document.createElement("section");
@@ -118,7 +119,7 @@ if (changelogIndex) {
 
 		function setFolderPages(folderMark, textAmount, maxTextAmount) {
 			const relativeAmount = Math.sqrt(textAmount / maxTextAmount);
-			const pageCount = Math.max(1, Math.round(1 + relativeAmount * 4));
+			const pageCount = Math.min(MAX_FOLDER_PAGES, Math.max(1, Math.round(1 + relativeAmount * 4)));
 			const pages = folderMark.querySelector(".changelog-folder-pages");
 			pages.replaceChildren(
 				...Array.from({ length: pageCount }, (_, index) => {

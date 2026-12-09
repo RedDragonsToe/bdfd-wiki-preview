@@ -245,7 +245,7 @@ main [hidden] {
 }
 
 .changelog-folder-mark {
-  --folder-size: 6.4rem;
+  --folder-size: 7.5rem;
   aspect-ratio: 1.2;
   display: block;
   filter: drop-shadow(0 10px 12px rgb(0 0 0 / 28%));
@@ -349,7 +349,7 @@ main [hidden] {
 }
 
 .changelog-year-anchor .changelog-folder-mark {
-  --folder-size: 4.5rem;
+  --folder-size: 5.5rem;
 }
 
 .changelog-selected-year {
@@ -448,7 +448,7 @@ main [hidden] {
 }
 
 .changelog-month-link .changelog-folder-mark {
-  --folder-size: 3rem;
+  --folder-size: 5rem;
 }
 
 .changelog-month-link .changelog-folder-depth {
@@ -514,7 +514,7 @@ main [hidden] {
   }
 
   .changelog-year-anchor .changelog-folder-mark {
-    --folder-size: 4rem;
+    --folder-size: 4.5rem;
   }
 
   .changelog-month-panel {
@@ -530,7 +530,7 @@ main [hidden] {
   }
 
   .changelog-month-link .changelog-folder-mark {
-    --folder-size: 2.65rem;
+    --folder-size: 4.75rem;
   }
 }
 
@@ -676,7 +676,7 @@ main [hidden] {
 </ul>
 </nav>
 </details>
-<script src="./theme/changelog-index.js?v=stack-2px-20261209" defer></script>
+<script src="./theme/changelog-index.js?v=folder-cap-3-20261209" defer></script>
 
 # 2026
 
