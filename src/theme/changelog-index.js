@@ -116,9 +116,18 @@ if (changelogIndex) {
 			return mark;
 		}
 
-		function setFolderFill(folderMark, textAmount, maxTextAmount) {
+		function setFolderPages(folderMark, textAmount, maxTextAmount) {
 			const relativeAmount = Math.sqrt(textAmount / maxTextAmount);
-			folderMark.style.setProperty("--folder-fill", `${7 + relativeAmount * 14}%`);
+			const pageCount = Math.max(1, Math.round(1 + relativeAmount * 4));
+			const pages = folderMark.querySelector(".changelog-folder-pages");
+			pages.replaceChildren(
+				...Array.from({ length: pageCount }, (_, index) => {
+					const page = document.createElement("span");
+					page.className = "changelog-folder-page";
+					page.style.setProperty("--page-order", String(index));
+					return page;
+				}),
+			);
 		}
 
 		function animateMove(element, from, to) {
@@ -280,7 +289,7 @@ if (changelogIndex) {
 			);
 			const maxYearTextAmount = Math.max(...yearTextAmounts, 1);
 			entries.forEach((entry, order) =>
-				setFolderFill(entry.folderMark, yearTextAmounts[order], maxYearTextAmount),
+				setFolderPages(entry.folderMark, yearTextAmounts[order], maxYearTextAmount),
 			);
 
 			let activeEntry = null;
@@ -343,7 +352,7 @@ if (changelogIndex) {
 				);
 
 				const folderMark = createFolderMark();
-				setFolderFill(folderMark, month.textAmount, maxMonthTextAmount);
+				setFolderPages(folderMark, month.textAmount, maxMonthTextAmount);
 				const label = document.createElement("span");
 				label.className = "changelog-month-label";
 				label.textContent = month.label;
