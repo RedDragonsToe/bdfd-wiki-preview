@@ -1547,12 +1547,17 @@ ul#searchresults span.teaser em {
 	color: var(--link-color);
 	display: inline-flex;
 	flex: 0 0 auto;
-	font-size: 0.62rem;
+	font-size: 0.82rem;
 	font-weight: 700;
 	letter-spacing: 0.03em;
 	line-height: 1;
 	margin-left: auto;
-	padding: 0.15rem 0.4rem;
+	padding: 0.22rem 0.55rem;
+}
+
+.new-function-changelog-badge {
+	margin-left: 0.35rem;
+	vertical-align: middle;
 }
 
 .chapter li a.new-function-link:hover .new-function-badge {

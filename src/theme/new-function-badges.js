@@ -9,6 +9,15 @@
 
 	const changelogUrl = new URL("CHANGELOG.html", brandLink.href);
 
+	function getFunctionSlug(href, baseUrl) {
+		if (!href) {
+			return null;
+		}
+
+		const functionUrl = new URL(href, baseUrl);
+		return functionUrl.pathname.match(/\/bdscript\/([^/]+)\.html$/)?.[1] ?? null;
+	}
+
 	async function loadRecentlyAddedFunctions() {
 		let sourceDocument = document;
 
@@ -45,10 +54,9 @@
 				continue;
 			}
 
-			const functionUrl = new URL(link.getAttribute("href"), changelogUrl);
-			const match = functionUrl.pathname.match(/\/bdscript\/([^/]+)\.html$/);
-			if (match) {
-				functionSlugs.add(match[1]);
+			const slug = getFunctionSlug(link.getAttribute("href"), changelogUrl);
+			if (slug) {
+				functionSlugs.add(slug);
 			}
 		}
 
@@ -56,16 +64,34 @@
 			throw new Error("No newly added BDScript function links were found in the latest changelog section.");
 		}
 
-		return functionSlugs;
+		return { functionSlugs, functionsSection };
 	}
 
 	loadRecentlyAddedFunctions()
-		.then((functionSlugs) => {
+		.then(({ functionSlugs, functionsSection }) => {
+			if (window.location.pathname.toLowerCase() === changelogUrl.pathname.toLowerCase()) {
+				for (const item of functionsSection.querySelectorAll("li")) {
+					const link = item.querySelector("a[href]");
+					const slug = link && getFunctionSlug(link.getAttribute("href"), changelogUrl);
+					if (
+						!slug ||
+						!functionSlugs.has(slug) ||
+						item.querySelector(".new-function-changelog-badge")
+					) {
+						continue;
+					}
+
+					const badge = document.createElement("span");
+					badge.className = "new-function-badge new-function-changelog-badge";
+					badge.textContent = "New";
+					link.after(document.createTextNode(" "), badge);
+				}
+			}
+
 			function markSidebarLinks() {
 				for (const link of sidebar.querySelectorAll("a[href]")) {
-					const functionUrl = new URL(link.href, window.location.href);
-					const match = functionUrl.pathname.match(/\/bdscript\/([^/]+)\.html$/);
-					if (!match || !functionSlugs.has(match[1]) || link.classList.contains("new-function-link")) {
+					const slug = getFunctionSlug(link.href, window.location.href);
+					if (!slug || !functionSlugs.has(slug) || link.classList.contains("new-function-link")) {
 						continue;
 					}
 
