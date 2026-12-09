@@ -448,7 +448,7 @@ main [hidden] {
 }
 
 .changelog-month-link .changelog-folder-mark {
-  --folder-size: 5rem;
+  --folder-size: 7rem;
 }
 
 .changelog-month-link .changelog-folder-depth {
@@ -529,9 +529,6 @@ main [hidden] {
     font-size: 0.78em;
   }
 
-  .changelog-month-link .changelog-folder-mark {
-    --folder-size: 4.75rem;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -676,7 +673,7 @@ main [hidden] {
 </ul>
 </nav>
 </details>
-<script src="./theme/changelog-index.js?v=folder-cap-3-20261209" defer></script>
+<script src="./theme/changelog-index.js?v=folder-cap-4-20261209" defer></script>
 
 # 2026
 

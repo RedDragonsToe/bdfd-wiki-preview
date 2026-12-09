@@ -20,7 +20,7 @@ if (changelogIndex) {
 		"#bd9cff",
 		"#7eb8ed",
 	];
-	const MAX_FOLDER_PAGES = 3;
+	const MAX_FOLDER_PAGES = 4;
 
 	if (sourceYears.length) {
 		const explorer = document.createElement("section");
