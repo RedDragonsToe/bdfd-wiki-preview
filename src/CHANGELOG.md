@@ -335,8 +335,8 @@ main [hidden] {
 .changelog-year-detail:not([hidden]) {
   align-items: start;
   display: grid;
-  gap: 0.8rem;
-  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 0.6rem;
+  grid-template-columns: 6.25rem minmax(0, 1fr);
 }
 
 .changelog-year-anchor {
@@ -372,10 +372,10 @@ main [hidden] {
   background: color-mix(in srgb, var(--changelog-accent) 58%, transparent);
   content: "";
   height: 1px;
-  left: -0.85rem;
+  left: -0.6rem;
   position: absolute;
   top: 2.2rem;
-  width: 0.85rem;
+  width: 0.6rem;
 }
 
 .changelog-month-heading {
