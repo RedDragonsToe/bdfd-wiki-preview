@@ -1,9 +1,9 @@
-(function addRecentlyAddedFunctionBadges() {
+(function addRecentFunctionChangeBadges() {
 	const sidebar = document.getElementById("sidebar");
 	const brandLink = document.querySelector(".navbar-brand[href]");
 
 	if (!sidebar || !brandLink) {
-		console.error("Could not highlight recently added functions because the page navigation is missing.");
+		console.error("Could not highlight recent function changes because the page navigation is missing.");
 		return;
 	}
 
@@ -18,7 +18,7 @@
 		return functionUrl.pathname.match(/\/bdscript\/([^/]+)\.html$/)?.[1] ?? null;
 	}
 
-	async function loadRecentlyAddedFunctions() {
+	async function loadRecentFunctionChanges() {
 		let sourceDocument = document;
 
 		if (window.location.pathname.toLowerCase() !== changelogUrl.pathname.toLowerCase()) {
@@ -43,9 +43,10 @@
 			throw new Error("The latest BDScript functions section was not found in the changelog.");
 		}
 
-		const functionSlugs = new Set();
+		const functionStatuses = new Map();
 		for (const item of functionsSection.querySelectorAll("li")) {
-			if (!item.textContent.trim().startsWith("Added ")) {
+			const change = item.textContent.trim().match(/^(Added|Updated)\s/);
+			if (!change) {
 				continue;
 			}
 
@@ -56,31 +57,31 @@
 
 			const slug = getFunctionSlug(link.getAttribute("href"), changelogUrl);
 			if (slug) {
-				functionSlugs.add(slug);
+				if (!functionStatuses.has(slug) || change[1] === "Added") {
+					functionStatuses.set(slug, change[1]);
+				}
 			}
 		}
 
-		if (!functionSlugs.size) {
-			throw new Error("No newly added BDScript function links were found in the latest changelog section.");
+		if (!functionStatuses.size) {
+			throw new Error("No added or updated BDScript function links were found in the latest changelog section.");
 		}
 
-		return { functionSlugs, functionsSection };
+		return { functionStatuses, functionsSection };
 	}
 
-	loadRecentlyAddedFunctions()
-		.then(({ functionSlugs, functionsSection }) => {
+	loadRecentFunctionChanges()
+		.then(({ functionStatuses, functionsSection }) => {
 			if (window.location.pathname.toLowerCase() === changelogUrl.pathname.toLowerCase()) {
 				for (const item of functionsSection.querySelectorAll("li")) {
-					if (
-						!item.textContent.trim().startsWith("Added ") ||
-						item.querySelector(".new-function-changelog-badge")
-					) {
+					const change = item.textContent.trim().match(/^(Added|Updated)\s/);
+					if (!change || item.querySelector(".function-change-changelog-badge")) {
 						continue;
 					}
 
 					const badge = document.createElement("span");
-					badge.className = "new-function-badge new-function-changelog-badge";
-					badge.textContent = "New";
+					badge.className = "function-change-badge function-change-changelog-badge";
+					badge.textContent = change[1] === "Added" ? "New" : "Updated";
 					item.append(document.createTextNode(" "), badge);
 				}
 			}
@@ -88,20 +89,21 @@
 			function markSidebarLinks() {
 				for (const link of sidebar.querySelectorAll("a[href]")) {
 					const slug = getFunctionSlug(link.href, window.location.href);
-					if (!slug || !functionSlugs.has(slug) || link.classList.contains("new-function-link")) {
+					const status = functionStatuses.get(slug);
+					if (!slug || !status || link.classList.contains("function-change-link")) {
 						continue;
 					}
 
-					link.classList.add("new-function-link");
+					link.classList.add("function-change-link");
 					const label = document.createElement("span");
-					label.className = "new-function-link-label";
+					label.className = "function-change-link-label";
 					while (link.firstChild) {
 						label.append(link.firstChild);
 					}
 
 					const badge = document.createElement("span");
-					badge.className = "new-function-badge";
-					badge.textContent = "New";
+					badge.className = "function-change-badge";
+					badge.textContent = status === "Added" ? "New" : "Updated";
 					link.append(label, document.createTextNode(" "), badge);
 				}
 			}
@@ -111,6 +113,6 @@
 			markSidebarLinks();
 		})
 		.catch((error) => {
-			console.error("Could not highlight recently added BDScript functions.", error);
+			console.error("Could not highlight recent BDScript function changes.", error);
 		});
 })();

@@ -673,12 +673,12 @@ main [hidden] {
 </ul>
 </nav>
 </details>
-<script src="./theme/changelog-index.js?v=folder-cap-4-20261209" defer></script>
+<script src="./theme/changelog-index.js?v=recent-wikis-bottom-20261209" defer></script>
 
-<details class="changelog-disclosure">
+<details class="changelog-disclosure changelog-recent-wikis">
 <summary><span class="changelog-title">Recently added wikis</span><span class="changelog-count">74 functions</span></summary>
 
-<p>These wiki pages were added in December 2026 for functions that already existed in BDFD. The monthly history below continues to track when functions were added to the app.</p>
+<p>These wiki pages were added in December 2026 for functions that already existed in BDFD. The monthly history above follows the official announcements for app release dates; this list tracks documentation additions only.</p>
 
 - [`$addActionRow`](./bdscript/addActionRow.md)
 - [`$addAttachment`](./bdscript/addAttachment.md)
@@ -1198,6 +1198,15 @@ Added Components V2 functions:
 - Added `$getRoleSelectRoleID`
 - Added `$getRoleSelectRoleIDs`
 - Added `$getRoleSelectRoleCount`
+- Added `$addStringSelect[]`
+- Added `$addStringSelectOption[]`
+- Added `$getStringSelectValue[]`
+- Added `$getStringSelectValues[]`
+- Added `$getStringSelectCount`
+- Added `$addChannelSelect[]`
+- Added `$getChannelSelectChannelID[]`
+- Added `$getChannelSelectChannelIDs[]`
+- Added `$getChannelSelectChannelCount`
 
 </details>
 

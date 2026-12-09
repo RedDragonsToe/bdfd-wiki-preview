@@ -268,6 +268,13 @@ if (changelogIndex) {
 					}
 				}
 
+				const recentWikis = main.querySelector(".changelog-recent-wikis");
+				if (recentWikis) {
+					main.append(recentWikis);
+				} else {
+					console.error("Could not keep recently added wikis below the changelog history.");
+				}
+
 				const notes = Array.from(main.children).filter((element) =>
 					element.classList.contains("admonition"),
 				);
