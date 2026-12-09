@@ -125,7 +125,7 @@ if (changelogIndex) {
 					const page = document.createElement("span");
 					page.className = "changelog-folder-page";
 					page.style.setProperty("--page-order", String(index));
-					page.style.setProperty("--page-offset", `${(pageCount - index - 1) * 1.2}px`);
+					page.style.setProperty("--page-offset", `${(pageCount - index - 1) * 2}px`);
 					return page;
 				}),
 			);
