@@ -452,7 +452,7 @@ main [hidden] {
 }
 
 .changelog-month-link .changelog-folder-depth {
-  transform: translate3d(3px, 4px, -8px);
+  transform: translateZ(-8px);
 }
 
 .changelog-month-link .changelog-folder-shell {
