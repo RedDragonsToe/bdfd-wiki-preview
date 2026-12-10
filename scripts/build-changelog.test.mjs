@@ -101,6 +101,15 @@ test("renders Deprecated independently from Removed", () => {
 	assert.match(markdown, /class="changelog-type-tag changelog-type-deprecated" data-type="Deprecated">Deprecated<\/span>/);
 });
 
+test("labels new function chips as Added without rendering changelog filters", () => {
+	const markdown = renderChangelog([entry("2026-12")]);
+
+	assert.match(markdown, /class="changelog-type-tag changelog-type-new" data-type="New">Added<\/span>/);
+	assert.match(markdown, /<code>\$example\[\]<\/code>/);
+	assert.match(markdown, /id="changelog-month-select"/);
+	assert.doesNotMatch(markdown, /changelog-controls|changelog-search|changelog-type-filter|data-search=/);
+});
+
 test("keeps matched public JSON rows in their original month order", () => {
 	const publicJson = projectLegacyFormat([
 		entry("2026-12", {

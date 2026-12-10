@@ -93,28 +93,22 @@ function renderInline(value) {
 	return text.replace(/__CHANGELOG_INLINE_(\d+)__/g, (_match, index) => placeholders[Number(index)]);
 }
 
-function typeTag(type) {
-	return `<span class="changelog-type-tag changelog-type-${type.toLowerCase()}" data-type="${type}">${type}</span>`;
+function typeTag(type, label = type) {
+	return `<span class="changelog-type-tag changelog-type-${type.toLowerCase()}" data-type="${type}">${escapeHtml(label)}</span>`;
 }
 
 function renderEntry(entry) {
-	const searchable = [entry.function, entry.topic, entry.text, entry.legacyText]
-		.filter(Boolean)
-		.join(" ");
-	return `<li class="changelog-entry" data-type="${entry.type}" data-search="${escapeHtml(searchable.toLowerCase())}">${typeTag(entry.type)}<span class="changelog-entry-copy">${renderInline(entry.text || entry.legacyText || "")}</span></li>`;
+	return `<li class="changelog-entry">${typeTag(entry.type)}<span class="changelog-entry-copy">${renderInline(entry.text || entry.legacyText || "")}</span></li>`;
 }
 
 function renderFunctionChip(entry) {
 	const name = escapeHtml(entry.function);
-	const search = escapeHtml(
-		[entry.function, entry.topic, entry.text, entry.legacyText].filter(Boolean).join(" ").toLowerCase(),
-	);
 	if (!entry.href) {
-		return `<span class="changelog-function-chip is-unlinked" aria-label="${name}; no wiki page is available" data-search="${search}" title="No wiki page is available"><code>${name}</code></span>`;
+		return `<span class="changelog-function-chip is-unlinked" aria-label="${name}; no wiki page is available" title="No wiki page is available"><code>${name}</code></span>`;
 	}
 
 	const href = entry.href.replace(/\.md$/, ".html");
-	return `<a class="changelog-function-chip" data-search="${search}" href="${escapeHtml(href)}"><code>${name}</code></a>`;
+	return `<a class="changelog-function-chip" href="${escapeHtml(href)}"><code>${name}</code></a>`;
 }
 
 function renderFunctionGroups(entries) {
@@ -149,19 +143,11 @@ function renderFunctionGroups(entries) {
 					const version = group[0].appVersion
 						? `<span class="changelog-entry-version">${escapeHtml(group[0].appVersion)}</span>`
 						: "";
-					const search = escapeHtml(
-						[
-							topic,
-							group[0].type,
-							...uniqueEntries.map((entry) => `${entry.function} ${entry.text}`),
-						]
-							.join(" ")
-							.toLowerCase(),
-					);
-					return `<div class="changelog-function-group" data-type="${group[0].type}" data-search="${search}">${typeTag(group[0].type)}${version}${details}<div class="changelog-function-chips">${uniqueEntries.map(renderFunctionChip).join("")}</div></div>`;
+					const label = group[0].type === "New" ? "Added" : group[0].type;
+					return `<div class="changelog-function-group">${typeTag(group[0].type, label)}${version}${details}<div class="changelog-function-chips">${uniqueEntries.map(renderFunctionChip).join("")}</div></div>`;
 				})
 				.join("");
-			return `<section class="changelog-topic-group" data-search="${escapeHtml(topic.toLowerCase())}"><h4>${escapeHtml(topic)}</h4>${rows}</section>`;
+			return `<section class="changelog-topic-group"><h4>${escapeHtml(topic)}</h4>${rows}</section>`;
 		})
 		.join("");
 }
@@ -222,8 +208,7 @@ function renderIndex(months) {
 		})
 		.join("");
 
-	return `<div id="changelog-controls" class="changelog-controls"></div>
-<nav id="changelog-index" class="changelog-index" aria-label="Changelog months">
+	return `<nav id="changelog-index" class="changelog-index" aria-label="Changelog months">
 <label class="changelog-mobile-label" for="changelog-month-select">Jump to month</label>
 <select id="changelog-month-select" class="changelog-month-select" aria-label="Jump to a month"><option value="">Select a month</option>${options}</select>
 <ul class="changelog-index-years">${yearLists}</ul>
