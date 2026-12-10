@@ -164,6 +164,14 @@
 	margin: 0.55rem 0 0.8rem;
 }
 
+.changelog-function-group-added {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.changelog-function-group-added .changelog-function-chips {
+	grid-column: 1;
+}
+
 .changelog-type-tag {
 	--changelog-type-color: var(--link-color);
 	background: color-mix(in srgb, var(--changelog-type-color) 12%, var(--card-bg));
@@ -231,6 +239,10 @@
 	overflow-wrap: anywhere;
 }
 
+.changelog-function-action {
+	font-weight: 600;
+}
+
 .changelog-function-chip:hover {
 	background: color-mix(in srgb, var(--link-color) 16%, var(--card-bg));
 	color: var(--text-primary);
@@ -239,7 +251,7 @@
 .changelog-function-chip code {
 	background: transparent;
 	color: inherit;
-	font-size: 0.86rem;
+	font-size: inherit;
 	padding: 0;
 	white-space: normal;
 }
@@ -454,10 +466,6 @@
 	}
 
 	.changelog-function-context {
-		font-size: 1.5rem;
-	}
-
-	.changelog-function-chip code {
 		font-size: 1.5rem;
 	}
 

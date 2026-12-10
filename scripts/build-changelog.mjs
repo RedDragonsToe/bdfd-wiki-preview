@@ -101,14 +101,17 @@ function renderEntry(entry) {
 	return `<li class="changelog-entry">${typeTag(entry.type)}<span class="changelog-entry-copy">${renderInline(entry.text || entry.legacyText || "")}</span></li>`;
 }
 
-function renderFunctionChip(entry) {
+function renderFunctionChip(entry, action = "") {
 	const name = escapeHtml(entry.function);
+	const prefix = action ? `<span class="changelog-function-action">${escapeHtml(action)}</span> ` : "";
+	const content = `${prefix}<code>${name}</code>`;
+	const accessibleName = `${action ? `${action} ` : ""}${entry.function}`;
 	if (!entry.href) {
-		return `<span class="changelog-function-chip is-unlinked" aria-label="${name}; no wiki page is available" title="No wiki page is available"><code>${name}</code></span>`;
+		return `<span class="changelog-function-chip is-unlinked" aria-label="${escapeHtml(accessibleName)}; no wiki page is available" title="No wiki page is available">${content}</span>`;
 	}
 
 	const href = entry.href.replace(/\.md$/, ".html");
-	return `<a class="changelog-function-chip" href="${escapeHtml(href)}"><code>${name}</code></a>`;
+	return `<a class="changelog-function-chip" href="${escapeHtml(href)}">${content}</a>`;
 }
 
 function renderFunctionGroups(entries) {
@@ -143,8 +146,11 @@ function renderFunctionGroups(entries) {
 					const version = group[0].appVersion
 						? `<span class="changelog-entry-version">${escapeHtml(group[0].appVersion)}</span>`
 						: "";
-					const label = group[0].type === "New" ? "Added" : group[0].type;
-					return `<div class="changelog-function-group">${typeTag(group[0].type, label)}${version}${details}<div class="changelog-function-chips">${uniqueEntries.map(renderFunctionChip).join("")}</div></div>`;
+					const isAdded = group[0].type === "New";
+					const groupClass = isAdded ? " changelog-function-group-added" : "";
+					const tag = isAdded ? "" : typeTag(group[0].type);
+					const action = isAdded ? "Added" : "";
+					return `<div class="changelog-function-group${groupClass}">${tag}${version}${details}<div class="changelog-function-chips">${uniqueEntries.map((entry) => renderFunctionChip(entry, action)).join("")}</div></div>`;
 				})
 				.join("");
 			return `<section class="changelog-topic-group"><h4>${escapeHtml(topic)}</h4>${rows}</section>`;

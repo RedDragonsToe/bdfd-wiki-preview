@@ -65,9 +65,9 @@ test("groups function changes into linked chips and preserves legacy public arra
 	const markdown = renderChangelog(entries);
 	const publicJson = projectLegacyFormat(entries);
 
-	assert.equal((markdown.match(/class="changelog-function-group"/g) ?? []).length, 1);
-	assert.match(markdown, /href="\.\/bdscript\/example\.html"><code>\$example\[\]<\/code><\/a>/);
-	assert.match(markdown, /href="\.\/bdscript\/other\.html"><code>\$other\[\]<\/code><\/a>/);
+	assert.equal((markdown.match(/class="changelog-function-group changelog-function-group-added"/g) ?? []).length, 1);
+	assert.match(markdown, /href="\.\/bdscript\/example\.html"><span class="changelog-function-action">Added<\/span> <code>\$example\[\]<\/code><\/a>/);
+	assert.match(markdown, /href="\.\/bdscript\/other\.html"><span class="changelog-function-action">Added<\/span> <code>\$other\[\]<\/code><\/a>/);
 	assert.deepEqual(publicJson["2026"].december, ["Added $example[].", "Added $other[]."]);
 	assert.deepEqual(publicJson["2025"].december, ["Fixed the editor."]);
 	assert.equal(publicJson._schemaVersion, 2);
@@ -102,10 +102,21 @@ test("renders Deprecated independently from Removed", () => {
 });
 
 test("labels new function chips as Added without rendering changelog filters", () => {
-	const markdown = renderChangelog([entry("2026-12")]);
+	const markdown = renderChangelog([
+		entry("2026-12"),
+		entry("2026-12", {
+			function: "$other[]",
+			href: "./bdscript/other.md",
+			sourceId: "second-function",
+			sourceText: "Added $other[].",
+			legacyText: "Added $other[].",
+		}),
+	]);
 
-	assert.match(markdown, /class="changelog-type-tag changelog-type-new" data-type="New">Added<\/span>/);
-	assert.match(markdown, /<code>\$example\[\]<\/code>/);
+	assert.match(markdown, /<span class="changelog-function-action">Added<\/span> <code>\$example\[\]<\/code>/);
+	assert.match(markdown, /<span class="changelog-function-action">Added<\/span> <code>\$other\[\]<\/code>/);
+	assert.doesNotMatch(markdown, /changelog-type-tag changelog-type-new/);
+	assert.equal((markdown.match(/class="changelog-function-action">Added<\/span>/g) ?? []).length, 2);
 	assert.match(markdown, /id="changelog-month-select"/);
 	assert.doesNotMatch(markdown, /changelog-controls|changelog-search|changelog-type-filter|data-search=/);
 });
