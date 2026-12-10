@@ -11,13 +11,31 @@ $newModal[Modal ID;Title]
 - `Title` `(Type: String || Flag: Required)`: The title displayed in the modal.
 
 ## Example
+### Command trigger: `!feedback`
 ```
 $nomention
-$newModal[modal;User Bio]
-$addTextInput[modalInput1;short;What is your name?;3;30;yes;;Mikołaj]
-$addTextInput[modalInput2;short;What are your pronouns?;2;30;yes;;He/Him]
-$addTextInput[modalInput3;paragraph;Can you tell us about yourself?;5;1000;no;;I am a Developer]
+Use the button below to send private feedback.
+$addButton[no;open_feedback;Send feedback;primary]
 ```
-![example](https://imgur.com/0Vd3Ipq.png)
+
+### Command trigger: `$onInteraction[open_feedback]`
+```
+$nomention
+$newModal[feedback_form;Send feedback]
+$addTextInput[feedback_topic;short;Topic;3;80;yes;;Short summary]
+$addTextInput[feedback_details;paragraph;Details;10;1000;yes;;Include what happened and any steps to reproduce]
+```
+
+### Command trigger: `$onInteraction[feedback_form]`
+```
+$nomention
+$ephemeral
+$channelSendMessage[YOUR_STAFF_CHANNEL_ID;**Feedback from $username** (`$authorID`) - **$input[feedback_topic]**: $input[feedback_details]]
+$sendMessage[Thanks for sending feedback. The team has received it.]
+```
+
+```admonish note
+Replace `YOUR_STAFF_CHANNEL_ID` with the numeric ID of a private staff channel where the bot can send messages. This keeps submitted details out of the public chat.
+```
 
 > For more info, see the [Modals Guide](../guides/general/interactions/modals/aboutModals.md).

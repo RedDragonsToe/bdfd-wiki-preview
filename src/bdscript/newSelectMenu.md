@@ -14,14 +14,28 @@ $newSelectMenu[Menu ID;Min;Max;(Placeholder;Message ID)]
 - `Message ID` `(Type: Snowflake || Flag: Vacantable)`: The ID of a message that should have a select menu added to it. By default, it's the bot's response.
 
 ## Example
+### Command trigger: `!help`
 ```
 $nomention
-A cool message
-$newSelectMenu[Example;1;1;Choose some option]
-$addSelectMenuOption[Example;First;first-option;The first option]
-$addSelectMenuOption[Example;Second;second-option;The second option]
-$addSelectMenuOption[Example;Third;third-option;The third option]
+Choose a topic to get the right resource.
+$newSelectMenu[help_topics;1;1;Select a help topic]
+$addSelectMenuOption[help_topics;Getting started;getting_started;Learn the basics of BDScript]
+$addSelectMenuOption[help_topics;Commands;commands;Find commands and examples]
+$addSelectMenuOption[help_topics;Troubleshooting;troubleshooting;Get help with a bot issue]
 ```
-![example](https://user-images.githubusercontent.com/111157596/249497589-57ff3a94-a77e-4473-9c32-21b747faacb3.png)
+
+### Command trigger: `$onInteraction[help_topics]`
+The selected option's value is available in `$message`.
+```
+$nomention
+$ephemeral
+$if[$message==getting_started]
+$sendMessage[Start with the BDScript guide, then try a simple command in your bot.]
+$elseif[$message==commands]
+$sendMessage[Browse the function list and open a function page for syntax and examples.]
+$elseif[$message==troubleshooting]
+$sendMessage[Share the error message and the command you were testing in the support channel.]
+$endif
+```
 
 > For more info, see the [Select Menu Guide](../guides/general/interactions/selectMenus/aboutSelectMenu.md).

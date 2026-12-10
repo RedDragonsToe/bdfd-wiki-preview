@@ -24,9 +24,34 @@ $sendEmbedMessage[Channel ID;Content;(Title;Title URL;Description;Color hex;Auth
 - `Return ID?` `(Type: Bool || Flag: Vacantable)`: Outputs the message ID outside the embed (use `yes` or `no`).
 
 ## Example
+### Command trigger: `!welcome`
+This welcome embed greets the member who runs the command and uses the current server name and their avatar.
 ```
 $nomention
-$sendEmbedMessage[$channelID;;Title;https://discord.com/;description;000000;author;$authorAvatar;footer;$authorAvatar;$authorAvatar;$authorAvatar;no;no]
+$sendEmbedMessage[$channelID;;Welcome, $username!;;Welcome to $serverName[$guildID]! Please read #rules and introduce yourself in #introductions.;#5865F2;$serverName[$guildID];$authorAvatar;We hope you enjoy your stay.;$authorAvatar;$authorAvatar;;no;no]
 ```
-![image](https://user-images.githubusercontent.com/42785890/151873621-10b17532-93ee-421c-8eea-515f40f1a124.png)
+
+```discord yaml
+- user_id: 803569638084313098
+  username: RainbowKey
+  color: "#E67E22"
+  content: |
+    !welcome
+- user_id: 1009018156494368798
+  username: BDFD Support
+  color: "#378afa"
+  bot: true
+  verified: true
+  embed:
+    title: Welcome, RainbowKey!
+    description: "Welcome to Bot Designer For Discord! Please read #rules and introduce yourself in #introductions."
+    color: "#5865F2"
+    author:
+      text: Bot Designer For Discord
+      image: https://cdn.discordapp.com/embed/avatars/0.png
+    footer:
+      text: We hope you enjoy your stay.
+      image: https://cdn.discordapp.com/embed/avatars/0.png
+    thumbnail: https://cdn.discordapp.com/embed/avatars/0.png
+```
 

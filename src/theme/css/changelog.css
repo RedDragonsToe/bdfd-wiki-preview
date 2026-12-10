@@ -461,3 +461,76 @@
 		transition: none;
 	}
 }
+
+@media (min-width: 1024px) {
+	.content main .changelog-intro,
+	.content main .changelog-json-note {
+		font-size: 1.75rem;
+	}
+
+	.changelog-controls {
+		font-size: 1.7rem;
+	}
+
+	.changelog-filter-field label,
+	.changelog-mobile-label {
+		font-size: 1.45rem;
+	}
+
+	.changelog-filter-status {
+		font-size: 1.35rem;
+	}
+
+	.changelog-layout {
+		font-size: 1.9rem;
+	}
+
+	.content main > h2[id^="year-"] {
+		font-size: clamp(2rem, 2vw, 2.4rem);
+	}
+
+	.content main h3[id^="month-"] {
+		font-size: clamp(1.65rem, 1.7vw, 1.9rem);
+	}
+
+	.changelog-index-year-label {
+		font-size: 1.55rem;
+	}
+
+	.changelog-index a {
+		font-size: 1.4rem;
+	}
+
+	.changelog-topic-group > h4,
+	.changelog-release-heading {
+		font-size: 2rem;
+	}
+
+	.changelog-type-tag {
+		font-size: 1.3rem;
+	}
+
+	.changelog-function-context {
+		font-size: 1.5rem;
+	}
+
+	.changelog-function-chip code {
+		font-size: 1.5rem;
+	}
+
+	.changelog-entry {
+		line-height: 1.6;
+	}
+
+	.changelog-entry-version {
+		font-size: 1.4rem;
+	}
+
+	.changelog-year-archive > summary {
+		font-size: 1.45rem;
+	}
+
+	.changelog-year-archive > summary span {
+		font-size: 1.25rem;
+	}
+}

@@ -34,10 +34,15 @@ You can't have multiple containers and [sections](./addSection.md) **with the sa
 - [`$addMediaGallery[]`](./addMediaGallery.md)
 
 ## Example
+### Command trigger: `!community-night`
 ```
 $nomention
-$addContainer[Container1;#673ab7;false]
-$addTextDisplay[Hello world!;Container1]
+$addContainer[CommunityNight;#5865F2;false]
+$addTextDisplay[## Community night;CommunityNight]
+$addTextDisplay[Join us this Friday at 8 PM UTC for games and chat.;CommunityNight]
+$addSeparator[true;large;CommunityNight]
+$addTextDisplay[**Where:** #events voice channel;CommunityNight]
+$addTextDisplay[**Bring:** your favorite game and microphone;CommunityNight]
 ```
 
 ```discord yaml
@@ -45,7 +50,7 @@ $addTextDisplay[Hello world!;Container1]
   username: RainbowKey
   color: "#E67E22"
   content: |
-    !example
+    !community-night
 - user_id: 1009018156494368798
   username: BDFD Support
   color: "#378afa"
@@ -53,8 +58,13 @@ $addTextDisplay[Hello world!;Container1]
   verified: true
   content: <none>
   embed:
-    description: Hello world!
-    color: "#673ab7"
+    description: |
+      ## Community night
+      Join us this Friday at 8 PM UTC for games and chat.
+
+      **Where:** #events voice channel
+      **Bring:** your favorite game and microphone
+    color: "#5865F2"
 ```
 
 ```admonish question title="What is this?"

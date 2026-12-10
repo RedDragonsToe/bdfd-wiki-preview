@@ -96,10 +96,12 @@ If `link` style is used, the button **won't send** any interactions!
 ```
 
 ## Example
+### Command trigger: `!support`
 ```
 $nomention
-Hello
-$addButton[no;test;Say hello!;primary;no;]
+Choose the option that best matches what you need.
+$addButton[no;support_rules;Read the rules;secondary]
+$addButton[no;support_team;Contact the team;primary]
 ```
 
 ```discord yaml
@@ -107,18 +109,34 @@ $addButton[no;test;Say hello!;primary;no;]
   username: RainbowKey
   color: "#E67E22"
   content: |
-    !example
+    !support
 - user_id: 1009018156494368798
   username: BDFD Support
   color: "#378afa"
   bot: true
   verified: true
   content: |
-    Hello
+    Choose the option that best matches what you need.
   components:
   - 
+     - type: secondary
+       label: Read the rules
      - type: primary
-       label: Say hello!
+       label: Contact the team
+```
+
+### Command trigger: `$onInteraction[support_rules]`
+```
+$nomention
+$ephemeral
+$sendMessage[Read #rules first. If you still need help, use the contact button.]
+```
+
+### Command trigger: `$onInteraction[support_team]`
+```
+$nomention
+$ephemeral
+$sendMessage[Describe the issue in #support and include any relevant details.]
 ```
 
 ```admonish info title="Read more"
