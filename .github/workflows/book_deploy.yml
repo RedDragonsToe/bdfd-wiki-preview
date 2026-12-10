@@ -32,6 +32,7 @@ jobs:
           DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
         run: |-
           mdbook-admonish install --css-dir src/theme
+          node scripts/build-changelog.mjs
           mdbook build
 
       - name: Upload book

@@ -1,1990 +1,382 @@
 # Changelog
 
-<style>
-.editPage {
-  visibility: hidden;
-}
-
-.changelog-index {
-  color: var(--text-secondary);
-  margin: 0 0 1.5rem;
-}
-
-.changelog-index > summary,
-.changelog-index-year > summary {
-  cursor: pointer;
-  list-style: none;
-}
-
-.changelog-index > summary::-webkit-details-marker,
-.changelog-index-year > summary::-webkit-details-marker {
-  display: none;
-}
-
-.changelog-index > summary {
-  align-items: center;
-  border: 1px solid color-mix(in srgb, var(--link-color) 20%, transparent);
-  border-radius: 6px;
-  color: var(--text-secondary);
-  display: flex;
-  font-size: 1.1em;
-  font-weight: 600;
-  padding: 0.45em 0.65em;
-}
-
-.changelog-index > summary::before,
-.changelog-index-year > summary::before {
-  border-bottom: 1.5px solid var(--link-color);
-  border-right: 1.5px solid var(--link-color);
-  content: "";
-  flex: 0 0 7px;
-  height: 7px;
-  margin-right: 0.6em;
-  transform: rotate(-45deg);
-  transition: transform 120ms ease-out;
-  width: 7px;
-}
-
-.changelog-index[open] > summary::before,
-.changelog-index-year[open] > summary::before {
-  transform: rotate(45deg);
-}
-
-.changelog-index > nav {
-  background: var(--card-bg);
-  border: 1px solid color-mix(in srgb, var(--link-color) 18%, transparent);
-  border-radius: 8px;
-  margin-top: 0.4em;
-  max-height: 60vh;
-  overflow-y: auto;
-  padding: 0.45em;
-}
-
-.changelog-index-years,
-.changelog-index-year > ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.changelog-index-years > li + li {
-  margin-top: 0.15em;
-}
-
-.changelog-index-year > summary {
-  border-radius: 4px;
-  color: var(--text-secondary);
-  font-size: 1.1em;
-  padding: 0.35em 0.45em;
-}
-
-.changelog-index-year[open] > summary,
-.changelog-index-year > summary:hover {
-  background: color-mix(in srgb, var(--link-color) 8%, var(--card-bg));
-  color: var(--text-primary);
-}
-
-.changelog-index-year > ul {
-  padding: 0.1em 0 0.45em 1.1em;
-}
-
-.changelog-index-year a {
-  border-radius: 4px;
-  color: var(--text-secondary);
-  display: block;
-  font-size: 1em;
-  line-height: 1.4;
-  padding: 0.2em 0.35em;
-  text-decoration: none;
-}
-
-.changelog-index-year a:hover {
-  background: color-mix(in srgb, var(--link-color) 10%, var(--card-bg));
-  color: var(--link-color);
-}
-
-.changelog-index a:focus-visible,
-.changelog-index summary:focus-visible {
-  outline: 2px solid var(--link-color);
-  outline-offset: 2px;
-}
-
-@media (min-width: 1600px) {
-  .changelog-index {
-    background: var(--card-bg);
-    border: 1px solid color-mix(in srgb, var(--link-color) 18%, transparent);
-    border-radius: 8px;
-    margin: 0;
-    max-height: calc(100vh - 112px);
-    overflow-y: auto;
-    padding: 0.45em;
-    position: fixed;
-    left: calc(50% + 552px);
-    right: auto;
-    top: 88px;
-    width: min(240px, calc(50vw - 591px));
-    z-index: 20;
-  }
-
-  .changelog-index > summary {
-    border: 0;
-    border-radius: 4px;
-    padding: 0.35em 0.45em 0.55em;
-  }
-
-  .changelog-index > nav {
-    border: 0;
-    margin-top: 0;
-    max-height: none;
-    overflow: visible;
-    padding: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .changelog-index > summary::before,
-  .changelog-index-year > summary::before {
-    transition: none;
-  }
-}
-
-.changelog-explorer {
-  --changelog-accent: var(--link-color);
-  border-block: 1px solid color-mix(in srgb, var(--link-color) 20%, transparent);
-  margin: 0 0 3rem;
-  padding: 1.25rem 0 1.5rem;
-}
-
-.changelog-explorer [hidden] {
-  display: none !important;
-}
-
-main [hidden] {
-  display: none !important;
-}
-
-.changelog-archive > summary {
-  display: none;
-}
-
-.changelog-month-content {
-  margin-bottom: 2.5rem;
-}
-
-.changelog-month-content > h2 {
-  scroll-margin-top: 1.5rem;
-}
-
-.changelog-explorer-heading {
-  margin-bottom: 0.75rem;
-}
-
-.changelog-explorer-heading h2 {
-  color: var(--text-primary);
-  font-size: clamp(1.35rem, 2.4vw, 1.7rem);
-  line-height: 1.2;
-  margin: 0 0 0.3em;
-}
-
-.changelog-explorer-heading p {
-  color: var(--text-secondary);
-  font-size: 0.95em;
-  margin: 0;
-  max-width: 46ch;
-}
-
-.changelog-explorer-stage {
-  margin-top: 0.8rem;
-}
-
-.changelog-year-field {
-  align-items: start;
-  display: grid;
-  gap: 1rem 0.75rem;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  padding: 0.75rem 0 0.6rem;
-}
-
-.changelog-year-link {
-  align-items: center;
-  appearance: none;
-  background: transparent;
-  border: 0;
-  border-radius: 8px;
-  color: var(--changelog-accent);
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  font: inherit;
-  font-size: 1.05rem;
-  font-weight: 700;
-  gap: 0.4rem;
-  justify-self: center;
-  min-width: 0;
-  padding: 0.35rem 0.25rem;
-  text-align: center;
-  transition:
-    background-color 180ms ease-out,
-    transform 180ms ease-out;
-  width: 100%;
-}
-
-.changelog-year-link:hover,
-.changelog-year-link:focus-visible {
-  background: color-mix(in srgb, var(--changelog-accent) 7%, transparent);
-  transform: translateY(-2px);
-}
-
-.changelog-year-label {
-  color: inherit;
-  line-height: 1.2;
-}
-
-.changelog-year-link > .changelog-folder-mark {
-  margin-block: -4px 4px;
-}
-
-.changelog-folder-mark {
-  --folder-size: 7.5rem;
-  aspect-ratio: 1.2;
-  display: block;
-  filter: drop-shadow(0 10px 12px rgb(0 0 0 / 28%));
-  position: relative;
-  transition: filter 180ms ease-out;
-  width: var(--folder-size);
-}
-
-.changelog-folder-shell {
-  animation: changelog-folder-float 6.5s ease-in-out infinite;
-  animation-delay: var(--folder-delay, 0s);
-  inset: 0;
-  position: absolute;
-  transform: rotateY(-12deg) rotateX(7deg);
-  transform-style: preserve-3d;
-}
-
-.changelog-folder-depth,
-.changelog-folder-body {
-  clip-path: polygon(0 12%, 35% 12%, 47% 28%, 100% 28%, 100% 92%, 94% 100%, 5% 100%, 0 92%);
-  inset: 0;
-  position: absolute;
-}
-
-.changelog-folder-depth {
-  background: color-mix(in srgb, var(--changelog-accent) 43%, #1b1728);
-  transform: translate3d(6px, 8px, -8px);
-}
-
-.changelog-folder-body {
-  background: color-mix(in srgb, var(--changelog-accent) 82%, #241d34);
-  transform: translateZ(0);
-}
-
-.changelog-folder-pages {
-  inset: 0;
-  pointer-events: none;
-  position: absolute;
-  transform-style: preserve-3d;
-}
-
-.changelog-folder-page {
-  background: #eeeaf6;
-  border-radius: 4px 4px 0 0;
-  bottom: 48%;
-  left: calc(9% + var(--page-offset));
-  position: absolute;
-  right: calc(9% - var(--page-offset));
-  top: calc(-8% + 4px);
-  transform: translateZ(calc(2px + var(--page-order) * 0.6px));
-  box-shadow: 0 -1px 2px rgb(0 0 0 / 10%);
-}
-
-.changelog-folder-page:nth-child(even) {
-  background: #d8d2e5;
-}
-
-.changelog-folder-face {
-  align-items: center;
-  background: color-mix(in srgb, var(--changelog-accent) 90%, #211a31);
-  border-radius: 6px 6px 9px 9px;
-  display: flex;
-  inset: 34% 1% 2%;
-  justify-content: center;
-  position: absolute;
-  transform: translateZ(5px);
-}
-
-.changelog-folder-glyph {
-  display: block;
-  height: auto;
-  width: 72%;
-}
-
-.changelog-year-link:hover .changelog-folder-mark,
-.changelog-year-link:focus-visible .changelog-folder-mark {
-  filter: drop-shadow(0 12px 14px rgb(0 0 0 / 34%));
-}
-
-.changelog-year-link:focus-visible,
-.changelog-month-link:focus-visible,
-.changelog-years-back:focus-visible {
-  outline: 2px solid var(--link-color);
-  outline-offset: 4px;
-}
-
-.changelog-year-detail:not([hidden]) {
-  align-items: start;
-  display: grid;
-  gap: 0.8rem;
-  grid-template-columns: 7.5rem minmax(0, 1fr);
-}
-
-.changelog-year-anchor {
-  align-items: center;
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-  justify-content: center;
-  padding-top: 0.25rem;
-}
-
-.changelog-year-anchor .changelog-folder-mark {
-  --folder-size: 5.5rem;
-}
-
-.changelog-selected-year {
-  color: var(--changelog-accent);
-  font-size: 1.05em;
-  font-weight: 700;
-}
-
-.changelog-month-panel {
-  background: color-mix(in srgb, var(--changelog-accent) 5%, var(--card-bg));
-  border: 1px solid color-mix(in srgb, var(--changelog-accent) 24%, transparent);
-  border-radius: 10px;
-  box-shadow: 0 10px 24px rgb(0 0 0 / 18%);
-  min-width: 0;
-  padding: 0.9rem;
-  position: relative;
-}
-
-.changelog-month-panel::before {
-  background: color-mix(in srgb, var(--changelog-accent) 58%, transparent);
-  content: "";
-  height: 1px;
-  left: -0.85rem;
-  position: absolute;
-  top: 2.2rem;
-  width: 0.85rem;
-}
-
-.changelog-month-heading {
-  align-items: start;
-  display: flex;
-  gap: 0.6rem;
-  justify-content: space-between;
-}
-
-.changelog-month-heading h3 {
-  color: var(--text-primary);
-  font-size: 1.1em;
-  line-height: 1.25;
-  margin: 0;
-}
-
-.changelog-all-updates {
-  color: var(--link-color);
-  display: inline-block;
-  font-size: 0.85em;
-  margin-top: 0.25rem;
-  text-underline-offset: 0.2em;
-}
-
-.changelog-years-back {
-  align-items: center;
-  background: transparent;
-  border: 0;
-  border-radius: 4px;
-  color: var(--text-secondary);
-  cursor: pointer;
-  display: inline-flex;
-  flex: 0 0 auto;
-  font: inherit;
-  font-size: 0.85em;
-  gap: 0.35rem;
-  padding: 0.25rem 0;
-}
-
-.changelog-years-back:hover {
-  color: var(--text-primary);
-}
-
-.changelog-years-back svg {
-  height: 0.9em;
-  width: 0.9em;
-}
-
-.changelog-month-grid {
-  display: grid;
-  gap: 0.35rem;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin-top: 0.65rem;
-}
-
-.changelog-month-link {
-  align-items: center;
-  border-radius: 7px;
-  color: var(--changelog-accent);
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  line-height: 1.4;
-  min-width: 0;
-  padding: 0.4rem 0.2rem;
-  text-decoration: none;
-  transition:
-    background-color 160ms ease-out,
-    transform 160ms ease-out;
-}
-
-.changelog-month-link .changelog-folder-mark {
-  --folder-size: 7rem;
-}
-
-.changelog-month-link .changelog-folder-depth {
-  transform: translateZ(-8px);
-}
-
-.changelog-month-link .changelog-folder-shell {
-  animation: none;
-}
-
-.changelog-month-label {
-  font-size: 0.9em;
-  overflow-wrap: anywhere;
-  text-align: center;
-}
-
-.changelog-month-link:hover,
-.changelog-month-link[aria-current="location"] {
-  background: color-mix(in srgb, var(--changelog-accent) 9%, transparent);
-  color: var(--text-primary);
-  transform: translateY(-1px);
-}
-
-.changelog-explorer ::selection {
-  background: color-mix(in srgb, var(--link-color) 48%, var(--card-bg));
-  color: var(--text-primary);
-}
-
-.changelog-explorer-status {
-  clip: rect(0, 0, 0, 0);
-  clip-path: inset(50%);
-  height: 1px;
-  overflow: hidden;
-  position: absolute;
-  white-space: nowrap;
-  width: 1px;
-}
-
-@keyframes changelog-folder-float {
-  0%, 100% {
-    translate: 0 0;
-  }
-  50% {
-    translate: 0 -5px;
-  }
-}
-
-@media (max-width: 700px) {
-  .changelog-year-field {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.85rem 0.5rem;
-  }
-
-  .changelog-month-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 520px) {
-  .changelog-year-detail:not([hidden]) {
-    gap: 0.5rem;
-    grid-template-columns: 4.5rem minmax(0, 1fr);
-  }
-
-  .changelog-year-anchor .changelog-folder-mark {
-    --folder-size: 4.5rem;
-  }
-
-  .changelog-month-panel {
-    padding: 0.65rem;
-  }
-
-  .changelog-month-label {
-    font-size: 0.82em;
-  }
-
-  .changelog-years-back {
-    font-size: 0.78em;
-  }
-
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .changelog-folder-shell {
-    animation: none;
-  }
-}
-</style>
-
-<details class="changelog-index">
-<summary>Browse updates</summary>
-<nav aria-label="Changelog by year">
-<ul class="changelog-index-years">
-  <li>
-    <details class="changelog-index-year" open>
-      <summary>2026</summary>
-      <ul>
-        <li><a href="#2026">All updates</a></li>
-        <li><a href="#december">December</a></li>
-        <li><a href="#november">November</a></li>
-        <li><a href="#october">October</a></li>
-        <li><a href="#august">August</a></li>
-        <li><a href="#july">July</a></li>
-        <li><a href="#june">June</a></li>
-        <li><a href="#april">April</a></li>
-        <li><a href="#february">February</a></li>
-        <li><a href="#january">January</a></li>
-      </ul>
-    </details>
-  </li>
-  <li>
-    <details class="changelog-index-year">
-      <summary>2025</summary>
-      <ul>
-        <li><a href="#2025">All updates</a></li>
-        <li><a href="#december-1">December</a></li>
-        <li><a href="#november-1">November</a></li>
-        <li><a href="#october-1">October</a></li>
-        <li><a href="#september">September</a></li>
-        <li><a href="#july-1">July</a></li>
-        <li><a href="#february-1">February</a></li>
-        <li><a href="#january-1">January</a></li>
-      </ul>
-    </details>
-  </li>
-  <li>
-    <details class="changelog-index-year">
-      <summary>2024</summary>
-      <ul>
-        <li><a href="#2024">All updates</a></li>
-        <li><a href="#august-1">August</a></li>
-        <li><a href="#july-2">July</a></li>
-        <li><a href="#june-1">June</a></li>
-        <li><a href="#march">March</a></li>
-      </ul>
-    </details>
-  </li>
-  <li>
-    <details class="changelog-index-year">
-      <summary>2023</summary>
-      <ul>
-        <li><a href="#2023">All updates</a></li>
-        <li><a href="#june-2">June</a></li>
-        <li><a href="#may">May</a></li>
-        <li><a href="#april-1">April</a></li>
-        <li><a href="#march-1">March</a></li>
-        <li><a href="#february-2">February</a></li>
-        <li><a href="#january-2">January</a></li>
-      </ul>
-    </details>
-  </li>
-  <li>
-    <details class="changelog-index-year">
-      <summary>2022</summary>
-      <ul>
-        <li><a href="#2022">All updates</a></li>
-        <li><a href="#december-2">December</a></li>
-        <li><a href="#november-2">November</a></li>
-        <li><a href="#october-2">October</a></li>
-        <li><a href="#september-1">September</a></li>
-        <li><a href="#august-2">August</a></li>
-        <li><a href="#july-3">July</a></li>
-        <li><a href="#june-3">June</a></li>
-        <li><a href="#may-1">May</a></li>
-        <li><a href="#april-2">April</a></li>
-        <li><a href="#march-2">March</a></li>
-        <li><a href="#february-3">February</a></li>
-        <li><a href="#january-3">January</a></li>
-      </ul>
-    </details>
-  </li>
-  <li>
-    <details class="changelog-index-year">
-      <summary>2021</summary>
-      <ul>
-        <li><a href="#2021">All updates</a></li>
-        <li><a href="#december-3">December</a></li>
-        <li><a href="#november-3">November</a></li>
-        <li><a href="#october-3">October</a></li>
-        <li><a href="#september-2">September</a></li>
-        <li><a href="#august-3">August</a></li>
-        <li><a href="#july-4">July</a></li>
-        <li><a href="#june-4">June</a></li>
-        <li><a href="#may-2">May</a></li>
-        <li><a href="#april-3">April</a></li>
-        <li><a href="#march-3">March</a></li>
-        <li><a href="#february-4">February</a></li>
-        <li><a href="#january-4">January</a></li>
-      </ul>
-    </details>
-  </li>
-  <li>
-    <details class="changelog-index-year">
-      <summary>2020</summary>
-      <ul>
-        <li><a href="#2020">All updates</a></li>
-        <li><a href="#december-4">December</a></li>
-        <li><a href="#november-4">November</a></li>
-        <li><a href="#october-4">October</a></li>
-        <li><a href="#september-3">September</a></li>
-        <li><a href="#august-4">August</a></li>
-        <li><a href="#july-5">July</a></li>
-        <li><a href="#june-5">June</a></li>
-        <li><a href="#may-3">May</a></li>
-        <li><a href="#april-4">April</a></li>
-        <li><a href="#march-4">March</a></li>
-        <li><a href="#february-5">February</a></li>
-        <li><a href="#january-5">January</a></li>
-      </ul>
-    </details>
-  </li>
-  <li>
-    <details class="changelog-index-year">
-      <summary>2019</summary>
-      <ul>
-        <li><a href="#2019">All updates</a></li>
-        <li><a href="#december-5">December</a></li>
-        <li><a href="#november-5">November</a></li>
-      </ul>
-    </details>
-  </li>
-</ul>
+<p class="changelog-intro">Product updates, grouped by month. <a href="./DOCS_CHANGELOG.html">Browse recently added wiki pages</a>.</p>
+
+<div id="changelog-controls" class="changelog-controls"></div>
+<nav id="changelog-index" class="changelog-index" aria-label="Changelog months">
+<label class="changelog-mobile-label" for="changelog-month-select">Jump to month</label>
+<select id="changelog-month-select" class="changelog-month-select" aria-label="Jump to a month"><option value="">Select a month</option><option value="2026-12">December 2026</option><option value="2026-11">November 2026</option><option value="2026-10">October 2026</option><option value="2026-08">August 2026</option><option value="2026-07">July 2026</option><option value="2026-06">June 2026</option><option value="2026-04">April 2026</option><option value="2026-02">February 2026</option><option value="2026-01">January 2026</option><option value="2025-12">December 2025</option><option value="2025-11">November 2025</option><option value="2025-10">October 2025</option><option value="2025-09">September 2025</option><option value="2025-07">July 2025</option><option value="2025-02">February 2025</option><option value="2025-01">January 2025</option><option value="2024-08">August 2024</option><option value="2024-07">July 2024</option><option value="2024-06">June 2024</option><option value="2024-03">March 2024</option><option value="2023-06">June 2023</option><option value="2023-05">May 2023</option><option value="2023-04">April 2023</option><option value="2023-03">March 2023</option><option value="2023-02">February 2023</option><option value="2023-01">January 2023</option><option value="2022-12">December 2022</option><option value="2022-11">November 2022</option><option value="2022-10">October 2022</option><option value="2022-09">September 2022</option><option value="2022-08">August 2022</option><option value="2022-07">July 2022</option><option value="2022-06">June 2022</option><option value="2022-05">May 2022</option><option value="2022-04">April 2022</option><option value="2022-03">March 2022</option><option value="2022-02">February 2022</option><option value="2022-01">January 2022</option><option value="2021-12">December 2021</option><option value="2021-11">November 2021</option><option value="2021-10">October 2021</option><option value="2021-09">September 2021</option><option value="2021-08">August 2021</option><option value="2021-07">July 2021</option><option value="2021-06">June 2021</option><option value="2021-05">May 2021</option><option value="2021-04">April 2021</option><option value="2021-03">March 2021</option><option value="2021-02">February 2021</option><option value="2021-01">January 2021</option><option value="2020-12">December 2020</option><option value="2020-11">November 2020</option><option value="2020-10">October 2020</option><option value="2020-09">September 2020</option><option value="2020-08">August 2020</option><option value="2020-07">July 2020</option><option value="2020-06">June 2020</option><option value="2020-05">May 2020</option><option value="2020-04">April 2020</option><option value="2020-03">March 2020</option><option value="2020-02">February 2020</option><option value="2020-01">January 2020</option><option value="2019-12">December 2019</option><option value="2019-11">November 2019</option></select>
+<ul class="changelog-index-years"><li><span class="changelog-index-year-label">2026</span><ul><li><a href="#month-2026-12" data-month="2026-12">December 2026</a></li><li><a href="#month-2026-11" data-month="2026-11">November 2026</a></li><li><a href="#month-2026-10" data-month="2026-10">October 2026</a></li><li><a href="#month-2026-08" data-month="2026-08">August 2026</a></li><li><a href="#month-2026-07" data-month="2026-07">July 2026</a></li><li><a href="#month-2026-06" data-month="2026-06">June 2026</a></li><li><a href="#month-2026-04" data-month="2026-04">April 2026</a></li><li><a href="#month-2026-02" data-month="2026-02">February 2026</a></li><li><a href="#month-2026-01" data-month="2026-01">January 2026</a></li></ul></li><li><span class="changelog-index-year-label">2025</span><ul><li><a href="#month-2025-12" data-month="2025-12">December 2025</a></li><li><a href="#month-2025-11" data-month="2025-11">November 2025</a></li><li><a href="#month-2025-10" data-month="2025-10">October 2025</a></li><li><a href="#month-2025-09" data-month="2025-09">September 2025</a></li><li><a href="#month-2025-07" data-month="2025-07">July 2025</a></li><li><a href="#month-2025-02" data-month="2025-02">February 2025</a></li><li><a href="#month-2025-01" data-month="2025-01">January 2025</a></li></ul></li><li><span class="changelog-index-year-label">2024</span><ul><li><a href="#month-2024-08" data-month="2024-08">August 2024</a></li><li><a href="#month-2024-07" data-month="2024-07">July 2024</a></li><li><a href="#month-2024-06" data-month="2024-06">June 2024</a></li><li><a href="#month-2024-03" data-month="2024-03">March 2024</a></li></ul></li><li><span class="changelog-index-year-label">2023</span><ul><li><a href="#month-2023-06" data-month="2023-06">June 2023</a></li><li><a href="#month-2023-05" data-month="2023-05">May 2023</a></li><li><a href="#month-2023-04" data-month="2023-04">April 2023</a></li><li><a href="#month-2023-03" data-month="2023-03">March 2023</a></li><li><a href="#month-2023-02" data-month="2023-02">February 2023</a></li><li><a href="#month-2023-01" data-month="2023-01">January 2023</a></li></ul></li><li><span class="changelog-index-year-label">2022</span><ul><li><a href="#month-2022-12" data-month="2022-12">December 2022</a></li><li><a href="#month-2022-11" data-month="2022-11">November 2022</a></li><li><a href="#month-2022-10" data-month="2022-10">October 2022</a></li><li><a href="#month-2022-09" data-month="2022-09">September 2022</a></li><li><a href="#month-2022-08" data-month="2022-08">August 2022</a></li><li><a href="#month-2022-07" data-month="2022-07">July 2022</a></li><li><a href="#month-2022-06" data-month="2022-06">June 2022</a></li><li><a href="#month-2022-05" data-month="2022-05">May 2022</a></li><li><a href="#month-2022-04" data-month="2022-04">April 2022</a></li><li><a href="#month-2022-03" data-month="2022-03">March 2022</a></li><li><a href="#month-2022-02" data-month="2022-02">February 2022</a></li><li><a href="#month-2022-01" data-month="2022-01">January 2022</a></li></ul></li><li><span class="changelog-index-year-label">2021</span><ul><li><a href="#month-2021-12" data-month="2021-12">December 2021</a></li><li><a href="#month-2021-11" data-month="2021-11">November 2021</a></li><li><a href="#month-2021-10" data-month="2021-10">October 2021</a></li><li><a href="#month-2021-09" data-month="2021-09">September 2021</a></li><li><a href="#month-2021-08" data-month="2021-08">August 2021</a></li><li><a href="#month-2021-07" data-month="2021-07">July 2021</a></li><li><a href="#month-2021-06" data-month="2021-06">June 2021</a></li><li><a href="#month-2021-05" data-month="2021-05">May 2021</a></li><li><a href="#month-2021-04" data-month="2021-04">April 2021</a></li><li><a href="#month-2021-03" data-month="2021-03">March 2021</a></li><li><a href="#month-2021-02" data-month="2021-02">February 2021</a></li><li><a href="#month-2021-01" data-month="2021-01">January 2021</a></li></ul></li><li><span class="changelog-index-year-label">2020</span><ul><li><a href="#month-2020-12" data-month="2020-12">December 2020</a></li><li><a href="#month-2020-11" data-month="2020-11">November 2020</a></li><li><a href="#month-2020-10" data-month="2020-10">October 2020</a></li><li><a href="#month-2020-09" data-month="2020-09">September 2020</a></li><li><a href="#month-2020-08" data-month="2020-08">August 2020</a></li><li><a href="#month-2020-07" data-month="2020-07">July 2020</a></li><li><a href="#month-2020-06" data-month="2020-06">June 2020</a></li><li><a href="#month-2020-05" data-month="2020-05">May 2020</a></li><li><a href="#month-2020-04" data-month="2020-04">April 2020</a></li><li><a href="#month-2020-03" data-month="2020-03">March 2020</a></li><li><a href="#month-2020-02" data-month="2020-02">February 2020</a></li><li><a href="#month-2020-01" data-month="2020-01">January 2020</a></li></ul></li><li><span class="changelog-index-year-label">2019</span><ul><li><a href="#month-2019-12" data-month="2019-12">December 2019</a></li><li><a href="#month-2019-11" data-month="2019-11">November 2019</a></li></ul></li></ul>
 </nav>
-</details>
-<script src="./theme/changelog-index.js?v=recent-wikis-bottom-20261209" defer></script>
 
-<details class="changelog-disclosure changelog-recent-wikis">
-<summary><span class="changelog-title">Recently added wikis</span><span class="changelog-count">74 functions</span></summary>
+<script src="./theme/changelog-navigation.js?v=structured-changelog-v2" defer></script>
 
-<p>These wiki pages were added in December 2026 for functions that already existed in BDFD. The monthly history above follows the official announcements for app release dates; this list tracks documentation additions only.</p>
+## 2026 {#year-2026}
 
-- [`$addActionRow`](./bdscript/addActionRow.md)
-- [`$addAttachment`](./bdscript/addAttachment.md)
-- [`$addButtonCV2`](./bdscript/addButtonCV2.md)
-- [`$addChannelSelect`](./bdscript/addChannelSelect.md)
-- [`$addCheckbox`](./bdscript/addCheckbox.md)
-- [`$addCheckboxGroup`](./bdscript/addCheckboxGroup.md)
-- [`$addCheckboxGroupOption`](./bdscript/addCheckboxGroupOption.md)
-- [`$addFile`](./bdscript/addFile.md)
-- [`$addFileUpload`](./bdscript/addFileUpload.md)
-- [`$addImageUpload`](./bdscript/addImageUpload.md)
-- [`$addLabel`](./bdscript/addLabel.md)
-- [`$addMentionableSelect`](./bdscript/addMentionableSelect.md)
-- [`$addRadioGroup`](./bdscript/addRadioGroup.md)
-- [`$addRadioGroupOption`](./bdscript/addRadioGroupOption.md)
-- [`$addRoleSelect`](./bdscript/addRoleSelect.md)
-- [`$addSelectDefaultValue`](./bdscript/addSelectDefaultValue.md)
-- [`$addSticker`](./bdscript/addSticker.md)
-- [`$addStringSelect`](./bdscript/addStringSelect.md)
-- [`$addStringSelectOption`](./bdscript/addStringSelectOption.md)
-- [`$addUserSelect`](./bdscript/addUserSelect.md)
-- [`$appendOptionSuggestion`](./bdscript/appendOptionSuggestion.md)
-- [`$async`](./bdscript/async.md)
-- [`$autoCompleteOptionName`](./bdscript/autoCompleteOptionName.md)
-- [`$autoCompleteOptionValue`](./bdscript/autoCompleteOptionValue.md)
-- [`$await`](./bdscript/await.md)
-- [`$channelPerms`](./bdscript/channelPerms.md)
-- [`$cloneChannel`](./bdscript/cloneChannel.md)
-- [`$deleteEmojis`](./bdscript/deleteEmojis.md)
-- [`$deleteStickers`](./bdscript/deleteStickers.md)
-- [`$endasync`](./bdscript/endasync.md)
-- [`$getChannelSelectChannelCount`](./bdscript/getChannelSelectChannelCount.md)
-- [`$getChannelSelectChannelID`](./bdscript/getChannelSelectChannelID.md)
-- [`$getChannelSelectChannelIDs`](./bdscript/getChannelSelectChannelIDs.md)
-- [`$getMentionableSelectUserCount`](./bdscript/getMentionableSelectUserCount.md)
-- [`$getMentionableSelectUserID`](./bdscript/getMentionableSelectUserID.md)
-- [`$getMentionableSelectUserIDs`](./bdscript/getMentionableSelectUserIDs.md)
-- [`$getRoleSelectRoleCount`](./bdscript/getRoleSelectRoleCount.md)
-- [`$getRoleSelectRoleID`](./bdscript/getRoleSelectRoleID.md)
-- [`$getRoleSelectRoleIDs`](./bdscript/getRoleSelectRoleIDs.md)
-- [`$getStringSelectCount`](./bdscript/getStringSelectCount.md)
-- [`$getStringSelectValue`](./bdscript/getStringSelectValue.md)
-- [`$getStringSelectValues`](./bdscript/getStringSelectValues.md)
-- [`$getUserSelectUserCount`](./bdscript/getUserSelectUserCount.md)
-- [`$getUserSelectUserID`](./bdscript/getUserSelectUserID.md)
-- [`$getUserSelectUserIDs`](./bdscript/getUserSelectUserIDs.md)
-- [`$httpAddHeader`](./bdscript/httpAddHeader.md)
-- [`$httpDelete`](./bdscript/httpDelete.md)
-- [`$httpGet`](./bdscript/httpGet.md)
-- [`$httpGetHeader`](./bdscript/httpGetHeader.md)
-- [`$httpPatch`](./bdscript/httpPatch.md)
-- [`$httpPost`](./bdscript/httpPost.md)
-- [`$httpPut`](./bdscript/httpPut.md)
-- [`$httpRemoveHeader`](./bdscript/httpRemoveHeader.md)
-- [`$httpResult`](./bdscript/httpResult.md)
-- [`$httpStatus`](./bdscript/httpStatus.md)
-- [`$inputValues`](./bdscript/inputValues.md)
-- [`$jsonArray`](./bdscript/jsonArray.md)
-- [`$jsonArrayAppend`](./bdscript/jsonArrayAppend.md)
-- [`$jsonArrayCount`](./bdscript/jsonArrayCount.md)
-- [`$jsonArrayIndex`](./bdscript/jsonArrayIndex.md)
-- [`$jsonArrayPop`](./bdscript/jsonArrayPop.md)
-- [`$jsonArrayReverse`](./bdscript/jsonArrayReverse.md)
-- [`$jsonArrayShift`](./bdscript/jsonArrayShift.md)
-- [`$jsonArraySort`](./bdscript/jsonArraySort.md)
-- [`$jsonArrayUnshift`](./bdscript/jsonArrayUnshift.md)
-- [`$jsonClear`](./bdscript/jsonClear.md)
-- [`$jsonExists`](./bdscript/jsonExists.md)
-- [`$jsonJoinArray`](./bdscript/jsonJoinArray.md)
-- [`$jsonParse`](./bdscript/jsonParse.md)
-- [`$jsonPretty`](./bdscript/jsonPretty.md)
-- [`$jsonSet`](./bdscript/jsonSet.md)
-- [`$jsonSetString`](./bdscript/jsonSetString.md)
-- [`$jsonStringify`](./bdscript/jsonStringify.md)
-- [`$jsonUnset`](./bdscript/jsonUnset.md)
+### December {#month-2026-12}
+<section class="changelog-month" data-date="2026-12" data-year="2026">
+<section class="changelog-topic-group" data-search="messages and polls"><h4>Messages and polls</h4><div class="changelog-function-group" data-type="New" data-search="messages and polls new $forwardmessage[]  $silent  $suppressembeds[]  $addmessagesticker[]  $getmessages[]  $pinnedmessages[]  $deletemessages[]  $searchmessages[]  $newpoll[]  $addpollanswer[]  $pollresult[]  $pollvoters[]  $endpoll[]  $removeuserreaction[] "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$forwardmessage[] messages and polls added $forwardmessage[]." href="./bdscript/forwardMessage.html"><code>$forwardMessage[]</code></a><a class="changelog-function-chip" data-search="$silent messages and polls added $silent." href="./bdscript/silent.html"><code>$silent</code></a><a class="changelog-function-chip" data-search="$suppressembeds[] messages and polls added $suppressembeds[]." href="./bdscript/suppressEmbeds.html"><code>$suppressEmbeds[]</code></a><a class="changelog-function-chip" data-search="$addmessagesticker[] messages and polls added $addmessagesticker[]." href="./bdscript/addMessageSticker.html"><code>$addMessageSticker[]</code></a><span class="changelog-function-chip is-unlinked" aria-label="$getMessages[]; no wiki page is available" data-search="$getmessages[] messages and polls added $getmessages[]." title="No wiki page is available"><code>$getMessages[]</code></span><span class="changelog-function-chip is-unlinked" aria-label="$pinnedMessages[]; no wiki page is available" data-search="$pinnedmessages[] messages and polls added $pinnedmessages[]." title="No wiki page is available"><code>$pinnedMessages[]</code></span><a class="changelog-function-chip" data-search="$deletemessages[] messages and polls added $deletemessages[]." href="./bdscript/deleteMessages.html"><code>$deleteMessages[]</code></a><a class="changelog-function-chip" data-search="$searchmessages[] messages and polls added $searchmessages[]." href="./bdscript/searchMessages.html"><code>$searchMessages[]</code></a><a class="changelog-function-chip" data-search="$newpoll[] messages and polls added $newpoll[]." href="./bdscript/newPoll.html"><code>$newPoll[]</code></a><a class="changelog-function-chip" data-search="$addpollanswer[] messages and polls added $addpollanswer[]." href="./bdscript/addPollAnswer.html"><code>$addPollAnswer[]</code></a><a class="changelog-function-chip" data-search="$pollresult[] messages and polls added $pollresult[]." href="./bdscript/pollResult.html"><code>$pollResult[]</code></a><a class="changelog-function-chip" data-search="$pollvoters[] messages and polls added $pollvoters[]." href="./bdscript/pollVoters.html"><code>$pollVoters[]</code></a><a class="changelog-function-chip" data-search="$endpoll[] messages and polls added $endpoll[]." href="./bdscript/endPoll.html"><code>$endPoll[]</code></a><a class="changelog-function-chip" data-search="$removeuserreaction[] messages and polls added $removeuserreaction[]." href="./bdscript/removeUserReaction.html"><code>$removeUserReaction[]</code></a></div></div></section><section class="changelog-topic-group" data-search="channels, forums, and threads"><h4>Channels, forums, and threads</h4><div class="changelog-function-group" data-type="New" data-search="channels, forums, and threads new $channeldata[]  $modifyvoicechannel[]  $deletechannelperms[]  $followchannel[]  $startforumpost[]  $forumtags[]  $addforumtag[]  $deleteforumtag[]  $setposttags[]  $modifyforum[]  $jointhread[]  $leavethread[]  $threadmembers[]  $activethreads[]  $archivedthreads[] "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$channeldata[] channels, forums, and threads added $channeldata[]." href="./bdscript/channelData.html"><code>$channelData[]</code></a><a class="changelog-function-chip" data-search="$modifyvoicechannel[] channels, forums, and threads added $modifyvoicechannel[]." href="./bdscript/modifyVoiceChannel.html"><code>$modifyVoiceChannel[]</code></a><a class="changelog-function-chip" data-search="$deletechannelperms[] channels, forums, and threads added $deletechannelperms[]." href="./bdscript/deleteChannelPerms.html"><code>$deleteChannelPerms[]</code></a><a class="changelog-function-chip" data-search="$followchannel[] channels, forums, and threads added $followchannel[]." href="./bdscript/followChannel.html"><code>$followChannel[]</code></a><a class="changelog-function-chip" data-search="$startforumpost[] channels, forums, and threads added $startforumpost[]." href="./bdscript/startForumPost.html"><code>$startForumPost[]</code></a><a class="changelog-function-chip" data-search="$forumtags[] channels, forums, and threads added $forumtags[]." href="./bdscript/forumTags.html"><code>$forumTags[]</code></a><a class="changelog-function-chip" data-search="$addforumtag[] channels, forums, and threads added $addforumtag[]." href="./bdscript/addForumTag.html"><code>$addForumTag[]</code></a><a class="changelog-function-chip" data-search="$deleteforumtag[] channels, forums, and threads added $deleteforumtag[]." href="./bdscript/deleteForumTag.html"><code>$deleteForumTag[]</code></a><a class="changelog-function-chip" data-search="$setposttags[] channels, forums, and threads added $setposttags[]." href="./bdscript/setPostTags.html"><code>$setPostTags[]</code></a><a class="changelog-function-chip" data-search="$modifyforum[] channels, forums, and threads added $modifyforum[]." href="./bdscript/modifyForum.html"><code>$modifyForum[]</code></a><a class="changelog-function-chip" data-search="$jointhread[] channels, forums, and threads added $jointhread[]." href="./bdscript/joinThread.html"><code>$joinThread[]</code></a><a class="changelog-function-chip" data-search="$leavethread[] channels, forums, and threads added $leavethread[]." href="./bdscript/leaveThread.html"><code>$leaveThread[]</code></a><a class="changelog-function-chip" data-search="$threadmembers[] channels, forums, and threads added $threadmembers[]." href="./bdscript/threadMembers.html"><code>$threadMembers[]</code></a><a class="changelog-function-chip" data-search="$activethreads[] channels, forums, and threads added $activethreads[]." href="./bdscript/activeThreads.html"><code>$activeThreads[]</code></a><a class="changelog-function-chip" data-search="$archivedthreads[] channels, forums, and threads added $archivedthreads[]." href="./bdscript/archivedThreads.html"><code>$archivedThreads[]</code></a></div></div></section><section class="changelog-topic-group" data-search="voice, stages, and soundboards"><h4>Voice, stages, and soundboards</h4><div class="changelog-function-group" data-type="New" data-search="voice, stages, and soundboards new $voicechannelid[]  $voicemembers[]  $voiceusercount[]  $movemember[]  $disconnectmember[]  $servermute[]  $serverdeafen[]  $startstage[]  $endstage[]  $stagetopic[]  $invitetospeak[]  $setvoicestatus[]  $soundboardsounds[]  $addsoundboardsound[]  $deletesoundboardsound[] "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$voicechannelid[] voice, stages, and soundboards added $voicechannelid." href="./bdscript/voiceChannelID.html"><code>$voiceChannelID[]</code></a><a class="changelog-function-chip" data-search="$voicemembers[] voice, stages, and soundboards added $voicemembers[]." href="./bdscript/voiceMembers.html"><code>$voiceMembers[]</code></a><a class="changelog-function-chip" data-search="$voiceusercount[] voice, stages, and soundboards added $voiceusercount[]." href="./bdscript/voiceUserCount.html"><code>$voiceUserCount[]</code></a><a class="changelog-function-chip" data-search="$movemember[] voice, stages, and soundboards added $movemember[]." href="./bdscript/moveMember.html"><code>$moveMember[]</code></a><a class="changelog-function-chip" data-search="$disconnectmember[] voice, stages, and soundboards added $disconnectmember[]." href="./bdscript/disconnectMember.html"><code>$disconnectMember[]</code></a><a class="changelog-function-chip" data-search="$servermute[] voice, stages, and soundboards added $servermute[]." href="./bdscript/serverMute.html"><code>$serverMute[]</code></a><a class="changelog-function-chip" data-search="$serverdeafen[] voice, stages, and soundboards added $serverdeafen[]." href="./bdscript/serverDeafen.html"><code>$serverDeafen[]</code></a><a class="changelog-function-chip" data-search="$startstage[] voice, stages, and soundboards added $startstage[]." href="./bdscript/startStage.html"><code>$startStage[]</code></a><a class="changelog-function-chip" data-search="$endstage[] voice, stages, and soundboards added $endstage[]." href="./bdscript/endStage.html"><code>$endStage[]</code></a><a class="changelog-function-chip" data-search="$stagetopic[] voice, stages, and soundboards added $stagetopic[]." href="./bdscript/stageTopic.html"><code>$stageTopic[]</code></a><a class="changelog-function-chip" data-search="$invitetospeak[] voice, stages, and soundboards added $invitetospeak[]." href="./bdscript/inviteToSpeak.html"><code>$inviteToSpeak[]</code></a><a class="changelog-function-chip" data-search="$setvoicestatus[] voice, stages, and soundboards added $setvoicestatus[]." href="./bdscript/setVoiceStatus.html"><code>$setVoiceStatus[]</code></a><a class="changelog-function-chip" data-search="$soundboardsounds[] voice, stages, and soundboards added $soundboardsounds[]." href="./bdscript/soundboardSounds.html"><code>$soundboardSounds[]</code></a><a class="changelog-function-chip" data-search="$addsoundboardsound[] voice, stages, and soundboards added $addsoundboardsound[]." href="./bdscript/addSoundboardSound.html"><code>$addSoundboardSound[]</code></a><a class="changelog-function-chip" data-search="$deletesoundboardsound[] voice, stages, and soundboards added $deletesoundboardsound[]." href="./bdscript/deleteSoundboardSound.html"><code>$deleteSoundboardSound[]</code></a></div></div></section><section class="changelog-topic-group" data-search="servers"><h4>Servers</h4><div class="changelog-function-group" data-type="New" data-search="servers new $serverdata[]  $modifyserver[]  $auditlog[]  $pauseinvites[]  $pausedms[]  $prunecount[]  $prune[]  $welcomescreen[]  $modifywelcomescreen[]  $onboarding[]  $modifyonboarding[]  $serverwidget[]  $integrations[]  $deleteintegration[] "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><div class="changelog-function-chips"><span class="changelog-function-chip is-unlinked" aria-label="$serverData[]; no wiki page is available" data-search="$serverdata[] servers added $serverdata[]." title="No wiki page is available"><code>$serverData[]</code></span><a class="changelog-function-chip" data-search="$modifyserver[] servers added $modifyserver[]." href="./bdscript/modifyServer.html"><code>$modifyServer[]</code></a><span class="changelog-function-chip is-unlinked" aria-label="$auditLog[]; no wiki page is available" data-search="$auditlog[] servers added $auditlog[]." title="No wiki page is available"><code>$auditLog[]</code></span><span class="changelog-function-chip is-unlinked" aria-label="$pauseInvites[]; no wiki page is available" data-search="$pauseinvites[] servers added $pauseinvites[]." title="No wiki page is available"><code>$pauseInvites[]</code></span><span class="changelog-function-chip is-unlinked" aria-label="$pauseDMs[]; no wiki page is available" data-search="$pausedms[] servers added $pausedms[]." title="No wiki page is available"><code>$pauseDMs[]</code></span><span class="changelog-function-chip is-unlinked" aria-label="$pruneCount[]; no wiki page is available" data-search="$prunecount[] servers added $prunecount[]." title="No wiki page is available"><code>$pruneCount[]</code></span><a class="changelog-function-chip" data-search="$prune[] servers added $prune[]." href="./bdscript/prune.html"><code>$prune[]</code></a><span class="changelog-function-chip is-unlinked" aria-label="$welcomeScreen[]; no wiki page is available" data-search="$welcomescreen[] servers added $welcomescreen[]." title="No wiki page is available"><code>$welcomeScreen[]</code></span><a class="changelog-function-chip" data-search="$modifywelcomescreen[] servers added $modifywelcomescreen[]." href="./bdscript/modifyWelcomeScreen.html"><code>$modifyWelcomeScreen[]</code></a><span class="changelog-function-chip is-unlinked" aria-label="$onboarding[]; no wiki page is available" data-search="$onboarding[] servers added $onboarding[]." title="No wiki page is available"><code>$onboarding[]</code></span><a class="changelog-function-chip" data-search="$modifyonboarding[] servers added $modifyonboarding[]." href="./bdscript/modifyOnboarding.html"><code>$modifyOnboarding[]</code></a><span class="changelog-function-chip is-unlinked" aria-label="$serverWidget[]; no wiki page is available" data-search="$serverwidget[] servers added $serverwidget[]." title="No wiki page is available"><code>$serverWidget[]</code></span><span class="changelog-function-chip is-unlinked" aria-label="$integrations[]; no wiki page is available" data-search="$integrations[] servers added $integrations[]." title="No wiki page is available"><code>$integrations[]</code></span><a class="changelog-function-chip" data-search="$deleteintegration[] servers added $deleteintegration[]." href="./bdscript/deleteIntegration.html"><code>$deleteIntegration[]</code></a></div></div></section><section class="changelog-topic-group" data-search="members and roles"><h4>Members and roles</h4><div class="changelog-function-group" data-type="New" data-search="members and roles new $memberdata[]  $userdata[]  $searchmembers[]  $bulkban[]  $setmemberflags[]  $roledata[]  $setroleposition[]  $roleicon[]  $rolegradient[] "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><div class="changelog-function-chips"><span class="changelog-function-chip is-unlinked" aria-label="$memberData[]; no wiki page is available" data-search="$memberdata[] members and roles added $memberdata[]." title="No wiki page is available"><code>$memberData[]</code></span><span class="changelog-function-chip is-unlinked" aria-label="$userData[]; no wiki page is available" data-search="$userdata[] members and roles added $userdata[]." title="No wiki page is available"><code>$userData[]</code></span><span class="changelog-function-chip is-unlinked" aria-label="$searchMembers[]; no wiki page is available" data-search="$searchmembers[] members and roles added $searchmembers[]." title="No wiki page is available"><code>$searchMembers[]</code></span><a class="changelog-function-chip" data-search="$bulkban[] members and roles added $bulkban[]." href="./bdscript/bulkBan.html"><code>$bulkBan[]</code></a><a class="changelog-function-chip" data-search="$setmemberflags[] members and roles added $setmemberflags[]." href="./bdscript/setMemberFlags.html"><code>$setMemberFlags[]</code></a><a class="changelog-function-chip" data-search="$roledata[] members and roles added $roledata[]." href="./bdscript/roleData.html"><code>$roleData[]</code></a><a class="changelog-function-chip" data-search="$setroleposition[] members and roles added $setroleposition[]." href="./bdscript/setRolePosition.html"><code>$setRolePosition[]</code></a><a class="changelog-function-chip" data-search="$roleicon[] members and roles added $roleicon[]." href="./bdscript/roleIcon.html"><code>$roleIcon[]</code></a><a class="changelog-function-chip" data-search="$rolegradient[] members and roles added $rolegradient[]." href="./bdscript/roleGradient.html"><code>$roleGradient[]</code></a></div></div></section><section class="changelog-topic-group" data-search="emojis, stickers, invites, and webhooks"><h4>Emojis, stickers, invites, and webhooks</h4><div class="changelog-function-group" data-type="New" data-search="emojis, stickers, invites, and webhooks new $emojidata[]  $modifyemoji[]  $appemoji[]  $addappemoji[]  $deleteappemoji[]  $serverstickers[]  $stickerdata[]  $modifysticker[]  $createinvite[]  $deleteinvite[]  $serverinvites[]  $channelinvites[]  $webhookmodify[]  $channelwebhooks[]  $webhookeditmessage[]  $webhookdeletemessage[] "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><div class="changelog-function-chips"><span class="changelog-function-chip is-unlinked" aria-label="$emojiData[]; no wiki page is available" data-search="$emojidata[] emojis, stickers, invites, and webhooks added $emojidata[]." title="No wiki page is available"><code>$emojiData[]</code></span><a class="changelog-function-chip" data-search="$modifyemoji[] emojis, stickers, invites, and webhooks added $modifyemoji[]." href="./bdscript/modifyEmoji.html"><code>$modifyEmoji[]</code></a><a class="changelog-function-chip" data-search="$appemoji[] emojis, stickers, invites, and webhooks added $appemoji[]." href="./bdscript/appEmoji.html"><code>$appEmoji[]</code></a><a class="changelog-function-chip" data-search="$addappemoji[] emojis, stickers, invites, and webhooks added $addappemoji[]." href="./bdscript/addAppEmoji.html"><code>$addAppEmoji[]</code></a><a class="changelog-function-chip" data-search="$deleteappemoji[] emojis, stickers, invites, and webhooks added $deleteappemoji[]." href="./bdscript/deleteAppEmoji.html"><code>$deleteAppEmoji[]</code></a><a class="changelog-function-chip" data-search="$serverstickers[] emojis, stickers, invites, and webhooks added $serverstickers[]." href="./bdscript/serverStickers.html"><code>$serverStickers[]</code></a><a class="changelog-function-chip" data-search="$stickerdata[] emojis, stickers, invites, and webhooks added $stickerdata[]." href="./bdscript/stickerData.html"><code>$stickerData[]</code></a><a class="changelog-function-chip" data-search="$modifysticker[] emojis, stickers, invites, and webhooks added $modifysticker[]." href="./bdscript/modifySticker.html"><code>$modifySticker[]</code></a><a class="changelog-function-chip" data-search="$createinvite[] emojis, stickers, invites, and webhooks added $createinvite[]." href="./bdscript/createInvite.html"><code>$createInvite[]</code></a><a class="changelog-function-chip" data-search="$deleteinvite[] emojis, stickers, invites, and webhooks added $deleteinvite[]." href="./bdscript/deleteInvite.html"><code>$deleteInvite[]</code></a><a class="changelog-function-chip" data-search="$serverinvites[] emojis, stickers, invites, and webhooks added $serverinvites[]." href="./bdscript/serverInvites.html"><code>$serverInvites[]</code></a><a class="changelog-function-chip" data-search="$channelinvites[] emojis, stickers, invites, and webhooks added $channelinvites[]." href="./bdscript/channelInvites.html"><code>$channelInvites[]</code></a><a class="changelog-function-chip" data-search="$webhookmodify[] emojis, stickers, invites, and webhooks added $webhookmodify[]." href="./bdscript/webhookModify.html"><code>$webhookModify[]</code></a><a class="changelog-function-chip" data-search="$channelwebhooks[] emojis, stickers, invites, and webhooks added $channelwebhooks[]." href="./bdscript/channelWebhooks.html"><code>$channelWebhooks[]</code></a><a class="changelog-function-chip" data-search="$webhookeditmessage[] emojis, stickers, invites, and webhooks added $webhookeditmessage[]." href="./bdscript/webhookEditMessage.html"><code>$webhookEditMessage[]</code></a><a class="changelog-function-chip" data-search="$webhookdeletemessage[] emojis, stickers, invites, and webhooks added $webhookdeletemessage[]." href="./bdscript/webhookDeleteMessage.html"><code>$webhookDeleteMessage[]</code></a></div></div></section><section class="changelog-topic-group" data-search="interactions, automod, and events"><h4>Interactions, AutoMod, and events</h4><div class="changelog-function-group" data-type="New" data-search="interactions, automod, and events new $interactiondata[]  $followup[]  $editfollowup[]  $deletefollowup[]  $newautomodrule[]  $addautomodkeyword[]  $addautomodaction[]  $automodexempt[]  $createautomodrule[]  $automodrules[]  $deleteautomodrule[]  $createevent[]  $modifyevent[]  $deleteevent[]  $eventdata[]  $eventusers[]  $serverevents[] "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$interactiondata[] interactions, automod, and events added $interactiondata[]." href="./bdscript/interactionData.html"><code>$interactionData[]</code></a><a class="changelog-function-chip" data-search="$followup[] interactions, automod, and events added $followup[]." href="./bdscript/followUp.html"><code>$followUp[]</code></a><a class="changelog-function-chip" data-search="$editfollowup[] interactions, automod, and events added $editfollowup[]." href="./bdscript/editFollowUp.html"><code>$editFollowUp[]</code></a><a class="changelog-function-chip" data-search="$deletefollowup[] interactions, automod, and events added $deletefollowup[]." href="./bdscript/deleteFollowUp.html"><code>$deleteFollowUp[]</code></a><a class="changelog-function-chip" data-search="$newautomodrule[] interactions, automod, and events added $newautomodrule[]." href="./bdscript/newAutoModRule.html"><code>$newAutoModRule[]</code></a><a class="changelog-function-chip" data-search="$addautomodkeyword[] interactions, automod, and events added $addautomodkeyword[]." href="./bdscript/addAutoModKeyword.html"><code>$addAutoModKeyword[]</code></a><a class="changelog-function-chip" data-search="$addautomodaction[] interactions, automod, and events added $addautomodaction[]." href="./bdscript/addAutoModAction.html"><code>$addAutoModAction[]</code></a><a class="changelog-function-chip" data-search="$automodexempt[] interactions, automod, and events added $automodexempt[]." href="./bdscript/autoModExempt.html"><code>$autoModExempt[]</code></a><a class="changelog-function-chip" data-search="$createautomodrule[] interactions, automod, and events added $createautomodrule[]." href="./bdscript/createAutoModRule.html"><code>$createAutoModRule[]</code></a><a class="changelog-function-chip" data-search="$automodrules[] interactions, automod, and events added $automodrules[]." href="./bdscript/autoModRules.html"><code>$autoModRules[]</code></a><a class="changelog-function-chip" data-search="$deleteautomodrule[] interactions, automod, and events added $deleteautomodrule[]." href="./bdscript/deleteAutoModRule.html"><code>$deleteAutoModRule[]</code></a><a class="changelog-function-chip" data-search="$createevent[] interactions, automod, and events added $createevent[]." href="./bdscript/createEvent.html"><code>$createEvent[]</code></a><a class="changelog-function-chip" data-search="$modifyevent[] interactions, automod, and events added $modifyevent[]." href="./bdscript/modifyEvent.html"><code>$modifyEvent[]</code></a><a class="changelog-function-chip" data-search="$deleteevent[] interactions, automod, and events added $deleteevent[]." href="./bdscript/deleteEvent.html"><code>$deleteEvent[]</code></a><a class="changelog-function-chip" data-search="$eventdata[] interactions, automod, and events added $eventdata[]." href="./bdscript/eventData.html"><code>$eventData[]</code></a><a class="changelog-function-chip" data-search="$eventusers[] interactions, automod, and events added $eventusers[]." href="./bdscript/eventUsers.html"><code>$eventUsers[]</code></a><a class="changelog-function-chip" data-search="$serverevents[] interactions, automod, and events added $serverevents[]." href="./bdscript/serverEvents.html"><code>$serverEvents[]</code></a></div></div></section><section class="changelog-topic-group" data-search="bot and monetization"><h4>Bot and monetization</h4><div class="changelog-function-group" data-type="New" data-search="bot and monetization new $setbotstatus[]  $modifybotmember[]  $hasentitlement[]  $userentitlements[]  $consumeentitlement[]  $skus[] "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$setbotstatus[] bot and monetization added $setbotstatus[]." href="./bdscript/setBotStatus.html"><code>$setBotStatus[]</code></a><a class="changelog-function-chip" data-search="$modifybotmember[] bot and monetization added $modifybotmember[]." href="./bdscript/modifyBotMember.html"><code>$modifyBotMember[]</code></a><a class="changelog-function-chip" data-search="$hasentitlement[] bot and monetization added $hasentitlement[]." href="./bdscript/hasEntitlement.html"><code>$hasEntitlement[]</code></a><a class="changelog-function-chip" data-search="$userentitlements[] bot and monetization added $userentitlements[]." href="./bdscript/userEntitlements.html"><code>$userEntitlements[]</code></a><a class="changelog-function-chip" data-search="$consumeentitlement[] bot and monetization added $consumeentitlement[]." href="./bdscript/consumeEntitlement.html"><code>$consumeEntitlement[]</code></a><a class="changelog-function-chip" data-search="$skus[] bot and monetization added $skus[]." href="./bdscript/skus.html"><code>$skus[]</code></a></div></div></section><section class="changelog-topic-group" data-search="expanded functions"><h4>Expanded functions</h4><div class="changelog-function-group" data-type="Improved" data-search="expanded functions improved $getmessage[]  $createchannel[]  $startthread[]  $banid  $webhooksend[]  $getreactions[]  $reactioncount[]  $getinviteinfo[] "><span class="changelog-type-tag changelog-type-improved" data-type="Improved">Improved</span><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$getmessage[] expanded functions updated $getmessage[]." href="./bdscript/getMessage.html"><code>$getMessage[]</code></a><a class="changelog-function-chip" data-search="$createchannel[] expanded functions updated $createchannel[]." href="./bdscript/createChannel.html"><code>$createChannel[]</code></a><a class="changelog-function-chip" data-search="$startthread[] expanded functions updated $startthread[]." href="./bdscript/startThread.html"><code>$startThread[]</code></a><a class="changelog-function-chip" data-search="$banid expanded functions updated $banid[]." href="./bdscript/banID.html"><code>$banID</code></a><a class="changelog-function-chip" data-search="$webhooksend[] expanded functions updated $webhooksend[]." href="./bdscript/webhookSend.html"><code>$webhookSend[]</code></a><a class="changelog-function-chip" data-search="$getreactions[] expanded functions updated $getreactions[]." href="./bdscript/getReactions.html"><code>$getReactions[]</code></a><span class="changelog-function-chip is-unlinked" aria-label="$reactionCount[]; no wiki page is available" data-search="$reactioncount[] expanded functions updated $reactioncount[]." title="No wiki page is available"><code>$reactionCount[]</code></span><a class="changelog-function-chip" data-search="$getinviteinfo[] expanded functions updated $getinviteinfo[]." href="./bdscript/getInviteInfo.html"><code>$getInviteInfo[]</code></a></div></div></section><section class="changelog-topic-group" data-search="numbers"><h4>Numbers</h4><div class="changelog-function-group" data-type="New" data-search="numbers new $abs[]  $pow[]  $clamp[]  $average[]  $median[]  $truncate[]  $percentage[]  $sign[] "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$abs[] numbers added $abs[]." href="./bdscript/abs.html"><code>$abs[]</code></a><a class="changelog-function-chip" data-search="$pow[] numbers added $pow[]." href="./bdscript/pow.html"><code>$pow[]</code></a><a class="changelog-function-chip" data-search="$clamp[] numbers added $clamp[]." href="./bdscript/clamp.html"><code>$clamp[]</code></a><a class="changelog-function-chip" data-search="$average[] numbers added $average[]." href="./bdscript/average.html"><code>$average[]</code></a><a class="changelog-function-chip" data-search="$median[] numbers added $median[]." href="./bdscript/median.html"><code>$median[]</code></a><a class="changelog-function-chip" data-search="$truncate[] numbers added $truncate[]." href="./bdscript/truncate.html"><code>$truncate[]</code></a><a class="changelog-function-chip" data-search="$percentage[] numbers added $percentage[]." href="./bdscript/percentage.html"><code>$percentage[]</code></a><a class="changelog-function-chip" data-search="$sign[] numbers added $sign[]." href="./bdscript/sign.html"><code>$sign[]</code></a></div></div></section><section class="changelog-topic-group" data-search="display"><h4>Display</h4><div class="changelog-function-group" data-type="New" data-search="display new $abbreviatenumber[]  $toordinal[]  $progressbar[]  $formatduration[]  $romannumeral[] "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$abbreviatenumber[] display added $abbreviatenumber[]." href="./bdscript/abbreviateNumber.html"><code>$abbreviateNumber[]</code></a><a class="changelog-function-chip" data-search="$toordinal[] display added $toordinal[]." href="./bdscript/toOrdinal.html"><code>$toOrdinal[]</code></a><a class="changelog-function-chip" data-search="$progressbar[] display added $progressbar[]." href="./bdscript/progressBar.html"><code>$progressBar[]</code></a><a class="changelog-function-chip" data-search="$formatduration[] display added $formatduration[]." href="./bdscript/formatDuration.html"><code>$formatDuration[]</code></a><a class="changelog-function-chip" data-search="$romannumeral[] display added $romannumeral[]." href="./bdscript/romanNumeral.html"><code>$romanNumeral[]</code></a></div></div></section><section class="changelog-topic-group" data-search="random"><h4>Random</h4><div class="changelog-function-group" data-type="New" data-search="random new $randomint[]  $randomweighted[] "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><div class="changelog-function-chips"><span class="changelog-function-chip is-unlinked" aria-label="$randomInt[]; no wiki page is available" data-search="$randomint[] random added $randomint[]." title="No wiki page is available"><code>$randomInt[]</code></span><a class="changelog-function-chip" data-search="$randomweighted[] random added $randomweighted[]." href="./bdscript/randomWeighted.html"><code>$randomWeighted[]</code></a></div></div></section><section class="changelog-topic-group" data-search="lists"><h4>Lists</h4><div class="changelog-function-group" data-type="New" data-search="lists new $listsum[]  $jsonarraysum[] "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$listsum[] lists added $listsum[]." href="./bdscript/listSum.html"><code>$listSum[]</code></a><a class="changelog-function-chip" data-search="$jsonarraysum[] lists added $jsonarraysum[]." href="./bdscript/jsonArraySum.html"><code>$jsonArraySum[]</code></a></div></div></section><section class="changelog-topic-group" data-search="advanced"><h4>Advanced</h4><div class="changelog-function-group" data-type="New" data-search="advanced new $convertbase[]  $gcd[]  $lcm[]  $isprime[]  $factorial[]  $bitwise[]  $logarithm[]  $sine[]  $cosine[]  $tangent[]  $mathconstant[] "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$convertbase[] advanced added $convertbase[]." href="./bdscript/convertBase.html"><code>$convertBase[]</code></a><a class="changelog-function-chip" data-search="$gcd[] advanced added $gcd[]." href="./bdscript/gcd.html"><code>$gcd[]</code></a><a class="changelog-function-chip" data-search="$lcm[] advanced added $lcm[]." href="./bdscript/lcm.html"><code>$lcm[]</code></a><a class="changelog-function-chip" data-search="$isprime[] advanced added $isprime[]." href="./bdscript/isPrime.html"><code>$isPrime[]</code></a><a class="changelog-function-chip" data-search="$factorial[] advanced added $factorial[]." href="./bdscript/factorial.html"><code>$factorial[]</code></a><span class="changelog-function-chip is-unlinked" aria-label="$bitwise[]; no wiki page is available" data-search="$bitwise[] advanced added $bitwise[]." title="No wiki page is available"><code>$bitwise[]</code></span><a class="changelog-function-chip" data-search="$logarithm[] advanced added $logarithm[]." href="./bdscript/logarithm.html"><code>$logarithm[]</code></a><a class="changelog-function-chip" data-search="$sine[] advanced added $sine[]." href="./bdscript/sine.html"><code>$sine[]</code></a><a class="changelog-function-chip" data-search="$cosine[] advanced added $cosine[]." href="./bdscript/cosine.html"><code>$cosine[]</code></a><a class="changelog-function-chip" data-search="$tangent[] advanced added $tangent[]." href="./bdscript/tangent.html"><code>$tangent[]</code></a><a class="changelog-function-chip" data-search="$mathconstant[] advanced added $mathconstant[]." href="./bdscript/mathConstant.html"><code>$mathConstant[]</code></a></div></div></section><section class="changelog-topic-group" data-search="improved functions"><h4>Improved functions</h4><div class="changelog-function-group" data-type="Improved" data-search="improved functions improved $sqrt[]  $calculate[]  $modulo[]  $numberseparator[]  $random "><span class="changelog-type-tag changelog-type-improved" data-type="Improved">Improved</span><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$sqrt[] improved functions improved $sqrt[]." href="./bdscript/sqrt.html"><code>$sqrt[]</code></a><a class="changelog-function-chip" data-search="$calculate[] improved functions improved $calculate[]." href="./bdscript/calculate.html"><code>$calculate[]</code></a><a class="changelog-function-chip" data-search="$modulo[] improved functions improved $modulo[]." href="./bdscript/modulo.html"><code>$modulo[]</code></a><a class="changelog-function-chip" data-search="$numberseparator[] improved functions improved $numberseparator[]." href="./bdscript/numberSeparator.html"><code>$numberSeparator[]</code></a><a class="changelog-function-chip" data-search="$random improved functions improved $random[]." href="./bdscript/random.html"><code>$random</code></a></div></div></section><section class="changelog-topic-group" data-search="bdscript 2 canvas functions"><h4>BDScript 2 Canvas functions</h4><div class="changelog-function-group" data-type="New" data-search="bdscript 2 canvas functions new $canvascreate[]  $canvasattach[]  $canvasrect[]  $canvascircle[]  $canvasline[]  $canvasprogressbar[]  $canvasgradient[]  $canvasimage[]  $canvasavatar[]  $canvasemoji[]  $canvasblur[]  $canvastext[]  $canvaswraptext[]  $canvasmeasuretext[] "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$canvascreate[] bdscript 2 canvas functions added $canvascreate[]." href="./bdscript/canvasCreate.html"><code>$canvasCreate[]</code></a><a class="changelog-function-chip" data-search="$canvasattach[] bdscript 2 canvas functions added $canvasattach[]." href="./bdscript/canvasAttach.html"><code>$canvasAttach[]</code></a><a class="changelog-function-chip" data-search="$canvasrect[] bdscript 2 canvas functions added $canvasrect[]." href="./bdscript/canvasRect.html"><code>$canvasRect[]</code></a><a class="changelog-function-chip" data-search="$canvascircle[] bdscript 2 canvas functions added $canvascircle[]." href="./bdscript/canvasCircle.html"><code>$canvasCircle[]</code></a><a class="changelog-function-chip" data-search="$canvasline[] bdscript 2 canvas functions added $canvasline[]." href="./bdscript/canvasLine.html"><code>$canvasLine[]</code></a><a class="changelog-function-chip" data-search="$canvasprogressbar[] bdscript 2 canvas functions added $canvasprogressbar[]." href="./bdscript/canvasProgressBar.html"><code>$canvasProgressBar[]</code></a><a class="changelog-function-chip" data-search="$canvasgradient[] bdscript 2 canvas functions added $canvasgradient[]." href="./bdscript/canvasGradient.html"><code>$canvasGradient[]</code></a><a class="changelog-function-chip" data-search="$canvasimage[] bdscript 2 canvas functions added $canvasimage[]." href="./bdscript/canvasImage.html"><code>$canvasImage[]</code></a><a class="changelog-function-chip" data-search="$canvasavatar[] bdscript 2 canvas functions added $canvasavatar[]." href="./bdscript/canvasAvatar.html"><code>$canvasAvatar[]</code></a><a class="changelog-function-chip" data-search="$canvasemoji[] bdscript 2 canvas functions added $canvasemoji[]." href="./bdscript/canvasEmoji.html"><code>$canvasEmoji[]</code></a><a class="changelog-function-chip" data-search="$canvasblur[] bdscript 2 canvas functions added $canvasblur[]." href="./bdscript/canvasBlur.html"><code>$canvasBlur[]</code></a><a class="changelog-function-chip" data-search="$canvastext[] bdscript 2 canvas functions added $canvastext[]." href="./bdscript/canvasText.html"><code>$canvasText[]</code></a><a class="changelog-function-chip" data-search="$canvaswraptext[] bdscript 2 canvas functions added $canvaswraptext[]." href="./bdscript/canvasWrapText.html"><code>$canvasWrapText[]</code></a><a class="changelog-function-chip" data-search="$canvasmeasuretext[] bdscript 2 canvas functions added $canvasmeasuretext[]." href="./bdscript/canvasMeasureText.html"><code>$canvasMeasureText[]</code></a></div></div></section><section class="changelog-topic-group" data-search="json"><h4>JSON</h4><div class="changelog-function-group" data-type="New" data-search="json new $jsonkeys[] "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$jsonkeys[] json added $jsonkeys[]." href="./bdscript/jsonKeys.html"><code>$jsonKeys[]</code></a></div></div></section><section class="changelog-topic-group" data-search="dates"><h4>Dates</h4><div class="changelog-function-group" data-type="New" data-search="dates new $weekday[]  $calendarweek[]  $parsedate[] "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><div class="changelog-function-chips"><span class="changelog-function-chip is-unlinked" aria-label="$weekday[]; no wiki page is available" data-search="$weekday[] dates added $weekday[]." title="No wiki page is available"><code>$weekday[]</code></span><span class="changelog-function-chip is-unlinked" aria-label="$calendarWeek[]; no wiki page is available" data-search="$calendarweek[] dates added $calendarweek[]." title="No wiki page is available"><code>$calendarWeek[]</code></span><span class="changelog-function-chip is-unlinked" aria-label="$parseDate[]; no wiki page is available" data-search="$parsedate[] dates added $parsedate[]." title="No wiki page is available"><code>$parseDate[]</code></span></div></div></section><section class="changelog-topic-group" data-search="text"><h4>Text</h4><div class="changelog-function-group" data-type="New" data-search="text new $startswith[]  $endswith[]  $reversetext[] "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><div class="changelog-function-chips"><span class="changelog-function-chip is-unlinked" aria-label="$startsWith[]; no wiki page is available" data-search="$startswith[] text added $startswith[]." title="No wiki page is available"><code>$startsWith[]</code></span><span class="changelog-function-chip is-unlinked" aria-label="$endsWith[]; no wiki page is available" data-search="$endswith[] text added $endswith[]." title="No wiki page is available"><code>$endsWith[]</code></span><span class="changelog-function-chip is-unlinked" aria-label="$reverseText[]; no wiki page is available" data-search="$reversetext[] text added $reversetext[]." title="No wiki page is available"><code>$reverseText[]</code></span></div></div></section><section class="changelog-topic-group" data-search="roles"><h4>Roles</h4><div class="changelog-function-group" data-type="New" data-search="roles new $hasallroles[]  $hasanyroles[]  $onrolecreate  $onroleupdate  $onroledelete "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><div class="changelog-function-chips"><span class="changelog-function-chip is-unlinked" aria-label="$hasAllRoles[]; no wiki page is available" data-search="$hasallroles[] roles added $hasallroles[]." title="No wiki page is available"><code>$hasAllRoles[]</code></span><span class="changelog-function-chip is-unlinked" aria-label="$hasAnyRoles[]; no wiki page is available" data-search="$hasanyroles[] roles added $hasanyroles[]." title="No wiki page is available"><code>$hasAnyRoles[]</code></span><a class="changelog-function-chip" data-search="$onrolecreate roles added $onrolecreate." href="./callbacks/onRoleCreate.html"><code>$onRoleCreate</code></a><a class="changelog-function-chip" data-search="$onroleupdate roles added $onroleupdate." href="./callbacks/onRoleUpdate.html"><code>$onRoleUpdate</code></a><a class="changelog-function-chip" data-search="$onroledelete roles added $onroledelete." href="./callbacks/onRoleDelete.html"><code>$onRoleDelete</code></a></div></div></section><section class="changelog-topic-group" data-search="messages"><h4>Messages</h4><div class="changelog-function-group" data-type="New" data-search="messages new $onmessageupdate  $onbulkdelete  $onpinsupdate  $onpollvote  $onpollvoteremove "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$onmessageupdate messages added $onmessageupdate." href="./callbacks/onMessageUpdate.html"><code>$onMessageUpdate</code></a><a class="changelog-function-chip" data-search="$onbulkdelete messages added $onbulkdelete." href="./callbacks/onBulkDelete.html"><code>$onBulkDelete</code></a><a class="changelog-function-chip" data-search="$onpinsupdate messages added $onpinsupdate." href="./callbacks/onPinsUpdate.html"><code>$onPinsUpdate</code></a><a class="changelog-function-chip" data-search="$onpollvote messages added $onpollvote." href="./callbacks/onPollVote.html"><code>$onPollVote</code></a><a class="changelog-function-chip" data-search="$onpollvoteremove messages added $onpollvoteremove." href="./callbacks/onPollVoteRemove.html"><code>$onPollVoteRemove</code></a></div></div></section><section class="changelog-topic-group" data-search="premium reactions"><h4>Premium reactions</h4><div class="changelog-function-group" data-type="New" data-search="premium reactions new $onreactionadd  $onreactionremove "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$onreactionadd premium reactions added $onreactionadd." href="./callbacks/onReactionAdd.html"><code>$onReactionAdd</code></a><a class="changelog-function-chip" data-search="$onreactionremove premium reactions added $onreactionremove." href="./callbacks/onReactionRemove.html"><code>$onReactionRemove</code></a></div></div></section><section class="changelog-topic-group" data-search="members"><h4>Members</h4><div class="changelog-function-group" data-type="New" data-search="members new $onmemberupdate  $onboost "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$onmemberupdate members added $onmemberupdate." href="./callbacks/onMemberUpdate.html"><code>$onMemberUpdate</code></a><a class="changelog-function-chip" data-search="$onboost members added $onboost." href="./callbacks/onBoost.html"><code>$onBoost</code></a></div></div><div class="changelog-function-group" data-type="App" data-search="members app $onmemberupdate require the server members intent $onboost require the server members intent"><span class="changelog-type-tag changelog-type-app" data-type="App">App</span><p class="changelog-function-context">require the Server Members Intent</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$onmemberupdate members require the server members intent $onmemberupdate and $onboost require the server members intent." href="./callbacks/onMemberUpdate.html"><code>$onMemberUpdate</code></a><a class="changelog-function-chip" data-search="$onboost members require the server members intent $onmemberupdate and $onboost require the server members intent." href="./callbacks/onBoost.html"><code>$onBoost</code></a></div></div></section><section class="changelog-topic-group" data-search="voice"><h4>Voice</h4><div class="changelog-function-group" data-type="New" data-search="voice new $onvoicejoin  $onvoiceleave  $onvoicemove  $onvoiceupdate "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$onvoicejoin voice added $onvoicejoin." href="./callbacks/onVoiceJoin.html"><code>$onVoiceJoin</code></a><a class="changelog-function-chip" data-search="$onvoiceleave voice added $onvoiceleave." href="./callbacks/onVoiceLeave.html"><code>$onVoiceLeave</code></a><a class="changelog-function-chip" data-search="$onvoicemove voice added $onvoicemove." href="./callbacks/onVoiceMove.html"><code>$onVoiceMove</code></a><a class="changelog-function-chip" data-search="$onvoiceupdate voice added $onvoiceupdate." href="./callbacks/onVoiceUpdate.html"><code>$onVoiceUpdate</code></a></div></div></section><section class="changelog-topic-group" data-search="channels"><h4>Channels</h4><div class="changelog-function-group" data-type="New" data-search="channels new $onchannelcreate  $onchannelupdate  $onchanneldelete "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$onchannelcreate channels added $onchannelcreate." href="./callbacks/onChannelCreate.html"><code>$onChannelCreate</code></a><a class="changelog-function-chip" data-search="$onchannelupdate channels added $onchannelupdate." href="./callbacks/onChannelUpdate.html"><code>$onChannelUpdate</code></a><a class="changelog-function-chip" data-search="$onchanneldelete channels added $onchanneldelete." href="./callbacks/onChannelDelete.html"><code>$onChannelDelete</code></a></div></div></section><section class="changelog-topic-group" data-search="threads and forum posts"><h4>Threads and forum posts</h4><div class="changelog-function-group" data-type="New" data-search="threads and forum posts new $onthreadcreate  $onthreadupdate  $onthreaddelete "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$onthreadcreate threads and forum posts added $onthreadcreate." href="./callbacks/onThreadCreate.html"><code>$onThreadCreate</code></a><a class="changelog-function-chip" data-search="$onthreadupdate threads and forum posts added $onthreadupdate." href="./callbacks/onThreadUpdate.html"><code>$onThreadUpdate</code></a><a class="changelog-function-chip" data-search="$onthreaddelete threads and forum posts added $onthreaddelete." href="./callbacks/onThreadDelete.html"><code>$onThreadDelete</code></a></div></div></section><section class="changelog-topic-group" data-search="server and bot"><h4>Server and bot</h4><div class="changelog-function-group" data-type="New" data-search="server and bot new $onserverupdate  $oninvitecreate  $oninvitedelete  $onbotjoin  $onbotleave "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$onserverupdate server and bot added $onserverupdate." href="./callbacks/onServerUpdate.html"><code>$onServerUpdate</code></a><a class="changelog-function-chip" data-search="$oninvitecreate server and bot added $oninvitecreate." href="./callbacks/onInviteCreate.html"><code>$onInviteCreate</code></a><a class="changelog-function-chip" data-search="$oninvitedelete server and bot added $oninvitedelete." href="./callbacks/onInviteDelete.html"><code>$onInviteDelete</code></a><a class="changelog-function-chip" data-search="$onbotjoin server and bot added $onbotjoin." href="./callbacks/onBotJoin.html"><code>$onBotJoin</code></a><a class="changelog-function-chip" data-search="$onbotleave server and bot added $onbotleave." href="./callbacks/onBotLeave.html"><code>$onBotLeave</code></a></div></div></section><section class="changelog-topic-group" data-search="moderation"><h4>Moderation</h4><div class="changelog-function-group" data-type="New" data-search="moderation new $onauditlog  $onautomodaction "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$onauditlog moderation added $onauditlog." href="./callbacks/onAuditLog.html"><code>$onAuditLog</code></a><a class="changelog-function-chip" data-search="$onautomodaction moderation added $onautomodaction." href="./callbacks/onAutoModAction.html"><code>$onAutoModAction</code></a></div></div></section><section class="changelog-topic-group" data-search="scheduled events"><h4>Scheduled events</h4><div class="changelog-function-group" data-type="New" data-search="scheduled events new $oneventcreate  $oneventupdate  $oneventdelete "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$oneventcreate scheduled events added $oneventcreate." href="./callbacks/onEventCreate.html"><code>$onEventCreate</code></a><a class="changelog-function-chip" data-search="$oneventupdate scheduled events added $oneventupdate." href="./callbacks/onEventUpdate.html"><code>$onEventUpdate</code></a><a class="changelog-function-chip" data-search="$oneventdelete scheduled events added $oneventdelete." href="./callbacks/onEventDelete.html"><code>$onEventDelete</code></a></div></div></section><section class="changelog-topic-group" data-search="related trigger functions"><h4>Related trigger functions</h4><div class="changelog-function-group" data-type="New" data-search="related trigger functions new $oninteractionprefix[]  $triggerdata[] "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$oninteractionprefix[] related trigger functions added $oninteractionprefix[]." href="./callbacks/onInteractionPrefix.html"><code>$onInteractionPrefix[]</code></a><a class="changelog-function-chip" data-search="$triggerdata[] related trigger functions added $triggerdata[]." href="./bdscript/triggerData.html"><code>$triggerData[]</code></a></div></div></section>
+</section>
 
+### November {#month-2026-11}
+<section class="changelog-month" data-date="2026-11" data-year="2026">
+<section class="changelog-topic-group" data-search="modals and selects"><h4>Modals and selects</h4><div class="changelog-function-group" data-type="New" data-search="modals and selects new $addlabel[] modal functions $addfileupload[] modal functions $addimageupload[] modal functions $addradiogroup[] modal functions $addradiogroupoption[] modal functions $addcheckboxgroup[] modal functions $addcheckboxgroupoption[] modal functions $addcheckbox[] modal functions $inputvalues[] modal functions"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><p class="changelog-function-context">modal functions</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$addlabel[] modals and selects modal functions added modal functions $addlabel[], $addfileupload[], $addimageupload[], $addradiogroup[], $addradiogroupoption[], $addcheckboxgroup[], $addcheckboxgroupoption[], $addcheckbox[], and $inputvalues[]." href="./bdscript/addLabel.html"><code>$addLabel[]</code></a><a class="changelog-function-chip" data-search="$addfileupload[] modals and selects modal functions added modal functions $addlabel[], $addfileupload[], $addimageupload[], $addradiogroup[], $addradiogroupoption[], $addcheckboxgroup[], $addcheckboxgroupoption[], $addcheckbox[], and $inputvalues[]." href="./bdscript/addFileUpload.html"><code>$addFileUpload[]</code></a><a class="changelog-function-chip" data-search="$addimageupload[] modals and selects modal functions added modal functions $addlabel[], $addfileupload[], $addimageupload[], $addradiogroup[], $addradiogroupoption[], $addcheckboxgroup[], $addcheckboxgroupoption[], $addcheckbox[], and $inputvalues[]." href="./bdscript/addImageUpload.html"><code>$addImageUpload[]</code></a><a class="changelog-function-chip" data-search="$addradiogroup[] modals and selects modal functions added modal functions $addlabel[], $addfileupload[], $addimageupload[], $addradiogroup[], $addradiogroupoption[], $addcheckboxgroup[], $addcheckboxgroupoption[], $addcheckbox[], and $inputvalues[]." href="./bdscript/addRadioGroup.html"><code>$addRadioGroup[]</code></a><a class="changelog-function-chip" data-search="$addradiogroupoption[] modals and selects modal functions added modal functions $addlabel[], $addfileupload[], $addimageupload[], $addradiogroup[], $addradiogroupoption[], $addcheckboxgroup[], $addcheckboxgroupoption[], $addcheckbox[], and $inputvalues[]." href="./bdscript/addRadioGroupOption.html"><code>$addRadioGroupOption[]</code></a><a class="changelog-function-chip" data-search="$addcheckboxgroup[] modals and selects modal functions added modal functions $addlabel[], $addfileupload[], $addimageupload[], $addradiogroup[], $addradiogroupoption[], $addcheckboxgroup[], $addcheckboxgroupoption[], $addcheckbox[], and $inputvalues[]." href="./bdscript/addCheckboxGroup.html"><code>$addCheckboxGroup[]</code></a><a class="changelog-function-chip" data-search="$addcheckboxgroupoption[] modals and selects modal functions added modal functions $addlabel[], $addfileupload[], $addimageupload[], $addradiogroup[], $addradiogroupoption[], $addcheckboxgroup[], $addcheckboxgroupoption[], $addcheckbox[], and $inputvalues[]." href="./bdscript/addCheckboxGroupOption.html"><code>$addCheckboxGroupOption[]</code></a><a class="changelog-function-chip" data-search="$addcheckbox[] modals and selects modal functions added modal functions $addlabel[], $addfileupload[], $addimageupload[], $addradiogroup[], $addradiogroupoption[], $addcheckboxgroup[], $addcheckboxgroupoption[], $addcheckbox[], and $inputvalues[]." href="./bdscript/addCheckbox.html"><code>$addCheckbox[]</code></a><a class="changelog-function-chip" data-search="$inputvalues[] modals and selects modal functions added modal functions $addlabel[], $addfileupload[], $addimageupload[], $addradiogroup[], $addradiogroupoption[], $addcheckboxgroup[], $addcheckboxgroupoption[], $addcheckbox[], and $inputvalues[]." href="./bdscript/inputValues.html"><code>$inputValues[]</code></a></div></div><div class="changelog-function-group" data-type="Improved" data-search="modals and selects improved $input[] enabled select functions inside modal labels $addtextinput[] enabled select functions inside modal labels $addtextdisplay[] enabled select functions inside modal labels"><span class="changelog-type-tag changelog-type-improved" data-type="Improved">Improved</span><p class="changelog-function-context">enabled select functions inside modal labels</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$input[] modals and selects enabled select functions inside modal labels updated $input[], $addtextinput[], and $addtextdisplay[], and enabled select functions inside modal labels." href="./bdscript/input.html"><code>$input[]</code></a><a class="changelog-function-chip" data-search="$addtextinput[] modals and selects enabled select functions inside modal labels updated $input[], $addtextinput[], and $addtextdisplay[], and enabled select functions inside modal labels." href="./bdscript/addTextInput.html"><code>$addTextInput[]</code></a><a class="changelog-function-chip" data-search="$addtextdisplay[] modals and selects enabled select functions inside modal labels updated $input[], $addtextinput[], and $addtextdisplay[], and enabled select functions inside modal labels." href="./bdscript/addTextDisplay.html"><code>$addTextDisplay[]</code></a></div></div></section><section class="changelog-topic-group" data-search="custom images"><h4>Custom images</h4><div class="changelog-function-group" data-type="New" data-search="custom images new $saveuploadedimage[] premium custom-image functions,,; updated $customimageurl[] premium custom-image functions,,; updated $customimageexists[] premium custom-image functions,,; updated $customimagecount premium custom-image functions,,; updated $deletecustomimage[] premium custom-image functions,,; updated $customimage[] premium custom-image functions,,; updated"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><p class="changelog-function-context">premium custom-image functions,,; updated</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$saveuploadedimage[] custom images premium custom-image functions,,; updated added premium custom-image functions $saveuploadedimage[], $customimageurl[], $customimageexists[], $customimagecount, and $deletecustomimage[]; updated $customimage[]." href="./premium/saveUploadedImage.html"><code>$saveUploadedImage[]</code></a><a class="changelog-function-chip" data-search="$customimageurl[] custom images premium custom-image functions,,; updated added premium custom-image functions $saveuploadedimage[], $customimageurl[], $customimageexists[], $customimagecount, and $deletecustomimage[]; updated $customimage[]." href="./premium/customImageURL.html"><code>$customImageURL[]</code></a><a class="changelog-function-chip" data-search="$customimageexists[] custom images premium custom-image functions,,; updated added premium custom-image functions $saveuploadedimage[], $customimageurl[], $customimageexists[], $customimagecount, and $deletecustomimage[]; updated $customimage[]." href="./premium/customImageExists.html"><code>$customImageExists[]</code></a><a class="changelog-function-chip" data-search="$customimagecount custom images premium custom-image functions,,; updated added premium custom-image functions $saveuploadedimage[], $customimageurl[], $customimageexists[], $customimagecount, and $deletecustomimage[]; updated $customimage[]." href="./premium/customImageCount.html"><code>$customImageCount</code></a><a class="changelog-function-chip" data-search="$deletecustomimage[] custom images premium custom-image functions,,; updated added premium custom-image functions $saveuploadedimage[], $customimageurl[], $customimageexists[], $customimagecount, and $deletecustomimage[]; updated $customimage[]." href="./premium/deleteCustomImage.html"><code>$deleteCustomImage[]</code></a><a class="changelog-function-chip" data-search="$customimage[] custom images premium custom-image functions,,; updated added premium custom-image functions $saveuploadedimage[], $customimageurl[], $customimageexists[], $customimagecount, and $deletecustomimage[]; updated $customimage[]." href="./premium/customImage.html"><code>$customImage[]</code></a></div></div></section><section class="changelog-topic-group" data-search="bdscript functions"><h4>BDScript functions</h4><div class="changelog-function-group" data-type="New" data-search="bdscript functions new $addattachment[] updated $addfile[] updated $addselectdefaultvalue[] updated $addbuttoncv2[] updated $addstringselectoption[] updated $bancount[] utility functions $botcount[] utility functions $findguild[] utility functions $channelperms[] utility functions $clonechannel[] utility functions $addsticker[] utility functions $deletestickers[] utility functions $deleteemojis[] utility functions $reactioncount[] utility functions $emojisfrommessage[] utility functions $findnumbers[] utility functions"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><p class="changelog-function-context">updated; utility functions</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$addattachment[] bdscript functions updated added $addattachment[], $addfile[], and $addselectdefaultvalue[]; updated $addbuttoncv2[] and $addstringselectoption[]." href="./bdscript/addAttachment.html"><code>$addAttachment[]</code></a><a class="changelog-function-chip" data-search="$addfile[] bdscript functions updated added $addattachment[], $addfile[], and $addselectdefaultvalue[]; updated $addbuttoncv2[] and $addstringselectoption[]." href="./bdscript/addFile.html"><code>$addFile[]</code></a><a class="changelog-function-chip" data-search="$addselectdefaultvalue[] bdscript functions updated added $addattachment[], $addfile[], and $addselectdefaultvalue[]; updated $addbuttoncv2[] and $addstringselectoption[]." href="./bdscript/addSelectDefaultValue.html"><code>$addSelectDefaultValue[]</code></a><a class="changelog-function-chip" data-search="$addbuttoncv2[] bdscript functions updated added $addattachment[], $addfile[], and $addselectdefaultvalue[]; updated $addbuttoncv2[] and $addstringselectoption[]." href="./bdscript/addButtonCV2.html"><code>$addButtonCV2[]</code></a><a class="changelog-function-chip" data-search="$addstringselectoption[] bdscript functions updated added $addattachment[], $addfile[], and $addselectdefaultvalue[]; updated $addbuttoncv2[] and $addstringselectoption[]." href="./bdscript/addStringSelectOption.html"><code>$addStringSelectOption[]</code></a><span class="changelog-function-chip is-unlinked" aria-label="$banCount[]; no wiki page is available" data-search="$bancount[] bdscript functions utility functions added utility functions $bancount[], $botcount[], $findguild[], $channelperms[], $clonechannel[], $addsticker[], $deletestickers[], $deleteemojis[], $reactioncount[], $emojisfrommessage[], and $findnumbers[]." title="No wiki page is available"><code>$banCount[]</code></span><span class="changelog-function-chip is-unlinked" aria-label="$botCount[]; no wiki page is available" data-search="$botcount[] bdscript functions utility functions added utility functions $bancount[], $botcount[], $findguild[], $channelperms[], $clonechannel[], $addsticker[], $deletestickers[], $deleteemojis[], $reactioncount[], $emojisfrommessage[], and $findnumbers[]." title="No wiki page is available"><code>$botCount[]</code></span><span class="changelog-function-chip is-unlinked" aria-label="$findGuild[]; no wiki page is available" data-search="$findguild[] bdscript functions utility functions added utility functions $bancount[], $botcount[], $findguild[], $channelperms[], $clonechannel[], $addsticker[], $deletestickers[], $deleteemojis[], $reactioncount[], $emojisfrommessage[], and $findnumbers[]." title="No wiki page is available"><code>$findGuild[]</code></span><a class="changelog-function-chip" data-search="$channelperms[] bdscript functions utility functions added utility functions $bancount[], $botcount[], $findguild[], $channelperms[], $clonechannel[], $addsticker[], $deletestickers[], $deleteemojis[], $reactioncount[], $emojisfrommessage[], and $findnumbers[]." href="./bdscript/channelPerms.html"><code>$channelPerms[]</code></a><a class="changelog-function-chip" data-search="$clonechannel[] bdscript functions utility functions added utility functions $bancount[], $botcount[], $findguild[], $channelperms[], $clonechannel[], $addsticker[], $deletestickers[], $deleteemojis[], $reactioncount[], $emojisfrommessage[], and $findnumbers[]." href="./bdscript/cloneChannel.html"><code>$cloneChannel[]</code></a><a class="changelog-function-chip" data-search="$addsticker[] bdscript functions utility functions added utility functions $bancount[], $botcount[], $findguild[], $channelperms[], $clonechannel[], $addsticker[], $deletestickers[], $deleteemojis[], $reactioncount[], $emojisfrommessage[], and $findnumbers[]." href="./bdscript/addSticker.html"><code>$addSticker[]</code></a><a class="changelog-function-chip" data-search="$deletestickers[] bdscript functions utility functions added utility functions $bancount[], $botcount[], $findguild[], $channelperms[], $clonechannel[], $addsticker[], $deletestickers[], $deleteemojis[], $reactioncount[], $emojisfrommessage[], and $findnumbers[]." href="./bdscript/deleteStickers.html"><code>$deleteStickers[]</code></a><a class="changelog-function-chip" data-search="$deleteemojis[] bdscript functions utility functions added utility functions $bancount[], $botcount[], $findguild[], $channelperms[], $clonechannel[], $addsticker[], $deletestickers[], $deleteemojis[], $reactioncount[], $emojisfrommessage[], and $findnumbers[]." href="./bdscript/deleteEmojis.html"><code>$deleteEmojis[]</code></a><span class="changelog-function-chip is-unlinked" aria-label="$reactionCount[]; no wiki page is available" data-search="$reactioncount[] bdscript functions utility functions added utility functions $bancount[], $botcount[], $findguild[], $channelperms[], $clonechannel[], $addsticker[], $deletestickers[], $deleteemojis[], $reactioncount[], $emojisfrommessage[], and $findnumbers[]." title="No wiki page is available"><code>$reactionCount[]</code></span><span class="changelog-function-chip is-unlinked" aria-label="$emojisFromMessage[]; no wiki page is available" data-search="$emojisfrommessage[] bdscript functions utility functions added utility functions $bancount[], $botcount[], $findguild[], $channelperms[], $clonechannel[], $addsticker[], $deletestickers[], $deleteemojis[], $reactioncount[], $emojisfrommessage[], and $findnumbers[]." title="No wiki page is available"><code>$emojisFromMessage[]</code></span><span class="changelog-function-chip is-unlinked" aria-label="$findNumbers[]; no wiki page is available" data-search="$findnumbers[] bdscript functions utility functions added utility functions $bancount[], $botcount[], $findguild[], $channelperms[], $clonechannel[], $addsticker[], $deletestickers[], $deleteemojis[], $reactioncount[], $emojisfrommessage[], and $findnumbers[]." title="No wiki page is available"><code>$findNumbers[]</code></span></div></div></section><h4 class="changelog-release-heading">v2.13.1</h4><ul class="changelog-entry-list"><li class="changelog-entry" data-type="App" data-search="app release multi-command ai drafts, suggested variables, per-command diffs, safety flags, and an option to ask ai to fix compilation errors. redesigned hosting status checks, added interactions endpoint url detection and clearing, added dashboard pull-to-refresh, and improved free-time countdowns. released bdfd app v2.13.1 with multi-command ai drafts, suggested variables, per-command diffs, safety flags, and an option to ask ai to fix compilation errors. redesigned hosting status checks, added interactions endpoint url detection and clearing, added dashboard pull-to-refresh, and improved free-time countdowns."><span class="changelog-type-tag changelog-type-app" data-type="App">App</span><span class="changelog-entry-copy">multi-command AI drafts, suggested variables, per-command diffs, safety flags, and an option to ask AI to fix compilation errors. Redesigned hosting status checks, added Interactions Endpoint URL detection and clearing, added dashboard pull-to-refresh, and improved free-time countdowns.</span></li></ul><ul class="changelog-entry-list"><li class="changelog-entry" data-type="Improved" data-search="modals and selects modal validation error messages improved modal validation and error messages."><span class="changelog-type-tag changelog-type-improved" data-type="Improved">Improved</span><span class="changelog-entry-copy">modal validation error messages</span></li></ul>
+</section>
+
+### October {#month-2026-10}
+<section class="changelog-month" data-date="2026-10" data-year="2026">
+<section class="changelog-topic-group" data-search="bdscript functions"><h4>BDScript functions</h4><div class="changelog-function-group" data-type="New" data-search="bdscript functions new $getcreationdatetimestamp[]  $checkchannelpermissions[]  $rolememberslist[] "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><div class="changelog-function-chips"><span class="changelog-function-chip is-unlinked" aria-label="$getCreationDateTimestamp[]; no wiki page is available" data-search="$getcreationdatetimestamp[] bdscript functions added $getcreationdatetimestamp[], $checkchannelpermissions[], and $rolememberslist[]." title="No wiki page is available"><code>$getCreationDateTimestamp[]</code></span><span class="changelog-function-chip is-unlinked" aria-label="$checkChannelPermissions[]; no wiki page is available" data-search="$checkchannelpermissions[] bdscript functions added $getcreationdatetimestamp[], $checkchannelpermissions[], and $rolememberslist[]." title="No wiki page is available"><code>$checkChannelPermissions[]</code></span><span class="changelog-function-chip is-unlinked" aria-label="$roleMembersList[]; no wiki page is available" data-search="$rolememberslist[] bdscript functions added $getcreationdatetimestamp[], $checkchannelpermissions[], and $rolememberslist[]." title="No wiki page is available"><code>$roleMembersList[]</code></span></div></div></section><h4 class="changelog-release-heading">v2.13.0</h4><ul class="changelog-entry-list"><li class="changelog-entry" data-type="App" data-search="app release an ai command builder for creating and editing commands and live bdscript syntax-error highlighting. released bdfd app v2.13.0 with an ai command builder for creating and editing commands and live bdscript syntax-error highlighting."><span class="changelog-type-tag changelog-type-app" data-type="App">App</span><span class="changelog-entry-copy">an AI command builder for creating and editing commands and live BDScript syntax-error highlighting.</span></li></ul>
+</section>
+
+<details class="changelog-year-archive" id="archive-2026">
+<summary>Earlier in 2026<span>6 months</span></summary>
+
+### August {#month-2026-08}
+<section class="changelog-month" data-date="2026-08" data-year="2026">
+<h4 class="changelog-release-heading">v2.11.6</h4><ul class="changelog-entry-list"><li class="changelog-entry" data-type="App" data-search="app release restored android discord login, improved handling of large command previews, preserved syntax highlighting when autocomplete is unavailable, and account-screen refinements. released bdfd app v2.11.6 with restored android discord login, improved handling of large command previews, preserved syntax highlighting when autocomplete is unavailable, and account-screen refinements."><span class="changelog-type-tag changelog-type-app" data-type="App">App</span><span class="changelog-entry-copy">restored Android Discord login, improved handling of large command previews, preserved syntax highlighting when autocomplete is unavailable, and account-screen refinements.</span></li></ul><h4 class="changelog-release-heading">v2.12.0</h4><ul class="changelog-entry-list"><li class="changelog-entry" data-type="App" data-search="app release an app-wide visual refresh, updated discord permissions, improved default invite permissions, and a faster code editor. released v2.12.0 with an app-wide visual refresh, updated discord permissions, improved default invite permissions, and a faster code editor."><span class="changelog-type-tag changelog-type-app" data-type="App">App</span><span class="changelog-entry-copy">an app-wide visual refresh, updated Discord permissions, improved default invite permissions, and a faster code editor.</span></li></ul>
+</section>
+
+### July {#month-2026-07}
+<section class="changelog-month" data-date="2026-07" data-year="2026">
+<h4 class="changelog-release-heading">v2.11.0</h4><ul class="changelog-entry-list"><li class="changelog-entry" data-type="App" data-search="app release a faster code editor featuring syntax highlighting, autocomplete, and line numbers; added configurable hosting-time reminders and fixed command saving and link-opening issues. released bdfd app v2.11.0 with a faster code editor featuring syntax highlighting, autocomplete, and line numbers; added configurable hosting-time reminders and fixed command saving and link-opening issues."><span class="changelog-type-tag changelog-type-app" data-type="App">App</span><span class="changelog-entry-copy">a faster code editor featuring syntax highlighting, autocomplete, and line numbers; added configurable hosting-time reminders and fixed command saving and link-opening issues.</span></li></ul><h4 class="changelog-release-heading">v2.11.1</h4><ul class="changelog-entry-list"><li class="changelog-entry" data-type="App" data-search="app release a refreshed editor, code wrapping, interface density settings, and stability fixes. released v2.11.1 with a refreshed editor, code wrapping, interface density settings, and stability fixes."><span class="changelog-type-tag changelog-type-app" data-type="App">App</span><span class="changelog-entry-copy">a refreshed editor, code wrapping, interface density settings, and stability fixes.</span></li></ul><h4 class="changelog-release-heading">v2.11.2</h4><ul class="changelog-entry-list"><li class="changelog-entry" data-type="App" data-search="app release an offline-ready token tutorial, token input validation, a legacy editor shortcut, and fixes for editor selection and hosting reminders. released v2.11.2 with an offline-ready token tutorial, token input validation, a legacy editor shortcut, and fixes for editor selection and hosting reminders."><span class="changelog-type-tag changelog-type-app" data-type="App">App</span><span class="changelog-entry-copy">an offline-ready token tutorial, token input validation, a legacy editor shortcut, and fixes for editor selection and hosting reminders.</span></li></ul><h4 class="changelog-release-heading">v2.11.3</h4><ul class="changelog-entry-list"><li class="changelog-entry" data-type="App" data-search="app release 14 additional app languages, slash-command option reordering, a bdscript 1 notice, and stability fixes. released v2.11.3 with 14 additional app languages, slash-command option reordering, a bdscript 1 notice, and stability fixes."><span class="changelog-type-tag changelog-type-app" data-type="App">App</span><span class="changelog-entry-copy">14 additional app languages, slash-command option reordering, a BDScript 1 notice, and stability fixes.</span></li></ul>
+</section>
+
+### June {#month-2026-06}
+<section class="changelog-month" data-date="2026-06" data-year="2026">
+<h4 class="changelog-release-heading">v2.10.1</h4><ul class="changelog-entry-list"><li class="changelog-entry" data-type="App" data-search="app release clearer hosting status when hosting time expires, slash-command duplicate validation, a safer command deletion dialog, and stability fixes. released bdfd app v2.10.1 with clearer hosting status when hosting time expires, slash-command duplicate validation, a safer command deletion dialog, and stability fixes."><span class="changelog-type-tag changelog-type-app" data-type="App">App</span><span class="changelog-entry-copy">clearer hosting status when hosting time expires, slash-command duplicate validation, a safer command deletion dialog, and stability fixes.</span></li></ul>
+</section>
+
+### April {#month-2026-04}
+<section class="changelog-month" data-date="2026-04" data-year="2026">
+<section class="changelog-topic-group" data-search="bdscript functions"><h4>BDScript functions</h4><div class="changelog-function-group" data-type="New" data-search="bdscript functions new $aiwithctx[]  $aidecide[]  $aidecidewithctx[] "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$aiwithctx[] bdscript functions added $aiwithctx[], $aidecide[], and $aidecidewithctx[]." href="./premium/aiWithCtx.html"><code>$aiWithCtx[]</code></a><a class="changelog-function-chip" data-search="$aidecide[] bdscript functions added $aiwithctx[], $aidecide[], and $aidecidewithctx[]." href="./premium/aiDecide.html"><code>$aiDecide[]</code></a><a class="changelog-function-chip" data-search="$aidecidewithctx[] bdscript functions added $aiwithctx[], $aidecide[], and $aidecidewithctx[]." href="./premium/aiDecideWithCtx.html"><code>$aiDecideWithCtx[]</code></a></div></div></section><section class="changelog-topic-group" data-search="ai"><h4>AI</h4><div class="changelog-function-group" data-type="New" data-search="ai new $aiagent[] for ai-assisted bdscript tool calls to list a bot&#39;s variable names $listvar[] for ai-assisted bdscript tool calls to list a bot&#39;s variable names"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><p class="changelog-function-context">for AI-assisted BDScript tool calls to list a bot&#39;s variable names</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$aiagent[] ai for ai-assisted bdscript tool calls to list a bot&#39;s variable names added $aiagent[] for ai-assisted bdscript tool calls and $listvar[] to list a bot&#39;s variable names." href="./premium/aiAgent.html"><code>$aiAgent[]</code></a><a class="changelog-function-chip" data-search="$listvar[] ai for ai-assisted bdscript tool calls to list a bot&#39;s variable names added $aiagent[] for ai-assisted bdscript tool calls and $listvar[] to list a bot&#39;s variable names." href="./bdscript/listVar.html"><code>$listVar[]</code></a></div></div></section><ul class="changelog-entry-list"><li class="changelog-entry" data-type="New" data-search="product updates bdscript store, a platform for sharing browsing commands; script search was added later in the month launched bdscript store, a platform for sharing and browsing commands; script search was added later in the month."><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><span class="changelog-entry-copy">BDScript Store, a platform for sharing browsing commands; script search was added later in the month</span></li></ul>
+</section>
+
+### February {#month-2026-02}
+<section class="changelog-month" data-date="2026-02" data-year="2026">
+<h4 class="changelog-release-heading">v2.9.0</h4><ul class="changelog-entry-list"><li class="changelog-entry" data-type="App" data-search="app release editor options to hide line numbers and stay in the command editor after saving, a function-list scroll-to-top button, a copy-function button, and update notifications. released bdfd app v2.9.0 with editor options to hide line numbers and stay in the command editor after saving, a function-list scroll-to-top button, a copy-function button, and update notifications."><span class="changelog-type-tag changelog-type-app" data-type="App">App</span><span class="changelog-entry-copy">editor options to hide line numbers and stay in the command editor after saving, a function-list scroll-to-top button, a copy-function button, and update notifications.</span></li></ul><ul class="changelog-entry-list"><li class="changelog-entry" data-type="Fix" data-search="product updates commands exceeding the allowed length, development guild settings validation, ios notifications fixed commands exceeding the allowed length, development guild settings validation, and ios notifications."><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">commands exceeding the allowed length, development guild settings validation, iOS notifications</span></li><li class="changelog-entry" data-type="Improved" data-search="components v2 components v2 error messages, then rolled them out to all bots improved components v2 error messages, then rolled them out to all bots."><span class="changelog-type-tag changelog-type-improved" data-type="Improved">Improved</span><span class="changelog-entry-copy">Components V2 error messages, then rolled them out to all bots</span></li><li class="changelog-entry" data-type="Improved" data-search="product updates permission functions for discord&#39;s new permissions updated permission functions for discord&#39;s new permissions."><span class="changelog-type-tag changelog-type-improved" data-type="Improved">Improved</span><span class="changelog-entry-copy">permission functions for Discord&#39;s new permissions</span></li></ul>
+</section>
+
+### January {#month-2026-01}
+<section class="changelog-month" data-date="2026-01" data-year="2026">
+<section class="changelog-topic-group" data-search="components v2"><h4>Components V2</h4><div class="changelog-function-group" data-type="New" data-search="components v2 new $addtextdisplay[]  $addseparator[]  $addcontainer[]  $addsection[]  $addthumbnail[]  $addmediagallery[]  $addmediagalleryitem[]  $addactionrow[]  $addbuttoncv2[]  $addmentionableselect[]  $getmentionableselectuserid[]  $getmentionableselectuserids[]  $getmentionableselectusercount  $adduserselect[]  $getuserselectuserid[]  $getuserselectuserids[]  $getuserselectusercount  $addroleselect[]  $getroleselectroleid[]  $getroleselectroleids[]  $getroleselectrolecount  $addstringselect[]  $addstringselectoption[]  $getstringselectvalue[]  $getstringselectvalues[]  $getstringselectcount  $addchannelselect[]  $getchannelselectchannelid[]  $getchannelselectchannelids[]  $getchannelselectchannelcount "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$addtextdisplay[] components v2 added $addtextdisplay[]" href="./bdscript/addTextDisplay.html"><code>$addTextDisplay[]</code></a><a class="changelog-function-chip" data-search="$addseparator[] components v2 added $addseparator[]" href="./bdscript/addSeparator.html"><code>$addSeparator[]</code></a><a class="changelog-function-chip" data-search="$addcontainer[] components v2 added $addcontainer[]" href="./bdscript/addContainer.html"><code>$addContainer[]</code></a><a class="changelog-function-chip" data-search="$addsection[] components v2 added $addsection[]" href="./bdscript/addSection.html"><code>$addSection[]</code></a><a class="changelog-function-chip" data-search="$addthumbnail[] components v2 added $addthumbnail[]" href="./bdscript/addThumbnail.html"><code>$addThumbnail[]</code></a><a class="changelog-function-chip" data-search="$addmediagallery[] components v2 added $addmediagallery[]" href="./bdscript/addMediaGallery.html"><code>$addMediaGallery[]</code></a><a class="changelog-function-chip" data-search="$addmediagalleryitem[] components v2 added $addmediagalleryitem[]" href="./bdscript/addMediaGalleryItem.html"><code>$addMediaGalleryItem[]</code></a><a class="changelog-function-chip" data-search="$addactionrow[] components v2 added $addactionrow[]" href="./bdscript/addActionRow.html"><code>$addActionRow[]</code></a><a class="changelog-function-chip" data-search="$addbuttoncv2[] components v2 added $addbuttoncv2[]" href="./bdscript/addButtonCV2.html"><code>$addButtonCV2[]</code></a><a class="changelog-function-chip" data-search="$addmentionableselect[] components v2 added $addmentionableselect[]" href="./bdscript/addMentionableSelect.html"><code>$addMentionableSelect[]</code></a><a class="changelog-function-chip" data-search="$getmentionableselectuserid[] components v2 added $getmentionableselectuserid[]" href="./bdscript/getMentionableSelectUserID.html"><code>$getMentionableSelectUserID[]</code></a><a class="changelog-function-chip" data-search="$getmentionableselectuserids[] components v2 added $getmentionableselectuserids[]" href="./bdscript/getMentionableSelectUserIDs.html"><code>$getMentionableSelectUserIDs[]</code></a><a class="changelog-function-chip" data-search="$getmentionableselectusercount components v2 added $getmentionableselectusercount" href="./bdscript/getMentionableSelectUserCount.html"><code>$getMentionableSelectUserCount</code></a><a class="changelog-function-chip" data-search="$adduserselect[] components v2 added $adduserselect" href="./bdscript/addUserSelect.html"><code>$addUserSelect[]</code></a><a class="changelog-function-chip" data-search="$getuserselectuserid[] components v2 added $getuserselectuserid" href="./bdscript/getUserSelectUserID.html"><code>$getUserSelectUserID[]</code></a><a class="changelog-function-chip" data-search="$getuserselectuserids[] components v2 added $getuserselectuserids" href="./bdscript/getUserSelectUserIDs.html"><code>$getUserSelectUserIDs[]</code></a><a class="changelog-function-chip" data-search="$getuserselectusercount components v2 added $getuserselectusercount" href="./bdscript/getUserSelectUserCount.html"><code>$getUserSelectUserCount</code></a><a class="changelog-function-chip" data-search="$addroleselect[] components v2 added $addroleselect" href="./bdscript/addRoleSelect.html"><code>$addRoleSelect[]</code></a><a class="changelog-function-chip" data-search="$getroleselectroleid[] components v2 added $getroleselectroleid" href="./bdscript/getRoleSelectRoleID.html"><code>$getRoleSelectRoleID[]</code></a><a class="changelog-function-chip" data-search="$getroleselectroleids[] components v2 added $getroleselectroleids" href="./bdscript/getRoleSelectRoleIDs.html"><code>$getRoleSelectRoleIDs[]</code></a><a class="changelog-function-chip" data-search="$getroleselectrolecount components v2 added $getroleselectrolecount" href="./bdscript/getRoleSelectRoleCount.html"><code>$getRoleSelectRoleCount</code></a><a class="changelog-function-chip" data-search="$addstringselect[] components v2 added $addstringselect[]" href="./bdscript/addStringSelect.html"><code>$addStringSelect[]</code></a><a class="changelog-function-chip" data-search="$addstringselectoption[] components v2 added $addstringselectoption[]" href="./bdscript/addStringSelectOption.html"><code>$addStringSelectOption[]</code></a><a class="changelog-function-chip" data-search="$getstringselectvalue[] components v2 added $getstringselectvalue[]" href="./bdscript/getStringSelectValue.html"><code>$getStringSelectValue[]</code></a><a class="changelog-function-chip" data-search="$getstringselectvalues[] components v2 added $getstringselectvalues[]" href="./bdscript/getStringSelectValues.html"><code>$getStringSelectValues[]</code></a><a class="changelog-function-chip" data-search="$getstringselectcount components v2 added $getstringselectcount" href="./bdscript/getStringSelectCount.html"><code>$getStringSelectCount</code></a><a class="changelog-function-chip" data-search="$addchannelselect[] components v2 added $addchannelselect[]" href="./bdscript/addChannelSelect.html"><code>$addChannelSelect[]</code></a><a class="changelog-function-chip" data-search="$getchannelselectchannelid[] components v2 added $getchannelselectchannelid[]" href="./bdscript/getChannelSelectChannelID.html"><code>$getChannelSelectChannelID[]</code></a><a class="changelog-function-chip" data-search="$getchannelselectchannelids[] components v2 added $getchannelselectchannelids[]" href="./bdscript/getChannelSelectChannelIDs.html"><code>$getChannelSelectChannelIDs[]</code></a><a class="changelog-function-chip" data-search="$getchannelselectchannelcount components v2 added $getchannelselectchannelcount" href="./bdscript/getChannelSelectChannelCount.html"><code>$getChannelSelectChannelCount</code></a></div></div></section>
+</section>
 </details>
 
-# 2026
+## 2025 {#year-2025}
 
-## December
-<details class="changelog-disclosure"><summary><span class="changelog-title">BDScript functions</span><span class="changelog-count">170 changes</span></summary>
+### December {#month-2025-12}
+<section class="changelog-month" data-date="2025-12" data-year="2025">
+<section class="changelog-topic-group" data-search="bdscript functions"><h4>BDScript functions</h4><div class="changelog-function-group" data-type="Fix" data-search="bdscript functions fix $ceil[]  $floor[]  $getleaderboardposition[] "><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$ceil[] bdscript functions fixed $ceil[]" href="./bdscript/ceil.html"><code>$ceil[]</code></a><a class="changelog-function-chip" data-search="$floor[] bdscript functions fixed $floor[]" href="./bdscript/floor.html"><code>$floor[]</code></a><a class="changelog-function-chip" data-search="$getleaderboardposition[] bdscript functions fixed $getleaderboardposition[]" href="./bdscript/getLeaderboardPosition.html"><code>$getLeaderboardPosition[]</code></a></div></div></section><ul class="changelog-entry-list"><li class="changelog-entry" data-type="New" data-search="product updates &quot;sign out other sessions&quot; button added &quot;sign out other sessions&quot; button"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><span class="changelog-entry-copy">&quot;Sign out other sessions&quot; button</span></li><li class="changelog-entry" data-type="Improved" data-search="product updates smoother animations in the app smoother animations in the app"><span class="changelog-type-tag changelog-type-improved" data-type="Improved">Improved</span><span class="changelog-entry-copy">Smoother animations in the app</span></li><li class="changelog-entry" data-type="Improved" data-search="product updates redesigned premium points shop redesigned premium points shop"><span class="changelog-type-tag changelog-type-improved" data-type="Improved">Improved</span><span class="changelog-entry-copy">Redesigned Premium Points shop</span></li><li class="changelog-entry" data-type="Fix" data-search="product updates a lot of app bug fixes a lot of app bug fixes"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">A lot of app bug fixes</span></li><li class="changelog-entry" data-type="Limits" data-search="product updates http timeout limit: 5s &gt; 35s http timeout limit: 5s &gt; 35s"><span class="changelog-type-tag changelog-type-limits" data-type="Limits">Limits</span><span class="changelog-entry-copy">HTTP Timeout Limit: 5s &gt; 35s</span></li><li class="changelog-entry" data-type="Limits" data-search="ai ai quota: 5000 &gt; 10000 ai quota: 5000 &gt; 10000"><span class="changelog-type-tag changelog-type-limits" data-type="Limits">Limits</span><span class="changelog-entry-copy">AI Quota: 5000 &gt; 10000</span></li><li class="changelog-entry" data-type="Limits" data-search="product updates log quota: 1500 &gt; 3000 log quota: 1500 &gt; 3000"><span class="changelog-type-tag changelog-type-limits" data-type="Limits">Limits</span><span class="changelog-entry-copy">Log Quota: 1500 &gt; 3000</span></li><li class="changelog-entry" data-type="Improved" data-search="product updates bdfd app icon for android updated bdfd app icon for android"><span class="changelog-type-tag changelog-type-improved" data-type="Improved">Improved</span><span class="changelog-entry-copy">BDFD App icon for Android</span></li></ul>
+</section>
 
-<details class="changelog-disclosure"><summary><span class="changelog-title">Messages and polls</span><span class="changelog-count">14</span></summary>
+<details class="changelog-year-archive" id="archive-2025">
+<summary>Earlier in 2025<span>6 months</span></summary>
 
-- Added [`$forwardMessage[]`](./bdscript/forwardMessage.md).
-- Added [`$silent`](./bdscript/silent.md).
-- Added [`$suppressEmbeds[]`](./bdscript/suppressEmbeds.md).
-- Added [`$addMessageSticker[]`](./bdscript/addMessageSticker.md).
-- Added `$getMessages[]`.
-- Added `$pinnedMessages[]`.
-- Added [`$deleteMessages[]`](./bdscript/deleteMessages.md).
-- Added [`$searchMessages[]`](./bdscript/searchMessages.md).
-- Added [`$newPoll[]`](./bdscript/newPoll.md).
-- Added [`$addPollAnswer[]`](./bdscript/addPollAnswer.md).
-- Added [`$pollResult[]`](./bdscript/pollResult.md).
-- Added [`$pollVoters[]`](./bdscript/pollVoters.md).
-- Added [`$endPoll[]`](./bdscript/endPoll.md).
-- Added [`$removeUserReaction[]`](./bdscript/removeUserReaction.md).
+### November {#month-2025-11}
+<section class="changelog-month" data-date="2025-11" data-year="2025">
+<ul class="changelog-entry-list"><li class="changelog-entry" data-type="App" data-search="product updates major improvements to hosting infrastructure major improvements to hosting infrastructure"><span class="changelog-type-tag changelog-type-app" data-type="App">App</span><span class="changelog-entry-copy">Major improvements to hosting infrastructure</span></li><li class="changelog-entry" data-type="Improved" data-search="product updates reworked bot status preview reworked bot status preview"><span class="changelog-type-tag changelog-type-improved" data-type="Improved">Improved</span><span class="changelog-entry-copy">Reworked bot status preview</span></li><li class="changelog-entry" data-type="Limits" data-search="product updates http timeout limit: 15s &gt; 5s http timeout limit: 15s &gt; 5s"><span class="changelog-type-tag changelog-type-limits" data-type="Limits">Limits</span><span class="changelog-entry-copy">HTTP Timeout Limit: 15s &gt; 5s</span></li></ul>
+</section>
 
+### October {#month-2025-10}
+<section class="changelog-month" data-date="2025-10" data-year="2025">
+<ul class="changelog-entry-list"><li class="changelog-entry" data-type="New" data-search="product updates setting to disable code highlighting in the command editor added setting to disable code highlighting in the command editor"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><span class="changelog-entry-copy">setting to disable code highlighting in the command editor</span></li></ul>
+</section>
+
+### September {#month-2025-09}
+<section class="changelog-month" data-date="2025-09" data-year="2025">
+<ul class="changelog-entry-list"><li class="changelog-entry" data-type="Improved" data-search="product updates bdfd app icon for ios 26 updated bdfd app icon for ios 26"><span class="changelog-type-tag changelog-type-improved" data-type="Improved">Improved</span><span class="changelog-entry-copy">BDFD App icon for iOS 26</span></li><li class="changelog-entry" data-type="Improved" data-search="product updates reworked bot list reworked bot list"><span class="changelog-type-tag changelog-type-improved" data-type="Improved">Improved</span><span class="changelog-entry-copy">Reworked bot list</span></li></ul>
+</section>
+
+### July {#month-2025-07}
+<section class="changelog-month" data-date="2025-07" data-year="2025">
+<ul class="changelog-entry-list"><li class="changelog-entry" data-type="Fix" data-search="product updates bdscript bug fixes bdscript bug fixes"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">BDScript bug fixes</span></li></ul>
+</section>
+
+### February {#month-2025-02}
+<section class="changelog-month" data-date="2025-02" data-year="2025">
+<ul class="changelog-entry-list"><li class="changelog-entry" data-type="Fix" data-search="product updates app crashing during premium points purchases fixed app crashing during premium points purchases"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">app crashing during premium points purchases</span></li></ul>
+</section>
+
+### January {#month-2025-01}
+<section class="changelog-month" data-date="2025-01" data-year="2025">
+<section class="changelog-topic-group" data-search="bdscript functions"><h4>BDScript functions</h4><div class="changelog-function-group" data-type="New" data-search="bdscript functions new $afkchannelid  $afktimeout[]  $boostlevel  $bytecount[]  $commandfolder  $commandname  $commandtrigger  $emojiexists[]  $emojiname[]  $getattachments[]  $getslowmode[]  $guildbanner[]  $isemojianimated[]  $ismessageedited[]  $lastmessageid  $lastpintimestamp  $linescount[]  $messageeditedtimestamp[]  $roleperms[]  $ruleschannelid[]  $systemchannelid  $threadmessagecount  $threadusercount  $voiceuserlimit[] "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$afkchannelid bdscript functions added $afkchannelid" href="./bdscript/afkChannelID.html"><code>$afkChannelID</code></a><a class="changelog-function-chip" data-search="$afktimeout[] bdscript functions added $afktimeout[]" href="./bdscript/afkTimeout.html"><code>$afkTimeout[]</code></a><a class="changelog-function-chip" data-search="$boostlevel bdscript functions added $boostlevel" href="./bdscript/boostLevel.html"><code>$boostLevel</code></a><a class="changelog-function-chip" data-search="$bytecount[] bdscript functions added $bytecount[]" href="./bdscript/byteCount.html"><code>$byteCount[]</code></a><a class="changelog-function-chip" data-search="$commandfolder bdscript functions added $commandfolder" href="./bdscript/commandFolder.html"><code>$commandFolder</code></a><a class="changelog-function-chip" data-search="$commandname bdscript functions added $commandname" href="./bdscript/commandName.html"><code>$commandName</code></a><a class="changelog-function-chip" data-search="$commandtrigger bdscript functions added $commandtrigger" href="./bdscript/commandTrigger.html"><code>$commandTrigger</code></a><a class="changelog-function-chip" data-search="$emojiexists[] bdscript functions added $emojiexists[]" href="./bdscript/emojiExists.html"><code>$emojiExists[]</code></a><a class="changelog-function-chip" data-search="$emojiname[] bdscript functions added $emojiname[]" href="./bdscript/emojiName.html"><code>$emojiName[]</code></a><a class="changelog-function-chip" data-search="$getattachments[] bdscript functions added $getattachments[]" href="./bdscript/getAttachments.html"><code>$getAttachments[]</code></a><a class="changelog-function-chip" data-search="$getslowmode[] bdscript functions added $getslowmode[]" href="./bdscript/getSlowmode.html"><code>$getSlowmode[]</code></a><a class="changelog-function-chip" data-search="$guildbanner[] bdscript functions added $guildbanner[]" href="./bdscript/guildBanner.html"><code>$guildBanner[]</code></a><a class="changelog-function-chip" data-search="$isemojianimated[] bdscript functions added $isemojianimated[]" href="./bdscript/isEmojiAnimated.html"><code>$isEmojiAnimated[]</code></a><a class="changelog-function-chip" data-search="$ismessageedited[] bdscript functions added $ismessageedited[]" href="./bdscript/isMessageEdited.html"><code>$isMessageEdited[]</code></a><a class="changelog-function-chip" data-search="$lastmessageid bdscript functions added $lastmessageid" href="./bdscript/lastMessageID.html"><code>$lastMessageID</code></a><a class="changelog-function-chip" data-search="$lastpintimestamp bdscript functions added $lastpintimestamp" href="./bdscript/lastPinTimestamp.html"><code>$lastPinTimestamp</code></a><a class="changelog-function-chip" data-search="$linescount[] bdscript functions added $linescount[]" href="./bdscript/linesCount.html"><code>$linesCount[]</code></a><a class="changelog-function-chip" data-search="$messageeditedtimestamp[] bdscript functions added $messageeditedtimestamp[]" href="./bdscript/messageEditedTimestamp.html"><code>$messageEditedTimestamp[]</code></a><a class="changelog-function-chip" data-search="$roleperms[] bdscript functions added $roleperms[]" href="./bdscript/rolePerms.html"><code>$rolePerms[]</code></a><a class="changelog-function-chip" data-search="$ruleschannelid[] bdscript functions added $ruleschannelid[]" href="./bdscript/rulesChannelID.html"><code>$rulesChannelID[]</code></a><a class="changelog-function-chip" data-search="$systemchannelid bdscript functions added $systemchannelid" href="./bdscript/systemChannelID.html"><code>$systemChannelID</code></a><a class="changelog-function-chip" data-search="$threadmessagecount bdscript functions added $threadmessagecount" href="./bdscript/threadMessageCount.html"><code>$threadMessageCount</code></a><a class="changelog-function-chip" data-search="$threadusercount bdscript functions added $threadusercount" href="./bdscript/threadUserCount.html"><code>$threadUserCount</code></a><a class="changelog-function-chip" data-search="$voiceuserlimit[] bdscript functions added $voiceuserlimit[]" href="./bdscript/voiceUserLimit.html"><code>$voiceUserLimit[]</code></a></div></div></section>
+</section>
 </details>
 
-<details class="changelog-disclosure"><summary><span class="changelog-title">Channels, forums, and threads</span><span class="changelog-count">15</span></summary>
+## 2024 {#year-2024}
 
-- Added [`$channelData[]`](./bdscript/channelData.md).
-- Added [`$modifyVoiceChannel[]`](./bdscript/modifyVoiceChannel.md).
-- Added [`$deleteChannelPerms[]`](./bdscript/deleteChannelPerms.md).
-- Added [`$followChannel[]`](./bdscript/followChannel.md).
-- Added [`$startForumPost[]`](./bdscript/startForumPost.md).
-- Added [`$forumTags[]`](./bdscript/forumTags.md).
-- Added [`$addForumTag[]`](./bdscript/addForumTag.md).
-- Added [`$deleteForumTag[]`](./bdscript/deleteForumTag.md).
-- Added [`$setPostTags[]`](./bdscript/setPostTags.md).
-- Added [`$modifyForum[]`](./bdscript/modifyForum.md).
-- Added [`$joinThread[]`](./bdscript/joinThread.md).
-- Added [`$leaveThread[]`](./bdscript/leaveThread.md).
-- Added [`$threadMembers[]`](./bdscript/threadMembers.md).
-- Added [`$activeThreads[]`](./bdscript/activeThreads.md).
-- Added [`$archivedThreads[]`](./bdscript/archivedThreads.md).
+### August {#month-2024-08}
+<section class="changelog-month" data-date="2024-08" data-year="2024">
+<section class="changelog-topic-group" data-search="bdscript functions"><h4>BDScript functions</h4><div class="changelog-function-group" data-type="New" data-search="bdscript functions new $log[]  $logquota  $suppresserrorlogging  $ceil[]  $floor[]  $sqrt[]  $isinteger[] "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$log[] bdscript functions added $log[]" href="./premium/log.html"><code>$log[]</code></a><a class="changelog-function-chip" data-search="$logquota bdscript functions added $logquota" href="./premium/logQuota.html"><code>$logQuota</code></a><a class="changelog-function-chip" data-search="$suppresserrorlogging bdscript functions added $suppresserrorlogging" href="./premium/suppressErrorLogging.html"><code>$suppressErrorLogging</code></a><a class="changelog-function-chip" data-search="$ceil[] bdscript functions added $ceil[]" href="./bdscript/ceil.html"><code>$ceil[]</code></a><a class="changelog-function-chip" data-search="$floor[] bdscript functions added $floor[]" href="./bdscript/floor.html"><code>$floor[]</code></a><a class="changelog-function-chip" data-search="$sqrt[] bdscript functions added $sqrt[]" href="./bdscript/sqrt.html"><code>$sqrt[]</code></a><a class="changelog-function-chip" data-search="$isinteger[] bdscript functions added $isinteger[]" href="./bdscript/isInteger.html"><code>$isInteger[]</code></a></div></div></section>
+</section>
 
+<details class="changelog-year-archive" id="archive-2024">
+<summary>Earlier in 2024<span>3 months</span></summary>
+
+### July {#month-2024-07}
+<section class="changelog-month" data-date="2024-07" data-year="2024">
+<section class="changelog-topic-group" data-search="bdscript functions"><h4>BDScript functions</h4><div class="changelog-function-group" data-type="New" data-search="bdscript functions new $setuserroles[]  $getleaderboardposition[]  $isbooster[] "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$setuserroles[] bdscript functions added $setuserroles[]" href="./bdscript/setUserRoles.html"><code>$setUserRoles[]</code></a><a class="changelog-function-chip" data-search="$getleaderboardposition[] bdscript functions added $getleaderboardposition[]" href="./bdscript/getLeaderboardPosition.html"><code>$getLeaderboardPosition[]</code></a><a class="changelog-function-chip" data-search="$isbooster[] bdscript functions added $isbooster[]" href="./bdscript/isBooster.html"><code>$isBooster[]</code></a></div></div></section>
+</section>
+
+### June {#month-2024-06}
+<section class="changelog-month" data-date="2024-06" data-year="2024">
+<section class="changelog-topic-group" data-search="ai"><h4>AI</h4><div class="changelog-function-group" data-type="New" data-search="ai new $ai[] "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$ai[] ai added $ai[]" href="./premium/ai.html"><code>$ai[]</code></a></div></div></section><section class="changelog-topic-group" data-search="bdscript functions"><h4>BDScript functions</h4><div class="changelog-function-group" data-type="New" data-search="bdscript functions new $aiquota "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$aiquota bdscript functions added $aiquota" href="./premium/aiQuota.html"><code>$aiQuota</code></a></div></div></section>
+</section>
+
+### March {#month-2024-03}
+<section class="changelog-month" data-date="2024-03" data-year="2024">
+<section class="changelog-topic-group" data-search="callbacks"><h4>Callbacks</h4><div class="changelog-function-group" data-type="Fix" data-search="callbacks fix $onlyforids[] not working correctly on big nodes"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><p class="changelog-function-context">not working correctly on big nodes</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$onlyforids[] callbacks not working correctly on big nodes fixed $onlyforids[] not working correctly on big nodes" href="./bdscript/onlyForIDs.html"><code>$onlyForIDs[]</code></a></div></div></section><ul class="changelog-entry-list"><li class="changelog-entry" data-type="Fix" data-search="product updates the bot sometimes duplicating its answer fixed the bot sometimes duplicating its answer"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">the bot sometimes duplicating its answer</span></li></ul>
+</section>
 </details>
 
-<details class="changelog-disclosure"><summary><span class="changelog-title">Voice, stages, and soundboards</span><span class="changelog-count">15</span></summary>
+## 2023 {#year-2023}
 
-- Added [`$voiceChannelID`](./bdscript/voiceChannelID.md).
-- Added [`$voiceMembers[]`](./bdscript/voiceMembers.md).
-- Added [`$voiceUserCount[]`](./bdscript/voiceUserCount.md).
-- Added [`$moveMember[]`](./bdscript/moveMember.md).
-- Added [`$disconnectMember[]`](./bdscript/disconnectMember.md).
-- Added [`$serverMute[]`](./bdscript/serverMute.md).
-- Added [`$serverDeafen[]`](./bdscript/serverDeafen.md).
-- Added [`$startStage[]`](./bdscript/startStage.md).
-- Added [`$endStage[]`](./bdscript/endStage.md).
-- Added [`$stageTopic[]`](./bdscript/stageTopic.md).
-- Added [`$inviteToSpeak[]`](./bdscript/inviteToSpeak.md).
-- Added [`$setVoiceStatus[]`](./bdscript/setVoiceStatus.md).
-- Added [`$soundboardSounds[]`](./bdscript/soundboardSounds.md).
-- Added [`$addSoundboardSound[]`](./bdscript/addSoundboardSound.md).
-- Added [`$deleteSoundboardSound[]`](./bdscript/deleteSoundboardSound.md).
+### June {#month-2023-06}
+<section class="changelog-month" data-date="2023-06" data-year="2023">
+<section class="changelog-topic-group" data-search="json"><h4>JSON</h4><div class="changelog-function-group" data-type="Improved" data-search="json improved $jsonsetstring[] allowed for empty string values in"><span class="changelog-type-tag changelog-type-improved" data-type="Improved">Improved</span><p class="changelog-function-context">Allowed for empty string values in</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$jsonsetstring[] json allowed for empty string values in allowed for empty string values in $jsonsetstring[]" href="./bdscript/jsonSetString.html"><code>$jsonSetString[]</code></a></div></div><div class="changelog-function-group" data-type="New" data-search="json new $jsonarraysort[]  $jsonarrayreverse[] "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$jsonarraysort[] json added $jsonarraysort[]" href="./bdscript/jsonArraySort.html"><code>$jsonArraySort[]</code></a><a class="changelog-function-chip" data-search="$jsonarrayreverse[] json added $jsonarrayreverse[]" href="./bdscript/jsonArrayReverse.html"><code>$jsonArrayReverse[]</code></a></div></div></section><section class="changelog-topic-group" data-search="bdscript functions"><h4>BDScript functions</h4><div class="changelog-function-group" data-type="New" data-search="bdscript functions new $nodeversion  $removeemoji[]  $addmessagereactions[]  $displayname  $userbadges[]  $userbannercolor[] "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$nodeversion bdscript functions added $nodeversion[]" href="./bdscript/nodeVersion.html"><code>$nodeVersion</code></a><a class="changelog-function-chip" data-search="$removeemoji[] bdscript functions added $removeemoji[]" href="./bdscript/removeEmoji.html"><code>$removeEmoji[]</code></a><a class="changelog-function-chip" data-search="$addmessagereactions[] bdscript functions added $addmessagereactions[]" href="./bdscript/addMessageReactions.html"><code>$addMessageReactions[]</code></a><a class="changelog-function-chip" data-search="$displayname bdscript functions added $displayname[]" href="./bdscript/displayName.html"><code>$displayName</code></a><a class="changelog-function-chip" data-search="$userbadges[] bdscript functions added $userbadges[]" href="./bdscript/userBadges.html"><code>$userBadges[]</code></a><a class="changelog-function-chip" data-search="$userbannercolor[] bdscript functions added $userbannercolor[]" href="./bdscript/userBannerColor.html"><code>$userBannerColor[]</code></a></div></div><div class="changelog-function-group" data-type="Fix" data-search="bdscript functions fix $nickname to work with the new discord username system"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><p class="changelog-function-context">to work with the new Discord username system</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$nickname bdscript functions to work with the new discord username system fixed $nickname[] to work with the new discord username system" href="./bdscript/nickname.html"><code>$nickname</code></a></div></div></section><ul class="changelog-entry-list"><li class="changelog-entry" data-type="Fix" data-search="custom images custom images not always being displayed fixed custom images not always being displayed"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">custom images not always being displayed</span></li><li class="changelog-entry" data-type="Improved" data-search="json json array function now can interact with json root json array function now can interact with json root"><span class="changelog-type-tag changelog-type-improved" data-type="Improved">Improved</span><span class="changelog-entry-copy">JSON Array function now can interact with JSON root</span></li><li class="changelog-entry" data-type="Improved" data-search="product updates emoji argument now allows for emoji aliases emoji argument now allows for emoji aliases"><span class="changelog-type-tag changelog-type-improved" data-type="Improved">Improved</span><span class="changelog-entry-copy">Emoji argument now allows for emoji aliases</span></li></ul>
+</section>
 
+<details class="changelog-year-archive" id="archive-2023">
+<summary>Earlier in 2023<span>5 months</span></summary>
+
+### May {#month-2023-05}
+<section class="changelog-month" data-date="2023-05" data-year="2023">
+<section class="changelog-topic-group" data-search="bdscript functions"><h4>BDScript functions</h4><div class="changelog-function-group" data-type="Fix" data-search="bdscript functions fix $min[] not working with floats $max[] not working with floats"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><p class="changelog-function-context">not working with floats</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$min[] bdscript functions not working with floats fixed $min[] and $max[] not working with floats" href="./bdscript/min.html"><code>$min[]</code></a><a class="changelog-function-chip" data-search="$max[] bdscript functions not working with floats fixed $min[] and $max[] not working with floats" href="./bdscript/max.html"><code>$max[]</code></a></div></div></section>
+</section>
+
+### April {#month-2023-04}
+<section class="changelog-month" data-date="2023-04" data-year="2023">
+<ul class="changelog-entry-list"><li class="changelog-entry" data-type="Fix" data-search="product updates caching timeout information fixed caching timeout information"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">caching timeout information</span></li></ul>
+</section>
+
+### March {#month-2023-03}
+<section class="changelog-month" data-date="2023-03" data-year="2023">
+<section class="changelog-topic-group" data-search="json"><h4>JSON</h4><div class="changelog-function-group" data-type="Fix" data-search="json fix $jsonarraypop[] a bug where would stop execution when trying to operate on an empty array $jsonarrayshift[] a bug where would stop execution when trying to operate on an empty array"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><p class="changelog-function-context">only working once on an array; a bug where would stop execution when trying to operate on an empty array</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$jsonarraypop[] json a bug where would stop execution when trying to operate on an empty array fixed a bug where $jsonarraypop[] and $jsonarrayshift[] would stop execution when trying to operate on an empty array" href="./bdscript/jsonArrayPop.html"><code>$jsonArrayPop[]</code></a><a class="changelog-function-chip" data-search="$jsonarrayshift[] json a bug where would stop execution when trying to operate on an empty array fixed a bug where $jsonarraypop[] and $jsonarrayshift[] would stop execution when trying to operate on an empty array" href="./bdscript/jsonArrayShift.html"><code>$jsonArrayShift[]</code></a></div></div></section><section class="changelog-topic-group" data-search="bdscript functions"><h4>BDScript functions</h4><div class="changelog-function-group" data-type="Fix" data-search="bdscript functions fix $round[] adding trailing zeros"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><p class="changelog-function-context">adding trailing zeros</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$round[] bdscript functions adding trailing zeros fixed $round[] adding trailing zeros" href="./bdscript/round.html"><code>$round[]</code></a></div></div><div class="changelog-function-group" data-type="New" data-search="bdscript functions new $removeallcomponents "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$removeallcomponents bdscript functions added $removeallcomponents" href="./bdscript/removeAllComponents.html"><code>$removeAllComponents</code></a></div></div></section><ul class="changelog-entry-list"><li class="changelog-entry" data-type="Fix" data-search="product updates callbacks not always getting detected fixed callbacks not always getting detected"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">callbacks not always getting detected</span></li><li class="changelog-entry" data-type="Fix" data-search="json json functions inability to correctly return an object fixed json functions inability to correctly return an object"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">JSON functions inability to correctly return an object</span></li></ul>
+</section>
+
+### February {#month-2023-02}
+<section class="changelog-month" data-date="2023-02" data-year="2023">
+<section class="changelog-topic-group" data-search="json"><h4>JSON</h4><div class="changelog-function-group" data-type="New" data-search="json new $jsonarrayshift[]  $jsonarrayunshift[]  $jsonarraypop[]  $jsonjoinarray[] "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$jsonarrayshift[] json added $jsonarrayshift[]" href="./bdscript/jsonArrayShift.html"><code>$jsonArrayShift[]</code></a><a class="changelog-function-chip" data-search="$jsonarrayunshift[] json added $jsonarrayunshift[]" href="./bdscript/jsonArrayUnshift.html"><code>$jsonArrayUnshift[]</code></a><a class="changelog-function-chip" data-search="$jsonarraypop[] json added $jsonarraypop[]" href="./bdscript/jsonArrayPop.html"><code>$jsonArrayPop[]</code></a><a class="changelog-function-chip" data-search="$jsonjoinarray[] json added $jsonjoinarray[]" href="./bdscript/jsonJoinArray.html"><code>$jsonJoinArray[]</code></a></div></div></section><ul class="changelog-entry-list"><li class="changelog-entry" data-type="Fix" data-search="product updates caching issues for leaderboards fixed caching issues for leaderboards"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">caching issues for leaderboards</span></li></ul>
+</section>
+
+### January {#month-2023-01}
+<section class="changelog-month" data-date="2023-01" data-year="2023">
+<section class="changelog-topic-group" data-search="json"><h4>JSON</h4><div class="changelog-function-group" data-type="New" data-search="json new $jsonparse[]  $jsonclear  $jsonstringify  $jsonpretty[]  $json[]  $jsonexists[]  $jsonset[]  $jsonarray[]  $jsonarrayappend[]  $jsonarraycount[]  $jsonunset[]  $jsonsetstring[]  $jsonarrayindex[] "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$jsonparse[] json added $jsonparse[]" href="./bdscript/jsonParse.html"><code>$jsonParse[]</code></a><a class="changelog-function-chip" data-search="$jsonclear json added $jsonclear" href="./bdscript/jsonClear.html"><code>$jsonClear</code></a><a class="changelog-function-chip" data-search="$jsonstringify json added $jsonstringify" href="./bdscript/jsonStringify.html"><code>$jsonStringify</code></a><a class="changelog-function-chip" data-search="$jsonpretty[] json added $jsonpretty[]" href="./bdscript/jsonPretty.html"><code>$jsonPretty[]</code></a><span class="changelog-function-chip is-unlinked" aria-label="$json[]; no wiki page is available" data-search="$json[] json added $json[]" title="No wiki page is available"><code>$json[]</code></span><a class="changelog-function-chip" data-search="$jsonexists[] json added $jsonexists[]" href="./bdscript/jsonExists.html"><code>$jsonExists[]</code></a><a class="changelog-function-chip" data-search="$jsonset[] json added $jsonset[]" href="./bdscript/jsonSet.html"><code>$jsonSet[]</code></a><a class="changelog-function-chip" data-search="$jsonarray[] json added $jsonarray[]" href="./bdscript/jsonArray.html"><code>$jsonArray[]</code></a><a class="changelog-function-chip" data-search="$jsonarrayappend[] json added $jsonarrayappend[]" href="./bdscript/jsonArrayAppend.html"><code>$jsonArrayAppend[]</code></a><a class="changelog-function-chip" data-search="$jsonarraycount[] json added $jsonarraycount[]" href="./bdscript/jsonArrayCount.html"><code>$jsonArrayCount[]</code></a><a class="changelog-function-chip" data-search="$jsonunset[] json added $jsonunset[]" href="./bdscript/jsonUnset.html"><code>$jsonUnset[]</code></a><a class="changelog-function-chip" data-search="$jsonsetstring[] json added $jsonsetstring[]" href="./bdscript/jsonSetString.html"><code>$jsonSetString[]</code></a><a class="changelog-function-chip" data-search="$jsonarrayindex[] json added $jsonarrayindex[]" href="./bdscript/jsonArrayIndex.html"><code>$jsonArrayIndex[]</code></a></div></div></section><section class="changelog-topic-group" data-search="bdscript functions"><h4>BDScript functions</h4><div class="changelog-function-group" data-type="New" data-search="bdscript functions new $disableinnerspaceremoval  $isticket[]  $userbanner[]  $randomguildid  $randomroleid[]  $randomcategoryid[]  $channelnames[]  $categorychannels[] "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$disableinnerspaceremoval bdscript functions added $disableinnerspaceremoval" href="./bdscript/disableInnerSpaceRemoval.html"><code>$disableInnerSpaceRemoval</code></a><a class="changelog-function-chip" data-search="$isticket[] bdscript functions added $isticket[]" href="./bdscript/isTicket.html"><code>$isTicket[]</code></a><a class="changelog-function-chip" data-search="$userbanner[] bdscript functions added $userbanner[]" href="./bdscript/userBanner.html"><code>$userBanner[]</code></a><a class="changelog-function-chip" data-search="$randomguildid bdscript functions added $randomguildid" href="./bdscript/randomGuildID.html"><code>$randomGuildID</code></a><a class="changelog-function-chip" data-search="$randomroleid[] bdscript functions added $randomroleid[]" href="./bdscript/randomRoleID.html"><code>$randomRoleID[]</code></a><a class="changelog-function-chip" data-search="$randomcategoryid[] bdscript functions added $randomcategoryid[]" href="./bdscript/randomCategoryID.html"><code>$randomCategoryID[]</code></a><a class="changelog-function-chip" data-search="$channelnames[] bdscript functions added $channelnames[]" href="./bdscript/channelNames.html"><code>$channelNames[]</code></a><a class="changelog-function-chip" data-search="$categorychannels[] bdscript functions added $categorychannels[]" href="./bdscript/categoryChannels.html"><code>$categoryChannels[]</code></a></div></div><div class="changelog-function-group" data-type="Fix" data-search="bdscript functions fix $allowusermentions[] not working on slash commands $addtextinput[] not working with empty values"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><p class="changelog-function-context">not working on slash commands; not working with empty values</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$allowusermentions[] bdscript functions not working on slash commands fixed $allowusermentions[] not working on slash commands" href="./bdscript/allowUserMentions.html"><code>$allowUserMentions[]</code></a><a class="changelog-function-chip" data-search="$addtextinput[] bdscript functions not working with empty values fixed $addtextinput[] not working with empty values" href="./bdscript/addTextInput.html"><code>$addTextInput[]</code></a></div></div></section><ul class="changelog-entry-list"><li class="changelog-entry" data-type="Fix" data-search="product updates big numbers not working in leaderboard functions fixed big numbers not working in leaderboard functions"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">big numbers not working in leaderboard functions</span></li><li class="changelog-entry" data-type="New" data-search="product updates emoji argument type added emoji argument type"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><span class="changelog-entry-copy">Emoji argument type</span></li></ul>
+</section>
 </details>
 
-<details class="changelog-disclosure"><summary><span class="changelog-title">Servers</span><span class="changelog-count">14</span></summary>
+## 2022 {#year-2022}
 
-- Added `$serverData[]`.
-- Added [`$modifyServer[]`](./bdscript/modifyServer.md).
-- Added `$auditLog[]`.
-- Added `$pauseInvites[]`.
-- Added `$pauseDMs[]`.
-- Added `$pruneCount[]`.
-- Added [`$prune[]`](./bdscript/prune.md).
-- Added `$welcomeScreen[]`.
-- Added [`$modifyWelcomeScreen[]`](./bdscript/modifyWelcomeScreen.md).
-- Added `$onboarding[]`.
-- Added [`$modifyOnboarding[]`](./bdscript/modifyOnboarding.md).
-- Added `$serverWidget[]`.
-- Added `$integrations[]`.
-- Added [`$deleteIntegration[]`](./bdscript/deleteIntegration.md).
+### December {#month-2022-12}
+<section class="changelog-month" data-date="2022-12" data-year="2022">
+<section class="changelog-topic-group" data-search="bdscript functions"><h4>BDScript functions</h4><div class="changelog-function-group" data-type="Fix" data-search="bdscript functions fix $stop causing undefined behaviour"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><p class="changelog-function-context">causing undefined behaviour</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$stop bdscript functions causing undefined behaviour fixed $stop causing undefined behaviour" href="./bdscript/stop.html"><code>$stop</code></a></div></div><div class="changelog-function-group" data-type="New" data-search="bdscript functions new $getbanreason[] "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$getbanreason[] bdscript functions added $getbanreason[]" href="./bdscript/getBanReason.html"><code>$getBanReason[]</code></a></div></div></section><ul class="changelog-entry-list"><li class="changelog-entry" data-type="Limits" data-search="product updates limit on input numbers to 2&lt;sup&gt;128&lt;/sup&gt; on the basic math functions added limit on input numbers to 2 128 on the basic math functions"><span class="changelog-type-tag changelog-type-limits" data-type="Limits">Limits</span><span class="changelog-entry-copy">limit on input numbers to 2<sup>128</sup> on the basic math functions</span></li><li class="changelog-entry" data-type="Fix" data-search="product updates bdscript 2 having problems with handling unicode characters fixed bdscript 2 having problems with handling unicode characters"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">BDScript 2 having problems with handling unicode characters</span></li><li class="changelog-entry" data-type="Fix" data-search="product updates caching issues for the text splitting functions fixed caching issues for the text splitting functions"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">caching issues for the text splitting functions</span></li><li class="changelog-entry" data-type="Fix" data-search="custom images issues with custom images fixed issues with custom images"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">issues with custom images</span></li></ul>
+</section>
 
+<details class="changelog-year-archive" id="archive-2022">
+<summary>Earlier in 2022<span>11 months</span></summary>
+
+### November {#month-2022-11}
+<section class="changelog-month" data-date="2022-11" data-year="2022">
+<section class="changelog-topic-group" data-search="bdscript functions"><h4>BDScript functions</h4><div class="changelog-function-group" data-type="Removed" data-search="bdscript functions removed $userjoineddiscord[] in favor of $creationdate[] in favor of"><span class="changelog-type-tag changelog-type-removed" data-type="Removed">Removed</span><p class="changelog-function-context">in favor of</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$userjoineddiscord[] bdscript functions in favor of deprecated $userjoineddiscord[] in favor of $creationdate[]" href="./bdscript/userJoinedDiscord.html"><code>$userJoinedDiscord[]</code></a><a class="changelog-function-chip" data-search="$creationdate[] bdscript functions in favor of deprecated $userjoineddiscord[] in favor of $creationdate[]" href="./bdscript/creationDate.html"><code>$creationDate[]</code></a></div></div><div class="changelog-function-group" data-type="New" data-search="bdscript functions new $creationdate[] format argument to $editsplittext[]  $serveremojis[]  $setchannelvar[]  $getchannelvar[]  $resetchannelvar[]  $variablescount[] channel option to"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><p class="changelog-function-context">Format argument to; channel option to</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$creationdate[] bdscript functions format argument to added format argument to $creationdate[]" href="./bdscript/creationDate.html"><code>$creationDate[]</code></a><a class="changelog-function-chip" data-search="$editsplittext[] bdscript functions added $editsplittext[]" href="./bdscript/editSplitText.html"><code>$editSplitText[]</code></a><a class="changelog-function-chip" data-search="$serveremojis[] bdscript functions added $serveremojis[]" href="./bdscript/serverEmojis.html"><code>$serverEmojis[]</code></a><a class="changelog-function-chip" data-search="$setchannelvar[] bdscript functions added $setchannelvar[]" href="./bdscript/setChannelVar.html"><code>$setChannelVar[]</code></a><a class="changelog-function-chip" data-search="$getchannelvar[] bdscript functions added $getchannelvar[]" href="./bdscript/getChannelVar.html"><code>$getChannelVar[]</code></a><a class="changelog-function-chip" data-search="$resetchannelvar[] bdscript functions added $resetchannelvar[]" href="./bdscript/resetChannelVar.html"><code>$resetChannelVar[]</code></a><a class="changelog-function-chip" data-search="$variablescount[] bdscript functions channel option to added channel option to $variablescount[]" href="./bdscript/variablesCount.html"><code>$variablesCount[]</code></a></div></div></section><ul class="changelog-entry-list"><li class="changelog-entry" data-type="Fix" data-search="product updates bdscript 2&#39;s escaping not working in some cases fixed bdscript 2&#39;s escaping not working in some cases"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">BDScript 2&#39;s escaping not working in some cases</span></li></ul>
+</section>
+
+### October {#month-2022-10}
+<section class="changelog-month" data-date="2022-10" data-year="2022">
+<section class="changelog-topic-group" data-search="bdscript functions"><h4>BDScript functions</h4><div class="changelog-function-group" data-type="New" data-search="bdscript functions new $publishmessage[]  $channelposition  $categoryid[]  $varexists[]  $boostcount  $categorycount  $istimedout[]  $createchannel[] stage forum channel types to $channeltype[] stage, announcement, forum channel types to $getcustomstatus[]  $httpstatus  $httpgetheader[]  $botownerid  $repliedmessageid  $parentid "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><p class="changelog-function-context">stage forum channel types to; stage, announcement, forum channel types to</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$publishmessage[] bdscript functions added $publishmessage[]" href="./bdscript/publishMessage.html"><code>$publishMessage[]</code></a><a class="changelog-function-chip" data-search="$channelposition bdscript functions added $channelposition[]" href="./bdscript/channelPosition.html"><code>$channelPosition</code></a><a class="changelog-function-chip" data-search="$categoryid[] bdscript functions added $categoryid" href="./bdscript/categoryID.html"><code>$categoryID[]</code></a><a class="changelog-function-chip" data-search="$varexists[] bdscript functions added $varexists[]" href="./bdscript/varExists.html"><code>$varExists[]</code></a><a class="changelog-function-chip" data-search="$boostcount bdscript functions added $boostcount" href="./bdscript/boostCount.html"><code>$boostCount</code></a><a class="changelog-function-chip" data-search="$categorycount bdscript functions added $categorycount" href="./bdscript/categoryCount.html"><code>$categoryCount</code></a><a class="changelog-function-chip" data-search="$istimedout[] bdscript functions added $istimedout[]" href="./bdscript/isTimedOut.html"><code>$isTimedOut[]</code></a><a class="changelog-function-chip" data-search="$createchannel[] bdscript functions stage forum channel types to added stage and forum channel types to $createchannel[]" href="./bdscript/createChannel.html"><code>$createChannel[]</code></a><a class="changelog-function-chip" data-search="$channeltype[] bdscript functions stage, announcement, forum channel types to added stage, announcement, and forum channel types to $channeltype[]" href="./bdscript/channelType.html"><code>$channelType[]</code></a><a class="changelog-function-chip" data-search="$getcustomstatus[] bdscript functions added $getcustomstatus[]" href="./bdscript/getCustomStatus.html"><code>$getCustomStatus[]</code></a><a class="changelog-function-chip" data-search="$httpstatus bdscript functions added $httpstatus" href="./bdscript/httpStatus.html"><code>$httpStatus</code></a><a class="changelog-function-chip" data-search="$httpgetheader[] bdscript functions added $httpgetheader[]" href="./bdscript/httpGetHeader.html"><code>$httpGetHeader[]</code></a><a class="changelog-function-chip" data-search="$botownerid bdscript functions added $botownerid" href="./bdscript/botOwnerID.html"><code>$botOwnerID</code></a><a class="changelog-function-chip" data-search="$repliedmessageid bdscript functions added $repliedmessageid" href="./bdscript/repliedMessageID.html"><code>$repliedMessageID</code></a><a class="changelog-function-chip" data-search="$parentid bdscript functions added $parentid" href="./bdscript/parentID.html"><code>$parentID</code></a></div></div><div class="changelog-function-group" data-type="Improved" data-search="bdscript functions improved $usechannel[] made work with message components $enabledecimals[] now works with $calculate[] now works with"><span class="changelog-type-tag changelog-type-improved" data-type="Improved">Improved</span><p class="changelog-function-context">Made work with message components; now works with</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$usechannel[] bdscript functions made work with message components made $usechannel[] work with message components" href="./bdscript/useChannel.html"><code>$useChannel[]</code></a><a class="changelog-function-chip" data-search="$enabledecimals[] bdscript functions now works with $enabledecimals[] now works with $calculate[]" href="./bdscript/enableDecimals.html"><code>$enableDecimals[]</code></a><a class="changelog-function-chip" data-search="$calculate[] bdscript functions now works with $enabledecimals[] now works with $calculate[]" href="./bdscript/calculate.html"><code>$calculate[]</code></a></div></div></section><ul class="changelog-entry-list"><li class="changelog-entry" data-type="Fix" data-search="product updates the guild list fetching issue fixed the guild list fetching issue"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">the guild list fetching issue</span></li></ul>
+</section>
+
+### September {#month-2022-09}
+<section class="changelog-month" data-date="2022-09" data-year="2022">
+<section class="changelog-topic-group" data-search="bdscript functions"><h4>BDScript functions</h4><div class="changelog-function-group" data-type="New" data-search="bdscript functions new $awaitfunc[] channelid field to $trimcontent  $slashid  $variablescount[] globaluser option to"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><p class="changelog-function-context">channelID field to; globaluser option to</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$awaitfunc[] bdscript functions channelid field to added channelid field to $awaitfunc[]" href="./bdscript/awaitFunc.html"><code>$awaitFunc[]</code></a><a class="changelog-function-chip" data-search="$trimcontent bdscript functions added $trimcontent" href="./bdscript/trimContent.html"><code>$trimContent</code></a><a class="changelog-function-chip" data-search="$slashid bdscript functions added $slashid" href="./bdscript/slashID.html"><code>$slashID</code></a><a class="changelog-function-chip" data-search="$variablescount[] bdscript functions globaluser option to added globaluser option to $variablescount[]" href="./bdscript/variablesCount.html"><code>$variablesCount[]</code></a></div></div><div class="changelog-function-group" data-type="Fix" data-search="bdscript functions fix $checkuserperms[] ignoring channel permissions $addreactions[] not working on slash commands $newticket[] ticket number argument not working in $httpaddheader[] "><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><p class="changelog-function-context">ignoring channel permissions; not working on slash commands; Ticket number argument not working in</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$checkuserperms[] bdscript functions ignoring channel permissions fixed $checkuserperms[] ignoring channel permissions" href="./bdscript/checkUserPerms.html"><code>$checkUserPerms[]</code></a><a class="changelog-function-chip" data-search="$addreactions[] bdscript functions not working on slash commands fixed $addreactions[] not working on slash commands" href="./bdscript/addReactions.html"><code>$addReactions[]</code></a><a class="changelog-function-chip" data-search="$newticket[] bdscript functions ticket number argument not working in fixed ticket number argument not working in $newticket[]" href="./bdscript/newTicket.html"><code>$newTicket[]</code></a><a class="changelog-function-chip" data-search="$httpaddheader[] bdscript functions fixed $httpaddheader[]" href="./bdscript/httpAddHeader.html"><code>$httpAddHeader[]</code></a></div></div></section><ul class="changelog-entry-list"><li class="changelog-entry" data-type="Fix" data-search="product updates fetching guilds not always working in the app fixed fetching guilds not always working in the app"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">fetching guilds not always working in the app</span></li><li class="changelog-entry" data-type="Fix" data-search="product updates slash command reordering fixed slash command reordering"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">slash command reordering</span></li><li class="changelog-entry" data-type="New" data-search="product updates intent autodetection added intent autodetection"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><span class="changelog-entry-copy">intent autodetection</span></li><li class="changelog-entry" data-type="New" data-search="product updates support for big numbers in the math functions added support for big numbers in the math functions"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><span class="changelog-entry-copy">support for big numbers in the math functions</span></li><li class="changelog-entry" data-type="New" data-search="product updates new text tutorial added new text tutorial"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><span class="changelog-entry-copy">new text tutorial</span></li><li class="changelog-entry" data-type="Fix" data-search="product updates some callbacks not being detected as callbacks fixed some callbacks not being detected as callbacks"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">some callbacks not being detected as callbacks</span></li><li class="changelog-entry" data-type="Fix" data-search="product updates attachments not working in slash commands fixed attachments not working in slash commands"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">attachments not working in slash commands</span></li></ul>
+</section>
+
+### August {#month-2022-08}
+<section class="changelog-month" data-date="2022-08" data-year="2022">
+<section class="changelog-topic-group" data-search="bdscript functions"><h4>BDScript functions</h4><div class="changelog-function-group" data-type="New" data-search="bdscript functions new $scriptlanguage  $hypesquad[]  $dmchannelid[]  $userserveravatar[] "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$scriptlanguage bdscript functions added $scriptlanguage" href="./bdscript/scriptLanguage.html"><code>$scriptLanguage</code></a><a class="changelog-function-chip" data-search="$hypesquad[] bdscript functions added $hypesquad[]" href="./bdscript/hypesquad.html"><code>$hypesquad[]</code></a><a class="changelog-function-chip" data-search="$dmchannelid[] bdscript functions added $dmchannelid[]" href="./bdscript/dmChannelID.html"><code>$dmChannelID[]</code></a><a class="changelog-function-chip" data-search="$userserveravatar[] bdscript functions added $userserveravatar[]" href="./bdscript/userServerAvatar.html"><code>$userServerAvatar[]</code></a></div></div><div class="changelog-function-group" data-type="Fix" data-search="bdscript functions fix $stop breaking $if[] breaking $registerguildcommands removing previously registered commands $reply not working in dms $addtextinput[] not verifying max length $url[] returning an error when no input was provided $croptext[] not supporting unicode"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><p class="changelog-function-context">breaking; removing previously registered commands; not working in DMs; not verifying max length; returning an error when no input was provided; not supporting unicode</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$stop bdscript functions breaking fixed $stop breaking $if[]" href="./bdscript/stop.html"><code>$stop</code></a><a class="changelog-function-chip" data-search="$if[] bdscript functions breaking fixed $stop breaking $if[]" href="./bdscript/if.html"><code>$if[]</code></a><a class="changelog-function-chip" data-search="$registerguildcommands bdscript functions removing previously registered commands fixed $registerguildcommands[] removing previously registered commands" href="./bdscript/registerGuildCommands.html"><code>$registerGuildCommands</code></a><a class="changelog-function-chip" data-search="$reply bdscript functions not working in dms fixed $reply not working in dms" href="./bdscript/reply.html"><code>$reply</code></a><a class="changelog-function-chip" data-search="$addtextinput[] bdscript functions not verifying max length fixed $addtextinput[] not verifying max length" href="./bdscript/addTextInput.html"><code>$addTextInput[]</code></a><a class="changelog-function-chip" data-search="$url[] bdscript functions returning an error when no input was provided fixed $url[] returning an error when no input was provided" href="./bdscript/url.html"><code>$url[]</code></a><a class="changelog-function-chip" data-search="$croptext[] bdscript functions not supporting unicode fixed $croptext[] not supporting unicode" href="./bdscript/cropText.html"><code>$cropText[]</code></a></div></div><div class="changelog-function-group" data-type="Improved" data-search="bdscript functions improved $gettimestamp made it possible to return milliseconds nanoseconds in"><span class="changelog-type-tag changelog-type-improved" data-type="Improved">Improved</span><p class="changelog-function-context">Made it possible to return milliseconds nanoseconds in</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$gettimestamp bdscript functions made it possible to return milliseconds nanoseconds in made it possible to return milliseconds and nanoseconds in $gettimestamp[]" href="./bdscript/getTimestamp.html"><code>$getTimestamp</code></a></div></div></section><section class="changelog-topic-group" data-search="custom images"><h4>Custom images</h4><div class="changelog-function-group" data-type="Improved" data-search="custom images improved $customimage[] renamed argument to custom image tag"><span class="changelog-type-tag changelog-type-improved" data-type="Improved">Improved</span><p class="changelog-function-context">Renamed argument to Custom image tag</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$customimage[] custom images renamed argument to custom image tag renamed $customimage[] argument to custom image tag" href="./premium/customImage.html"><code>$customImage[]</code></a></div></div></section><ul class="changelog-entry-list"><li class="changelog-entry" data-type="Fix" data-search="product updates the app&#39;s max choices limit fixed the app&#39;s max choices limit"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">the app&#39;s max choices limit</span></li><li class="changelog-entry" data-type="Removed" data-search="product updates not putting required slash command options on top no longer breaks the commands not putting required slash command options on top no longer breaks the commands"><span class="changelog-type-tag changelog-type-removed" data-type="Removed">Removed</span><span class="changelog-entry-copy">Not putting required slash command options on top no longer breaks the commands</span></li></ul>
+</section>
+
+### July {#month-2022-07}
+<section class="changelog-month" data-date="2022-07" data-year="2022">
+<section class="changelog-topic-group" data-search="bdscript functions"><h4>BDScript functions</h4><div class="changelog-function-group" data-type="Fix" data-search="bdscript functions fix $executiontime not working inside embed fields $editchannelperms[]  $sort[] not working with -1 as return amount"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><p class="changelog-function-context">not working inside embed fields; not working with -1 as return amount</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$executiontime bdscript functions not working inside embed fields fixed $executiontime not working inside embed fields" href="./bdscript/executionTime.html"><code>$executionTime</code></a><a class="changelog-function-chip" data-search="$editchannelperms[] bdscript functions fixed $editchannelperms[]" href="./bdscript/editChannelPerms.html"><code>$editChannelPerms[]</code></a><a class="changelog-function-chip" data-search="$sort[] bdscript functions not working with -1 as return amount fixed $sort not working with -1 as return amount" href="./bdscript/sort.html"><code>$sort[]</code></a></div></div><div class="changelog-function-group" data-type="New" data-search="bdscript functions new $sendnotification[] for premium bots"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><p class="changelog-function-context">for premium bots</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$sendnotification[] bdscript functions for premium bots added $sendnotification[] for premium bots" href="./premium/sendNotification.html"><code>$sendNotification[]</code></a></div></div></section><ul class="changelog-entry-list"><li class="changelog-entry" data-type="New" data-search="product updates hex to the color picker added hex to the color picker"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><span class="changelog-entry-copy">hex to the color picker</span></li><li class="changelog-entry" data-type="App" data-search="product updates app now sends notification when bot hosting is expired app now sends notification when bot hosting is expired"><span class="changelog-type-tag changelog-type-app" data-type="App">App</span><span class="changelog-entry-copy">App now sends notification when bot hosting is expired</span></li><li class="changelog-entry" data-type="Improved" data-search="modals and selects made it possible to use only one option in a select menu made it possible to use only one option in a select menu"><span class="changelog-type-tag changelog-type-improved" data-type="Improved">Improved</span><span class="changelog-entry-copy">Made it possible to use only one option in a select menu</span></li><li class="changelog-entry" data-type="Fix" data-search="product updates verification of slash command names fixed verification of slash command names"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">verification of slash command names</span></li></ul>
+</section>
+
+### June {#month-2022-06}
+<section class="changelog-month" data-date="2022-06" data-year="2022">
+<section class="changelog-topic-group" data-search="callbacks"><h4>Callbacks</h4><div class="changelog-function-group" data-type="Fix" data-search="callbacks fix $onlybotchannelperms[] "><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$onlybotchannelperms[] callbacks fixed $onlybotchannelperms[]" href="./bdscript/onlyBotChannelPerms.html"><code>$onlyBotChannelPerms[]</code></a></div></div></section><section class="changelog-topic-group" data-search="bdscript functions"><h4>BDScript functions</h4><div class="changelog-function-group" data-type="Fix" data-search="bdscript functions fix $addselectmenuoption[] description verification in $editselectmenuoption[] description verification in $messageid updating components which are refering to"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><p class="changelog-function-context">description verification in; updating components which are refering to</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$addselectmenuoption[] bdscript functions description verification in fixed description verification in $addselectmenuoption[] and $editselectmenuoption[]" href="./bdscript/addSelectMenuOption.html"><code>$addSelectMenuOption[]</code></a><a class="changelog-function-chip" data-search="$editselectmenuoption[] bdscript functions description verification in fixed description verification in $addselectmenuoption[] and $editselectmenuoption[]" href="./bdscript/editSelectMenuOption.html"><code>$editSelectMenuOption[]</code></a><a class="changelog-function-chip" data-search="$messageid bdscript functions updating components which are refering to fixed updating components which are refering to $messageid" href="./bdscript/messageID.html"><code>$messageID</code></a></div></div></section><ul class="changelog-entry-list"><li class="changelog-entry" data-type="Improved" data-search="modals and selects limits of select menu options updated limits of select menu options"><span class="changelog-type-tag changelog-type-improved" data-type="Improved">Improved</span><span class="changelog-entry-copy">limits of select menu options</span></li></ul>
+</section>
+
+### May {#month-2022-05}
+<section class="changelog-month" data-date="2022-05" data-year="2022">
+<section class="changelog-topic-group" data-search="bdscript functions"><h4>BDScript functions</h4><div class="changelog-function-group" data-type="Improved" data-search="bdscript functions improved $channelsendmessage[] allowedmentions field is now used in $sendembedmessage[] allowedmentions field is now used in $sendmessage[] allowedmentions field is now used in"><span class="changelog-type-tag changelog-type-improved" data-type="Improved">Improved</span><p class="changelog-function-context">AllowedMentions field is now used in</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$channelsendmessage[] bdscript functions allowedmentions field is now used in allowedmentions field is now used in $channelsendmessage[], $sendembedmessage[] and $sendmessage[]" href="./bdscript/channelSendMessage.html"><code>$channelSendMessage[]</code></a><a class="changelog-function-chip" data-search="$sendembedmessage[] bdscript functions allowedmentions field is now used in allowedmentions field is now used in $channelsendmessage[], $sendembedmessage[] and $sendmessage[]" href="./bdscript/sendEmbedMessage.html"><code>$sendEmbedMessage[]</code></a><a class="changelog-function-chip" data-search="$sendmessage[] bdscript functions allowedmentions field is now used in allowedmentions field is now used in $channelsendmessage[], $sendembedmessage[] and $sendmessage[]" href="./bdscript/sendMessage.html"><code>$sendMessage[]</code></a></div></div><div class="changelog-function-group" data-type="Fix" data-search="bdscript functions fix $getuservar[] userid being ignored when guildid is passed to"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><p class="changelog-function-context">userID being ignored when guildID is passed to</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$getuservar[] bdscript functions userid being ignored when guildid is passed to fixed userid being ignored when guildid is passed to $getuservar[]" href="./bdscript/getUserVar.html"><code>$getUserVar[]</code></a></div></div></section><ul class="changelog-entry-list"><li class="changelog-entry" data-type="Fix" data-search="product updates token issues fixed token issues"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">token issues</span></li><li class="changelog-entry" data-type="Fix" data-search="product updates disappearing slash command options fixed disappearing slash command options"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">disappearing slash command options</span></li><li class="changelog-entry" data-type="Fix" data-search="product updates black screen after bot creation fixed black screen after bot creation"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">black screen after bot creation</span></li><li class="changelog-entry" data-type="Fix" data-search="product updates in-app tutorial fixed in-app tutorial"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">in-app tutorial</span></li><li class="changelog-entry" data-type="Fix" data-search="product updates escaping response in interactions fixed escaping response in interactions"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">escaping response in interactions</span></li><li class="changelog-entry" data-type="Fix" data-search="product updates cooldown error messages fixed cooldown error messages"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">cooldown error messages</span></li><li class="changelog-entry" data-type="Fix" data-search="product updates empty values in variables not getting saved fixed empty values in variables not getting saved"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">empty values in variables not getting saved</span></li></ul>
+</section>
+
+### April {#month-2022-04}
+<section class="changelog-month" data-date="2022-04" data-year="2022">
+<section class="changelog-topic-group" data-search="bdscript functions"><h4>BDScript functions</h4><div class="changelog-function-group" data-type="New" data-search="bdscript functions new $newticket[] &quot;return id of the ticket message&quot; argument to"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><p class="changelog-function-context">&quot;return ID of the ticket message&quot; argument to</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$newticket[] bdscript functions &quot;return id of the ticket message&quot; argument to added &quot;return id of the ticket message&quot; argument to $newticket[]" href="./bdscript/newTicket.html"><code>$newTicket[]</code></a></div></div></section><ul class="changelog-entry-list"><li class="changelog-entry" data-type="Fix" data-search="product updates disappearing slash commands from the app&#39;s state fixed disappearing slash commands from the app&#39;s state"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">disappearing slash commands from the app&#39;s state</span></li></ul>
+</section>
+
+### March {#month-2022-03}
+<section class="changelog-month" data-date="2022-03" data-year="2022">
+<section class="changelog-topic-group" data-search="bdscript functions"><h4>BDScript functions</h4><div class="changelog-function-group" data-type="New" data-search="bdscript functions new $totitlecase[]  $registerguildcommands  $unregisterguildcommands "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$totitlecase[] bdscript functions added $totitlecase[]" href="./bdscript/toTitleCase.html"><code>$toTitleCase[]</code></a><a class="changelog-function-chip" data-search="$registerguildcommands bdscript functions added $registerguildcommands[]" href="./bdscript/registerGuildCommands.html"><code>$registerGuildCommands</code></a><a class="changelog-function-chip" data-search="$unregisterguildcommands bdscript functions added $unregisterguildcommands[]" href="./bdscript/unregisterGuildCommands.html"><code>$unregisterGuildCommands</code></a></div></div><div class="changelog-function-group" data-type="Fix" data-search="bdscript functions fix $suppresserrors getting ignored by components errors $embedsuppresserrors[] getting ignored by components errors"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><p class="changelog-function-context">getting ignored by components errors</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$suppresserrors bdscript functions getting ignored by components errors fixed $suppresserrors[] and $embedsuppresserrors[] getting ignored by components errors" href="./bdscript/suppressErrors.html"><code>$suppressErrors</code></a><a class="changelog-function-chip" data-search="$embedsuppresserrors[] bdscript functions getting ignored by components errors fixed $suppresserrors[] and $embedsuppresserrors[] getting ignored by components errors" href="./bdscript/embedSuppressErrors.html"><code>$embedSuppressErrors[]</code></a></div></div></section><ul class="changelog-entry-list"><li class="changelog-entry" data-type="Fix" data-search="product updates invite permission calculator fixed invite permission calculator"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">invite permission calculator</span></li><li class="changelog-entry" data-type="Fix" data-search="product updates updating some components fixed updating some components"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">updating some components</span></li><li class="changelog-entry" data-type="New" data-search="product updates /callback_list, /callback_tag_list, /callback/:callback_tag endpoints to public bdfd api added /callback_list, /callback_tag_list, and /callback/:callback_tag endpoints to public bdfd api"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><span class="changelog-entry-copy">/callback_list, /callback_tag_list, /callback/:callback_tag endpoints to public BDFD API</span></li></ul>
+</section>
+
+### February {#month-2022-02}
+<section class="changelog-month" data-date="2022-02" data-year="2022">
+<section class="changelog-topic-group" data-search="json"><h4>JSON</h4><div class="changelog-function-group" data-type="Improved" data-search="json improved $httpresult[] can return json now"><span class="changelog-type-tag changelog-type-improved" data-type="Improved">Improved</span><p class="changelog-function-context">can return JSON now</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$httpresult[] json can return json now $httpresult[] can return json now" href="./bdscript/httpResult.html"><code>$httpResult[]</code></a></div></div></section><section class="changelog-topic-group" data-search="bdscript functions"><h4>BDScript functions</h4><div class="changelog-function-group" data-type="Fix" data-search="bdscript functions fix $httpresult[] not working with multiple requests $modifychannelperms[] ignoring last permission"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><p class="changelog-function-context">not working with multiple requests; ignoring last permission</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$httpresult[] bdscript functions not working with multiple requests fixed $httpresult[] not working with multiple requests" href="./bdscript/httpResult.html"><code>$httpResult[]</code></a><a class="changelog-function-chip" data-search="$modifychannelperms[] bdscript functions ignoring last permission fixed $modifychannelperms[] ignoring last permission" href="./bdscript/modifyChannelPerms.html"><code>$modifyChannelPerms[]</code></a></div></div><div class="changelog-function-group" data-type="Removed" data-search="bdscript functions removed $ban user permission check for $banid user permission check for $unban user permission check for $unbanid user permission check for $channelidfromname[] use instead $channelid use instead"><span class="changelog-type-tag changelog-type-removed" data-type="Removed">Removed</span><p class="changelog-function-context">user permission check for; use instead</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$ban bdscript functions user permission check for removed user permission check for $ban[], $banid[], $unban[] and $unbanid[]" href="./bdscript/ban.html"><code>$ban</code></a><a class="changelog-function-chip" data-search="$banid bdscript functions user permission check for removed user permission check for $ban[], $banid[], $unban[] and $unbanid[]" href="./bdscript/banID.html"><code>$banID</code></a><a class="changelog-function-chip" data-search="$unban bdscript functions user permission check for removed user permission check for $ban[], $banid[], $unban[] and $unbanid[]" href="./bdscript/unban.html"><code>$unban</code></a><a class="changelog-function-chip" data-search="$unbanid bdscript functions user permission check for removed user permission check for $ban[], $banid[], $unban[] and $unbanid[]" href="./bdscript/unbanID.html"><code>$unbanID</code></a><a class="changelog-function-chip" data-search="$channelidfromname[] bdscript functions use instead deprecated $channelidfromname[], use $channelid[] instead" href="./bdscript/channelIDFromName.html"><code>$channelIDFromName[]</code></a><a class="changelog-function-chip" data-search="$channelid bdscript functions use instead deprecated $channelidfromname[], use $channelid[] instead" href="./bdscript/channelID.html"><code>$channelID</code></a></div></div><div class="changelog-function-group" data-type="New" data-search="bdscript functions new $addtextinput[]  $input[]  $autocompleteoptionname  $autocompleteoptionvalue  $appendoptionsuggestion[] "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$addtextinput[] bdscript functions added $addtextinput[]" href="./bdscript/addTextInput.html"><code>$addTextInput[]</code></a><a class="changelog-function-chip" data-search="$input[] bdscript functions added $input[]" href="./bdscript/input.html"><code>$input[]</code></a><a class="changelog-function-chip" data-search="$autocompleteoptionname bdscript functions added $autocompleteoptionname" href="./bdscript/autoCompleteOptionName.html"><code>$autoCompleteOptionName</code></a><a class="changelog-function-chip" data-search="$autocompleteoptionvalue bdscript functions added $autocompleteoptionvalue" href="./bdscript/autoCompleteOptionValue.html"><code>$autoCompleteOptionValue</code></a><a class="changelog-function-chip" data-search="$appendoptionsuggestion[] bdscript functions added $appendoptionsuggestion[]" href="./bdscript/appendOptionSuggestion.html"><code>$appendOptionSuggestion[]</code></a></div></div></section><section class="changelog-topic-group" data-search="modals and selects"><h4>Modals and selects</h4><div class="changelog-function-group" data-type="New" data-search="modals and selects new $newmodal[] "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$newmodal[] modals and selects added $newmodal[]" href="./bdscript/newModal.html"><code>$newModal[]</code></a></div></div></section><section class="changelog-topic-group" data-search="callbacks"><h4>Callbacks</h4><div class="changelog-function-group" data-type="New" data-search="callbacks new $onlyforcategories[]  $onautocomplete[] callback"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><p class="changelog-function-context">callback</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$onlyforcategories[] callbacks added $onlyforcategories[]" href="./bdscript/onlyForCategories.html"><code>$onlyForCategories[]</code></a><a class="changelog-function-chip" data-search="$onautocomplete[] callbacks callback added $onautocomplete[] callback" href="./callbacks/onAutoComplete.html"><code>$onAutoComplete[]</code></a></div></div></section><ul class="changelog-entry-list"><li class="changelog-entry" data-type="Removed" data-search="product updates saving a command in the webapp no longer restarts the bots saving a command in the webapp no longer restarts the bots"><span class="changelog-type-tag changelog-type-removed" data-type="Removed">Removed</span><span class="changelog-entry-copy">Saving a command in the webapp no longer restarts the bots</span></li><li class="changelog-entry" data-type="Improved" data-search="product updates optimized slash commands resynchronization optimized slash commands resynchronization"><span class="changelog-type-tag changelog-type-improved" data-type="Improved">Improved</span><span class="changelog-entry-copy">Optimized slash commands resynchronization</span></li><li class="changelog-entry" data-type="Fix" data-search="custom images custom images not working after saving a command fixed custom images not working after saving a command"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">custom images not working after saving a command</span></li><li class="changelog-entry" data-type="Improved" data-search="product updates made it possible to escape \ by using \\ made it possible to escape \ by using \\"><span class="changelog-type-tag changelog-type-improved" data-type="Improved">Improved</span><span class="changelog-entry-copy">Made it possible to escape \ by using \\</span></li></ul>
+</section>
+
+### January {#month-2022-01}
+<section class="changelog-month" data-date="2022-01" data-year="2022">
+<section class="changelog-topic-group" data-search="bdscript functions"><h4>BDScript functions</h4><div class="changelog-function-group" data-type="New" data-search="bdscript functions new $unescape[]  $modifychannelperms[] a neutral permission (/&lt;perm&gt;) to $serverdescription "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><p class="changelog-function-context">a neutral permission (/&lt;perm&gt;) to</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$unescape[] bdscript functions added $unescape[]" href="./bdscript/unescape.html"><code>$unescape[]</code></a><a class="changelog-function-chip" data-search="$modifychannelperms[] bdscript functions a neutral permission (/&lt;perm&gt;) to added a neutral permission (/ ) to $modifychannelperms[]" href="./bdscript/modifyChannelPerms.html"><code>$modifyChannelPerms[]</code></a><a class="changelog-function-chip" data-search="$serverdescription bdscript functions added $serverdescription[]" href="./bdscript/serverDescription.html"><code>$serverDescription</code></a></div></div><div class="changelog-function-group" data-type="Removed" data-search="bdscript functions removed $editchannelperms[] (replacement for the deprecated ) $modifychannelperms[] (replacement for the deprecated ) $rolegrant[] (replacement for the deprecated ) $giverole[] (replacement for the deprecated ) $takerole[] (replacement for the deprecated )"><span class="changelog-type-tag changelog-type-removed" data-type="Removed">Removed</span><p class="changelog-function-context">(replacement for the deprecated )</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$editchannelperms[] bdscript functions (replacement for the deprecated ) added $editchannelperms[] (replacement for the deprecated $modifychannelperms[])" href="./bdscript/editChannelPerms.html"><code>$editChannelPerms[]</code></a><a class="changelog-function-chip" data-search="$modifychannelperms[] bdscript functions (replacement for the deprecated ) added $editchannelperms[] (replacement for the deprecated $modifychannelperms[])" href="./bdscript/modifyChannelPerms.html"><code>$modifyChannelPerms[]</code></a><a class="changelog-function-chip" data-search="$rolegrant[] bdscript functions (replacement for the deprecated ) added $rolegrant[] (replacement for the deprecated $giverole[] and $takerole[])" href="./bdscript/roleGrant.html"><code>$roleGrant[]</code></a><a class="changelog-function-chip" data-search="$giverole[] bdscript functions (replacement for the deprecated ) added $rolegrant[] (replacement for the deprecated $giverole[] and $takerole[])" href="./bdscript/giveRole.html"><code>$giveRole[]</code></a><a class="changelog-function-chip" data-search="$takerole[] bdscript functions (replacement for the deprecated ) added $rolegrant[] (replacement for the deprecated $giverole[] and $takerole[])" href="./bdscript/takeRole.html"><code>$takeRole[]</code></a></div></div><div class="changelog-function-group" data-type="Fix" data-search="bdscript functions fix $async[] component functions inside scope $userperms[] "><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><p class="changelog-function-context">component functions inside scope</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$async[] bdscript functions component functions inside scope fixed component functions inside $async[] scope" href="./bdscript/async.html"><code>$async[]</code></a><a class="changelog-function-chip" data-search="$userperms[] bdscript functions fixed $userperms[]" href="./bdscript/userPerms.html"><code>$userPerms[]</code></a></div></div></section><ul class="changelog-entry-list"><li class="changelog-entry" data-type="New" data-search="product updates stop bot button in the app added stop bot button in the app"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><span class="changelog-entry-copy">stop bot button in the app</span></li><li class="changelog-entry" data-type="New" data-search="product updates restart bot button in the app added restart bot button in the app"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><span class="changelog-entry-copy">restart bot button in the app</span></li><li class="changelog-entry" data-type="Limits" data-search="product updates increased the limit of http functions in one command to 5 increased the limit of http functions in one command to 5"><span class="changelog-type-tag changelog-type-limits" data-type="Limits">Limits</span><span class="changelog-entry-copy">Increased the limit of http functions in one command to 5</span></li><li class="changelog-entry" data-type="Fix" data-search="product updates some bugs regarding math commands fixed some bugs regarding math commands"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">some bugs regarding math commands</span></li><li class="changelog-entry" data-type="New" data-search="product updates public bdfd api added public bdfd api"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><span class="changelog-entry-copy">public BDFD API</span></li></ul>
+</section>
 </details>
 
-<details class="changelog-disclosure"><summary><span class="changelog-title">Members and roles</span><span class="changelog-count">9</span></summary>
+## 2021 {#year-2021}
 
-- Added `$memberData[]`.
-- Added `$userData[]`.
-- Added `$searchMembers[]`.
-- Added [`$bulkBan[]`](./bdscript/bulkBan.md).
-- Added [`$setMemberFlags[]`](./bdscript/setMemberFlags.md).
-- Added [`$roleData[]`](./bdscript/roleData.md).
-- Added [`$setRolePosition[]`](./bdscript/setRolePosition.md).
-- Added [`$roleIcon[]`](./bdscript/roleIcon.md).
-- Added [`$roleGradient[]`](./bdscript/roleGradient.md).
+### December {#month-2021-12}
+<section class="changelog-month" data-date="2021-12" data-year="2021">
+<section class="changelog-topic-group" data-search="bdscript functions"><h4>BDScript functions</h4><div class="changelog-function-group" data-type="Fix" data-search="bdscript functions fix $nomentionmessage in bdscript 2 $servernames "><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><p class="changelog-function-context">in BDScript 2</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$nomentionmessage bdscript functions in bdscript 2 fixed $nomentionmessage[] in bdscript 2" href="./bdscript/noMentionMessage.html"><code>$noMentionMessage</code></a><a class="changelog-function-chip" data-search="$servernames bdscript functions fixed $servernames" href="./bdscript/serverNames.html"><code>$serverNames</code></a></div></div><div class="changelog-function-group" data-type="New" data-search="bdscript functions new $timeout[]  $untimeout[]  $getuservar[] guildid argument to $setuservar[] guildid argument to $shardid  $defer  $calculate[] % *(modulo)* to"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><p class="changelog-function-context">guildID argument to; % *(modulo)* to</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$timeout[] bdscript functions added $timeout[] and $untimeout[]" href="./bdscript/timeout.html"><code>$timeout[]</code></a><a class="changelog-function-chip" data-search="$untimeout[] bdscript functions added $timeout[] and $untimeout[]" href="./bdscript/untimeout.html"><code>$untimeout[]</code></a><a class="changelog-function-chip" data-search="$getuservar[] bdscript functions guildid argument to added guildid argument to $getuservar[] and $setuservar[]" href="./bdscript/getUserVar.html"><code>$getUserVar[]</code></a><a class="changelog-function-chip" data-search="$setuservar[] bdscript functions guildid argument to added guildid argument to $getuservar[] and $setuservar[]" href="./bdscript/setUserVar.html"><code>$setUserVar[]</code></a><a class="changelog-function-chip" data-search="$shardid bdscript functions added $shardid[]" href="./bdscript/shardID.html"><code>$shardID</code></a><a class="changelog-function-chip" data-search="$defer bdscript functions added $defer" href="./bdscript/defer.html"><code>$defer</code></a><a class="changelog-function-chip" data-search="$calculate[] bdscript functions % *(modulo)* to added % *(modulo)* to $calculate[]" href="./bdscript/calculate.html"><code>$calculate[]</code></a></div></div><div class="changelog-function-group" data-type="Removed" data-search="bdscript functions removed $mute[] has been marked as deprecated $unmute[] has been marked as deprecated"><span class="changelog-type-tag changelog-type-removed" data-type="Removed">Removed</span><p class="changelog-function-context">has been marked as deprecated</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$mute[] bdscript functions has been marked as deprecated $mute[] and $unmute[] has been marked as deprecated" href="./bdscript/mute.html"><code>$mute[]</code></a><a class="changelog-function-chip" data-search="$unmute[] bdscript functions has been marked as deprecated $mute[] and $unmute[] has been marked as deprecated" href="./bdscript/unmute.html"><code>$unmute[]</code></a></div></div><div class="changelog-function-group" data-type="Improved" data-search="bdscript functions improved $replacetext[] the last argument in is now optional"><span class="changelog-type-tag changelog-type-improved" data-type="Improved">Improved</span><p class="changelog-function-context">The last argument in is now optional</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$replacetext[] bdscript functions the last argument in is now optional the last argument in $replacetext[] is now optional" href="./bdscript/replaceText.html"><code>$replaceText[]</code></a></div></div></section><ul class="changelog-entry-list"><li class="changelog-entry" data-type="Removed" data-search="product updates saving a command no longer causes the bot to restart saving a command no longer causes the bot to restart"><span class="changelog-type-tag changelog-type-removed" data-type="Removed">Removed</span><span class="changelog-entry-copy">Saving a command no longer causes the bot to restart</span></li><li class="changelog-entry" data-type="Fix" data-search="product updates the issue with some bots not starting with invalid intents enabled fixed the issue with some bots not starting with invalid intents enabled"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">the issue with some bots not starting with invalid intents enabled</span></li><li class="changelog-entry" data-type="Fix" data-search="product updates the role cache fixed the role cache"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">the role cache</span></li><li class="changelog-entry" data-type="App" data-search="product updates slash command&#39;s option description is now required slash command&#39;s option description is now required"><span class="changelog-type-tag changelog-type-app" data-type="App">App</span><span class="changelog-entry-copy">Slash command&#39;s option description is now required</span></li><li class="changelog-entry" data-type="New" data-search="product updates sharding added sharding"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><span class="changelog-entry-copy">sharding</span></li><li class="changelog-entry" data-type="Improved" data-search="product updates interaction handling improved interaction handling"><span class="changelog-type-tag changelog-type-improved" data-type="Improved">Improved</span><span class="changelog-entry-copy">interaction handling</span></li><li class="changelog-entry" data-type="Fix" data-search="product updates getting invites fixed getting invites"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">getting invites</span></li><li class="changelog-entry" data-type="New" data-search="product updates debug information inside the app for translators added debug information inside the app for translators"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><span class="changelog-entry-copy">debug information inside the app for translators</span></li><li class="changelog-entry" data-type="Fix" data-search="custom images removing custom images fixed removing custom images"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">removing custom images</span></li><li class="changelog-entry" data-type="New" data-search="product updates missing permissions added missing permissions"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><span class="changelog-entry-copy">missing permissions</span></li><li class="changelog-entry" data-type="Fix" data-search="product updates unintentional server restarts fixed unintentional server restarts"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">unintentional server restarts</span></li></ul>
+</section>
 
+<details class="changelog-year-archive" id="archive-2021">
+<summary>Earlier in 2021<span>11 months</span></summary>
+
+### November {#month-2021-11}
+<section class="changelog-month" data-date="2021-11" data-year="2021">
+<section class="changelog-topic-group" data-search="bdscript functions"><h4>BDScript functions</h4><div class="changelog-function-group" data-type="New" data-search="bdscript functions new $reply  $trimspace[]  $url[]  $botcommands[]  $unpinmessage[]  $pinmessage  $randomchannelid (bdscript unstable only)"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><p class="changelog-function-context">(BDScript Unstable only)</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$reply bdscript functions added $reply[]" href="./bdscript/reply.html"><code>$reply</code></a><a class="changelog-function-chip" data-search="$trimspace[] bdscript functions added $trimspace[]" href="./bdscript/trimSpace.html"><code>$trimSpace[]</code></a><a class="changelog-function-chip" data-search="$url[] bdscript functions added $url[]" href="./bdscript/url.html"><code>$url[]</code></a><a class="changelog-function-chip" data-search="$botcommands[] bdscript functions added $botcommands[]" href="./bdscript/botCommands.html"><code>$botCommands[]</code></a><a class="changelog-function-chip" data-search="$unpinmessage[] bdscript functions added $unpinmessage[]" href="./bdscript/unpinMessage.html"><code>$unpinMessage[]</code></a><a class="changelog-function-chip" data-search="$pinmessage bdscript functions added $pinmessage[]" href="./bdscript/pinMessage.html"><code>$pinMessage</code></a><a class="changelog-function-chip" data-search="$randomchannelid bdscript functions (bdscript unstable only) added $&#39;randomchannelid (bdscript unstable only)" href="./bdscript/randomChannelID.html"><code>$randomChannelID</code></a></div></div><div class="changelog-function-group" data-type="Fix" data-search="bdscript functions fix $isuserdmenabled[] not returning false in some cases $textsplit[] removing space"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><p class="changelog-function-context">not returning false in some cases; removing space</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$isuserdmenabled[] bdscript functions not returning false in some cases fixed $isuserdmenabled[] not returning false in some cases" href="./bdscript/isUserDMEnabled.html"><code>$isUserDMEnabled[]</code></a><a class="changelog-function-chip" data-search="$textsplit[] bdscript functions removing space fixed $textsplit[] removing space" href="./bdscript/textSplit.html"><code>$textSplit[]</code></a></div></div><div class="changelog-function-group" data-type="Improved" data-search="bdscript functions improved $addreactions[] now works in slash commands $dm now can be used with $random now can use decimals"><span class="changelog-type-tag changelog-type-improved" data-type="Improved">Improved</span><p class="changelog-function-context">now works in slash commands; now can dm to more than one mention can be used multiple times; now can be used with; now can use decimals</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$addreactions[] bdscript functions now works in slash commands $addreactions[] now works in slash commands" href="./bdscript/addReactions.html"><code>$addReactions[]</code></a><a class="changelog-function-chip" data-search="$dm bdscript functions now can be used with $dm now can be used with $dm[]" href="./bdscript/dm.html"><code>$dm</code></a><a class="changelog-function-chip" data-search="$random bdscript functions now can use decimals $random[] now can use decimals" href="./bdscript/random.html"><code>$random</code></a></div></div></section><ul class="changelog-entry-list"><li class="changelog-entry" data-type="Improved" data-search="product updates upgraded the database upgraded the database"><span class="changelog-type-tag changelog-type-improved" data-type="Improved">Improved</span><span class="changelog-entry-copy">Upgraded the database</span></li><li class="changelog-entry" data-type="App" data-search="product updates sped up the node starting time sped up the node starting time"><span class="changelog-type-tag changelog-type-app" data-type="App">App</span><span class="changelog-entry-copy">Sped up the node starting time</span></li></ul>
+</section>
+
+### October {#month-2021-10}
+<section class="changelog-month" data-date="2021-10" data-year="2021">
+<section class="changelog-topic-group" data-search="bdscript functions"><h4>BDScript functions</h4><div class="changelog-function-group" data-type="New" data-search="bdscript functions new $deletemessage[]  $hostingexpiretime  $premiumexpiretime[] timestamp option to $gettextsplitindex[]  $serverchannelexists[] "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><p class="changelog-function-context">timestamp option to</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$deletemessage[] bdscript functions added $deletemessage[]" href="./bdscript/deleteMessage.html"><code>$deleteMessage[]</code></a><a class="changelog-function-chip" data-search="$hostingexpiretime bdscript functions added $hostingexpiretime[]" href="./bdscript/hostingExpireTime.html"><code>$hostingExpireTime</code></a><a class="changelog-function-chip" data-search="$premiumexpiretime[] bdscript functions timestamp option to added timestamp option to $premiumexpiretime" href="./bdscript/premiumExpireTime.html"><code>$premiumExpireTime[]</code></a><a class="changelog-function-chip" data-search="$gettextsplitindex[] bdscript functions added $gettextsplitindex[]" href="./bdscript/getTextSplitIndex.html"><code>$getTextSplitIndex[]</code></a><a class="changelog-function-chip" data-search="$serverchannelexists[] bdscript functions added $serverchannelexists[]" href="./bdscript/serverChannelExists.html"><code>$serverChannelExists[]</code></a></div></div><div class="changelog-function-group" data-type="Fix" data-search="bdscript functions fix $isuserdmenabled[]  $sendembedmessage[] image parameter in $webhooksend[] image parameter in $servericon caching issue for $changeusername[] not working on the current bot $changeusernamewithid[] not working on the current bot $deletecommand not getting catched by block $try not getting catched by block"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><p class="changelog-function-context">image parameter in; caching issue for; not working on the current bot; not getting catched by block</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$isuserdmenabled[] bdscript functions fixed $isuserdmenabled[]" href="./bdscript/isUserDMEnabled.html"><code>$isUserDMEnabled[]</code></a><a class="changelog-function-chip" data-search="$sendembedmessage[] bdscript functions image parameter in fixed image parameter in $sendembedmessage[] and $webhooksend[]" href="./bdscript/sendEmbedMessage.html"><code>$sendEmbedMessage[]</code></a><a class="changelog-function-chip" data-search="$webhooksend[] bdscript functions image parameter in fixed image parameter in $sendembedmessage[] and $webhooksend[]" href="./bdscript/webhookSend.html"><code>$webhookSend[]</code></a><a class="changelog-function-chip" data-search="$servericon bdscript functions caching issue for fixed caching issue for $servericon" href="./bdscript/serverIcon.html"><code>$serverIcon</code></a><a class="changelog-function-chip" data-search="$changeusername[] bdscript functions not working on the current bot fixed $changeusername[] and $changeusernamewithid[] not working on the current bot" href="./bdscript/changeUsername.html"><code>$changeUsername[]</code></a><a class="changelog-function-chip" data-search="$changeusernamewithid[] bdscript functions not working on the current bot fixed $changeusername[] and $changeusernamewithid[] not working on the current bot" href="./bdscript/changeUsernameWithID.html"><code>$changeUsernameWithID[]</code></a><a class="changelog-function-chip" data-search="$deletecommand bdscript functions not getting catched by block fixed $deletecommand not getting catched by $try block" href="./bdscript/deletecommand.html"><code>$deletecommand</code></a><a class="changelog-function-chip" data-search="$try bdscript functions not getting catched by block fixed $deletecommand not getting catched by $try block" href="./bdscript/try.html"><code>$try</code></a></div></div><div class="changelog-function-group" data-type="Improved" data-search="bdscript functions improved $ephemeral made work with the buttons"><span class="changelog-type-tag changelog-type-improved" data-type="Improved">Improved</span><p class="changelog-function-context">Made work with the buttons</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$ephemeral bdscript functions made work with the buttons made $ephemeral work with the buttons" href="./bdscript/ephemeral.html"><code>$ephemeral</code></a></div></div></section><ul class="changelog-entry-list"><li class="changelog-entry" data-type="Improved" data-search="product updates made it possible to use empty labels in the buttons made it possible to use empty labels in the buttons"><span class="changelog-type-tag changelog-type-improved" data-type="Improved">Improved</span><span class="changelog-entry-copy">Made it possible to use empty labels in the buttons</span></li><li class="changelog-entry" data-type="App" data-search="product updates new ui new ui"><span class="changelog-type-tag changelog-type-app" data-type="App">App</span><span class="changelog-entry-copy">New UI</span></li><li class="changelog-entry" data-type="New" data-search="product updates search bar in the variables section added search bar in the variables section"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><span class="changelog-entry-copy">search bar in the variables section</span></li><li class="changelog-entry" data-type="Improved" data-search="product updates made it possible to use https://youtu.be/ url in the streaming statuses made it possible to use https://youtu.be/ url in the streaming statuses"><span class="changelog-type-tag changelog-type-improved" data-type="Improved">Improved</span><span class="changelog-entry-copy">Made it possible to use https://youtu.be/ URL in the streaming statuses</span></li><li class="changelog-entry" data-type="Fix" data-search="product updates global variables not getting saved fixed global variables not getting saved"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">global variables not getting saved</span></li><li class="changelog-entry" data-type="Improved" data-search="product updates made it possible to open function&#39;s wiki article from the functions list made it possible to open function&#39;s wiki article from the functions list"><span class="changelog-type-tag changelog-type-improved" data-type="Improved">Improved</span><span class="changelog-entry-copy">Made it possible to open function&#39;s wiki article from the functions list</span></li></ul>
+</section>
+
+### September {#month-2021-09}
+<section class="changelog-month" data-date="2021-09" data-year="2021">
+<section class="changelog-topic-group" data-search="bdscript functions"><h4>BDScript functions</h4><div class="changelog-function-group" data-type="Fix" data-search="bdscript functions fix $executiontime not working in embeds $charcount[] a problem with having problems with unicode"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><p class="changelog-function-context">not working in embeds; a problem with having problems with unicode</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$executiontime bdscript functions not working in embeds fixed $executiontime not working in embeds" href="./bdscript/executionTime.html"><code>$executionTime</code></a><a class="changelog-function-chip" data-search="$charcount[] bdscript functions a problem with having problems with unicode fixed a problem with $charcount[] having problems with unicode" href="./bdscript/charCount.html"><code>$charCount[]</code></a></div></div><div class="changelog-function-group" data-type="New" data-search="bdscript functions new $botnode  $isbanned[]  $channeltype[]  $async[] block function $endasync block function $await[]  $sort[]  $userperms[]  $servernames "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><p class="changelog-function-context">block function</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$botnode bdscript functions added $botnode" href="./bdscript/botNode.html"><code>$botNode</code></a><a class="changelog-function-chip" data-search="$isbanned[] bdscript functions added $isbanned[]" href="./bdscript/isBanned.html"><code>$isBanned[]</code></a><a class="changelog-function-chip" data-search="$channeltype[] bdscript functions added $channeltype[]" href="./bdscript/channelType.html"><code>$channelType[]</code></a><a class="changelog-function-chip" data-search="$async[] bdscript functions block function added $async[] block function and $endasync" href="./bdscript/async.html"><code>$async[]</code></a><a class="changelog-function-chip" data-search="$endasync bdscript functions block function added $async[] block function and $endasync" href="./bdscript/endasync.html"><code>$endasync</code></a><a class="changelog-function-chip" data-search="$await[] bdscript functions added $await[]" href="./bdscript/await.html"><code>$await[]</code></a><a class="changelog-function-chip" data-search="$sort[] bdscript functions added $sort[]" href="./bdscript/sort.html"><code>$sort[]</code></a><a class="changelog-function-chip" data-search="$userperms[] bdscript functions added $userperms[]" href="./bdscript/userPerms.html"><code>$userPerms[]</code></a><a class="changelog-function-chip" data-search="$servernames bdscript functions added $servernames[]" href="./bdscript/serverNames.html"><code>$serverNames</code></a></div></div></section><ul class="changelog-entry-list"><li class="changelog-entry" data-type="Improved" data-search="product updates tos updated tos"><span class="changelog-type-tag changelog-type-improved" data-type="Improved">Improved</span><span class="changelog-entry-copy">ToS</span></li><li class="changelog-entry" data-type="Improved" data-search="product updates variables lookup time improved variables lookup time"><span class="changelog-type-tag changelog-type-improved" data-type="Improved">Improved</span><span class="changelog-entry-copy">variables lookup time</span></li></ul>
+</section>
+
+### August {#month-2021-08}
+<section class="changelog-month" data-date="2021-08" data-year="2021">
+<section class="changelog-topic-group" data-search="bdscript functions"><h4>BDScript functions</h4><div class="changelog-function-group" data-type="New" data-search="bdscript functions new $webhooktitle[]  $webhookdescription[]  $webhookfooter[]  $webhookcontent[]  $webhookusername[]  $webhookavatarurl[]  $webhookcreate[]  $startthread[]  $webhookcolor[]  $webhookdelete[]  $webhooksend[]  $customid  $editthread[]  $threadaddmember[]  $threadremovemember[]  $getembeddata[]  $sendembedmessage[] "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$webhooktitle[] bdscript functions added $webhooktitle[]" href="./bdscript/webhookTitle.html"><code>$webhookTitle[]</code></a><a class="changelog-function-chip" data-search="$webhookdescription[] bdscript functions added $webhookdescription[]" href="./bdscript/webhookDescription.html"><code>$webhookDescription[]</code></a><a class="changelog-function-chip" data-search="$webhookfooter[] bdscript functions added $webhookfooter[]" href="./bdscript/webhookFooter.html"><code>$webhookFooter[]</code></a><a class="changelog-function-chip" data-search="$webhookcontent[] bdscript functions added $webhookcontent[]" href="./bdscript/webhookContent.html"><code>$webhookContent[]</code></a><a class="changelog-function-chip" data-search="$webhookusername[] bdscript functions added $webhookusername[]" href="./bdscript/webhookUsername.html"><code>$webhookUsername[]</code></a><a class="changelog-function-chip" data-search="$webhookavatarurl[] bdscript functions added $webhookavatarurl[]" href="./bdscript/webhookAvatarURL.html"><code>$webhookAvatarURL[]</code></a><a class="changelog-function-chip" data-search="$webhookcreate[] bdscript functions added $webhookcreate[]" href="./bdscript/webhookCreate.html"><code>$webhookCreate[]</code></a><a class="changelog-function-chip" data-search="$startthread[] bdscript functions added $startthread[]" href="./bdscript/startThread.html"><code>$startThread[]</code></a><a class="changelog-function-chip" data-search="$webhookcolor[] bdscript functions added $webhookcolor[]" href="./bdscript/webhookColor.html"><code>$webhookColor[]</code></a><a class="changelog-function-chip" data-search="$webhookdelete[] bdscript functions added $webhookdelete[]" href="./bdscript/webhookDelete.html"><code>$webhookDelete[]</code></a><a class="changelog-function-chip" data-search="$webhooksend[] bdscript functions added $webhooksend[]" href="./bdscript/webhookSend.html"><code>$webhookSend[]</code></a><a class="changelog-function-chip" data-search="$customid bdscript functions added $customid" href="./bdscript/customID.html"><code>$customID</code></a><a class="changelog-function-chip" data-search="$editthread[] bdscript functions added $editthread[]" href="./bdscript/editThread.html"><code>$editThread[]</code></a><a class="changelog-function-chip" data-search="$threadaddmember[] bdscript functions added $threadaddmember[]" href="./bdscript/threadAddMember.html"><code>$threadAddMember[]</code></a><a class="changelog-function-chip" data-search="$threadremovemember[] bdscript functions added $threadremovemember[]" href="./bdscript/threadRemoveMember.html"><code>$threadRemoveMember[]</code></a><a class="changelog-function-chip" data-search="$getembeddata[] bdscript functions added $getembeddata[]" href="./bdscript/getEmbedData.html"><code>$getEmbedData[]</code></a><a class="changelog-function-chip" data-search="$sendembedmessage[] bdscript functions added $sendembedmessage[]" href="./bdscript/sendEmbedMessage.html"><code>$sendEmbedMessage[]</code></a></div></div><div class="changelog-function-group" data-type="Removed" data-search="bdscript functions removed $deletechannelsbyname[] permission check from $deletechannels[] permission check from $createchannel[] permission check from $modifychannelperms[] permission check from"><span class="changelog-type-tag changelog-type-removed" data-type="Removed">Removed</span><p class="changelog-function-context">permission check from</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$deletechannelsbyname[] bdscript functions permission check from removed permission check from $deletechannelsbyname[]" href="./bdscript/deleteChannelsByName.html"><code>$deleteChannelsByName[]</code></a><a class="changelog-function-chip" data-search="$deletechannels[] bdscript functions permission check from removed permission check from $deletechannels[]" href="./bdscript/deleteChannels.html"><code>$deleteChannels[]</code></a><a class="changelog-function-chip" data-search="$createchannel[] bdscript functions permission check from removed permission check from $createchannel[]" href="./bdscript/createChannel.html"><code>$createChannel[]</code></a><a class="changelog-function-chip" data-search="$modifychannelperms[] bdscript functions permission check from removed permission check from $modifychannelperms[]" href="./bdscript/modifyChannelPerms.html"><code>$modifyChannelPerms[]</code></a></div></div><div class="changelog-function-group" data-type="Fix" data-search="bdscript functions fix $getservervar[] optional field in $setvar[] optimised $if[] condition parsing in for the normal bdscript bdscript unstable (bdscript 2 didn&#39;t have any issues)"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><p class="changelog-function-context">optional field in; optimised; condition parsing in for the normal BDScript BDScript Unstable (BDScript 2 didn&#39;t have any issues)</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$getservervar[] bdscript functions optional field in fixed optional field in $getservervar[]" href="./bdscript/getServerVar.html"><code>$getServerVar[]</code></a><a class="changelog-function-chip" data-search="$setvar[] bdscript functions optimised fixed and optimised $setvar[]" href="./bdscript/setVar.html"><code>$setVar[]</code></a><a class="changelog-function-chip" data-search="$if[] bdscript functions condition parsing in for the normal bdscript bdscript unstable (bdscript 2 didn&#39;t have any issues) fixed condition parsing in $if[] for the normal bdscript and bdscript unstable (bdscript 2 didn&#39;t have any issues)" href="./bdscript/if.html"><code>$if[]</code></a></div></div><div class="changelog-function-group" data-type="Improved" data-search="bdscript functions improved $if[] made it possible to use block functions (, etc.) inside function arguments in bdscript 2 $try made it possible to use block functions (, etc.) inside function arguments in bdscript 2"><span class="changelog-type-tag changelog-type-improved" data-type="Improved">Improved</span><p class="changelog-function-context">Made it possible to use block functions (, etc.) inside function arguments in BDScript 2</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$if[] bdscript functions made it possible to use block functions (, etc.) inside function arguments in bdscript 2 made it possible to use block functions ($if[], $try, etc.) inside function arguments in bdscript 2" href="./bdscript/if.html"><code>$if[]</code></a><a class="changelog-function-chip" data-search="$try bdscript functions made it possible to use block functions (, etc.) inside function arguments in bdscript 2 made it possible to use block functions ($if[], $try, etc.) inside function arguments in bdscript 2" href="./bdscript/try.html"><code>$try</code></a></div></div></section><section class="changelog-topic-group" data-search="callbacks"><h4>Callbacks</h4><div class="changelog-function-group" data-type="Fix" data-search="callbacks fix $onlyif[] floating points in conditions"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><p class="changelog-function-context">floating points in conditions</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$onlyif[] callbacks floating points in conditions fixed floating points in $onlyif[] conditions" href="./bdscript/onlyIf.html"><code>$onlyIf[]</code></a></div></div><div class="changelog-function-group" data-type="Improved" data-search="callbacks improved $oninteraction made it possible to use multiple s"><span class="changelog-type-tag changelog-type-improved" data-type="Improved">Improved</span><p class="changelog-function-context">Made it possible to use multiple s</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$oninteraction callbacks made it possible to use multiple s made it possible to use multiple $oninteraction[]s" href="./callbacks/onInteraction.html"><code>$onInteraction</code></a></div></div><div class="changelog-function-group" data-type="New" data-search="callbacks new $oninteraction callback (without [])"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><p class="changelog-function-context">callback (without [])</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$oninteraction callbacks callback (without []) added $oninteraction callback (without [])" href="./callbacks/onInteraction.html"><code>$onInteraction</code></a></div></div></section><ul class="changelog-entry-list"><li class="changelog-entry" data-type="Fix" data-search="product updates the issue with bots not working in threads fixed the issue with bots not working in threads"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">the issue with bots not working in threads</span></li><li class="changelog-entry" data-type="Improved" data-search="product updates made it possible to use different scripting languages in callbacks made it possible to use different scripting languages in callbacks"><span class="changelog-type-tag changelog-type-improved" data-type="Improved">Improved</span><span class="changelog-entry-copy">Made it possible to use different scripting languages in callbacks</span></li><li class="changelog-entry" data-type="Fix" data-search="product updates preprocessor failures in some corner cases in bdscript 2 fixed preprocessor failures in some corner cases in bdscript 2"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">preprocessor failures in some corner cases in BDScript 2</span></li><li class="changelog-entry" data-type="Fix" data-search="product updates a bug with block-functions adding extra new line in bdscript 2 fixed a bug with block-functions adding extra new line in bdscript 2"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">a bug with block-functions adding extra new line in BDScript 2</span></li><li class="changelog-entry" data-type="Improved" data-search="product updates made command saving faster made command saving faster"><span class="changelog-type-tag changelog-type-improved" data-type="Improved">Improved</span><span class="changelog-entry-copy">Made command saving faster</span></li></ul>
+</section>
+
+### July {#month-2021-07}
+<section class="changelog-month" data-date="2021-07" data-year="2021">
+<section class="changelog-topic-group" data-search="bdscript functions"><h4>BDScript functions</h4><div class="changelog-function-group" data-type="New" data-search="bdscript functions new $gettimestamp  $newselectmenu[]  $addselectmenuoption[]  $editselectmenu[]  $editselectmenuoption[]  $removecomponent[]  $calculate[]  $round[] limits for the function *(max decimal place)* $enabledecimals[]  $nickname  $getcooldown[]  $and[]  $or[]  $allowrolementions[]  $allowusermentions[]  $guildexists[] "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><p class="changelog-function-context">limits for the function *(max decimal place)*</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$gettimestamp bdscript functions added $gettimestamp" href="./bdscript/getTimestamp.html"><code>$getTimestamp</code></a><a class="changelog-function-chip" data-search="$newselectmenu[] bdscript functions added $newselectmenu[]" href="./bdscript/newSelectMenu.html"><code>$newSelectMenu[]</code></a><a class="changelog-function-chip" data-search="$addselectmenuoption[] bdscript functions added $addselectmenuoption[]" href="./bdscript/addSelectMenuOption.html"><code>$addSelectMenuOption[]</code></a><a class="changelog-function-chip" data-search="$editselectmenu[] bdscript functions added $editselectmenu[]" href="./bdscript/editSelectMenu.html"><code>$editSelectMenu[]</code></a><a class="changelog-function-chip" data-search="$editselectmenuoption[] bdscript functions added $editselectmenuoption[]" href="./bdscript/editSelectMenuOption.html"><code>$editSelectMenuOption[]</code></a><a class="changelog-function-chip" data-search="$removecomponent[] bdscript functions added $removecomponent[]" href="./bdscript/removeComponent.html"><code>$removeComponent[]</code></a><a class="changelog-function-chip" data-search="$calculate[] bdscript functions added $calculate[]" href="./bdscript/calculate.html"><code>$calculate[]</code></a><a class="changelog-function-chip" data-search="$round[] bdscript functions limits for the function *(max decimal place)* added limits for the $round[] function *(max decimal place)*" href="./bdscript/round.html"><code>$round[]</code></a><a class="changelog-function-chip" data-search="$enabledecimals[] bdscript functions added $enabledecimals[]" href="./bdscript/enableDecimals.html"><code>$enableDecimals[]</code></a><a class="changelog-function-chip" data-search="$nickname bdscript functions added $nickname" href="./bdscript/nickname.html"><code>$nickname</code></a><a class="changelog-function-chip" data-search="$getcooldown[] bdscript functions added $getcooldown[]" href="./bdscript/getCooldown.html"><code>$getCooldown[]</code></a><a class="changelog-function-chip" data-search="$and[] bdscript functions added $and[]" href="./bdscript/and.html"><code>$and[]</code></a><a class="changelog-function-chip" data-search="$or[] bdscript functions added $or[]" href="./bdscript/or.html"><code>$or[]</code></a><a class="changelog-function-chip" data-search="$allowrolementions[] bdscript functions added $allowrolementions[]" href="./bdscript/allowRoleMentions.html"><code>$allowRoleMentions[]</code></a><a class="changelog-function-chip" data-search="$allowusermentions[] bdscript functions added $allowusermentions[]" href="./bdscript/allowUserMentions.html"><code>$allowUserMentions[]</code></a><a class="changelog-function-chip" data-search="$guildexists[] bdscript functions added $guildexists[]" href="./bdscript/guildExists.html"><code>$guildExists[]</code></a></div></div><div class="changelog-function-group" data-type="Fix" data-search="bdscript functions fix $eval[] component functions inside function $mentioned[] author id not showing up in [..;yes] $servernames which removed two last characters $addtimestamp when used for multiple embeds $serververificationlvl "><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><p class="changelog-function-context">component functions inside function; author ID not showing up in [..;yes]; which removed two last characters; when used for multiple embeds</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$eval[] bdscript functions component functions inside function fixed component functions inside $eval[] function" href="./bdscript/eval.html"><code>$eval[]</code></a><a class="changelog-function-chip" data-search="$mentioned[] bdscript functions author id not showing up in [..;yes] fixed author id not showing up in $mentioned[..;yes]" href="./bdscript/mentioned.html"><code>$mentioned[]</code></a><a class="changelog-function-chip" data-search="$servernames bdscript functions which removed two last characters fixed $servernames which removed two last characters" href="./bdscript/serverNames.html"><code>$serverNames</code></a><a class="changelog-function-chip" data-search="$addtimestamp bdscript functions when used for multiple embeds fixed $addtimestamp[] when used for multiple embeds" href="./bdscript/addTimestamp.html"><code>$addTimestamp</code></a><a class="changelog-function-chip" data-search="$serververificationlvl bdscript functions fixed $serververificationlvl" href="./bdscript/serverVerificationLvl.html"><code>$serverVerificationLvl</code></a></div></div></section><section class="changelog-topic-group" data-search="callbacks"><h4>Callbacks</h4><div class="changelog-function-group" data-type="New" data-search="callbacks new $onlyforroleids[] "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$onlyforroleids[] callbacks added $onlyforroleids[]" href="./bdscript/onlyForRoleIDs.html"><code>$onlyForRoleIDs[]</code></a></div></div></section><ul class="changelog-entry-list"><li class="changelog-entry" data-type="New" data-search="product updates support for decimals in the math functions added support for decimals in the math functions"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><span class="changelog-entry-copy">support for decimals in the math functions</span></li><li class="changelog-entry" data-type="New" data-search="product updates row column information in bdscript 2 errors added row and column information in bdscript 2 errors"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><span class="changelog-entry-copy">row column information in BDScript 2 errors</span></li><li class="changelog-entry" data-type="Fix" data-search="product updates an issue with bdscript 2 not requiring ] fixed an issue with bdscript 2 not requiring ]"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">an issue with BDScript 2 not requiring ]</span></li><li class="changelog-entry" data-type="App" data-search="product updates adjusted the optimizer in bdscript 2 adjusted the optimizer in bdscript 2"><span class="changelog-type-tag changelog-type-app" data-type="App">App</span><span class="changelog-entry-copy">Adjusted the optimizer in BDScript 2</span></li><li class="changelog-entry" data-type="Fix" data-search="product updates problems with ] in some functions fixed problems with ] in some functions"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">problems with ] in some functions</span></li><li class="changelog-entry" data-type="Fix" data-search="product updates minor bugs inside bdscript 2 parser fixed minor bugs inside bdscript 2 parser"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">minor bugs inside BDScript 2 parser</span></li></ul>
+</section>
+
+### June {#month-2021-06}
+<section class="changelog-month" data-date="2021-06" data-year="2021">
+<section class="changelog-topic-group" data-search="bdscript functions"><h4>BDScript functions</h4><div class="changelog-function-group" data-type="Fix" data-search="bdscript functions fix $sendmessage[] not working in normal bdscript $checkuserperms[]  $lowestrole  $highestrole  $customemoji[] "><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><p class="changelog-function-context">not working in normal BDScript</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$sendmessage[] bdscript functions not working in normal bdscript fixed $sendmessage[] not working in normal bdscript" href="./bdscript/sendMessage.html"><code>$sendMessage[]</code></a><a class="changelog-function-chip" data-search="$checkuserperms[] bdscript functions fixed $checkuserperms[]" href="./bdscript/checkUserPerms.html"><code>$checkUserPerms[]</code></a><a class="changelog-function-chip" data-search="$lowestrole bdscript functions fixed $lowestrole and $highestrole" href="./bdscript/lowestRole.html"><code>$lowestRole</code></a><a class="changelog-function-chip" data-search="$highestrole bdscript functions fixed $lowestrole and $highestrole" href="./bdscript/highestRole.html"><code>$highestRole</code></a><a class="changelog-function-chip" data-search="$customemoji[] bdscript functions fixed $customemoji[]" href="./bdscript/customEmoji.html"><code>$customEmoji[]</code></a></div></div><div class="changelog-function-group" data-type="New" data-search="bdscript functions new $isboolean[]  $getleaderboardvalue[] optional field return type to $deleterole[]  $ephemeral  $elseif[] to bdscript 2 $getuserstatus[]  $min[]  $max[]  $httpaddheader[]  $httpremoveheader[] "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><p class="changelog-function-context">optional field return type to; to BDScript 2</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$isboolean[] bdscript functions added $isboolean[]" href="./bdscript/isBoolean.html"><code>$isBoolean[]</code></a><a class="changelog-function-chip" data-search="$getleaderboardvalue[] bdscript functions optional field return type to added optional field return type to $getleaderboardvalue[]" href="./bdscript/getLeaderboardValue.html"><code>$getLeaderboardValue[]</code></a><a class="changelog-function-chip" data-search="$deleterole[] bdscript functions added $deleterole[]" href="./bdscript/deleteRole.html"><code>$deleteRole[]</code></a><a class="changelog-function-chip" data-search="$ephemeral bdscript functions added $ephemeral" href="./bdscript/ephemeral.html"><code>$ephemeral</code></a><a class="changelog-function-chip" data-search="$elseif[] bdscript functions to bdscript 2 added $elseif[] to bdscript 2" href="./bdscript/elseif.html"><code>$elseif[]</code></a><a class="changelog-function-chip" data-search="$getuserstatus[] bdscript functions added $getuserstatus[]" href="./bdscript/getUserStatus.html"><code>$getUserStatus[]</code></a><a class="changelog-function-chip" data-search="$min[] bdscript functions added $min[]" href="./bdscript/min.html"><code>$min[]</code></a><a class="changelog-function-chip" data-search="$max[] bdscript functions added $max[]" href="./bdscript/max.html"><code>$max[]</code></a><a class="changelog-function-chip" data-search="$httpaddheader[] bdscript functions added $httpaddheader[]" href="./bdscript/httpAddHeader.html"><code>$httpAddHeader[]</code></a><a class="changelog-function-chip" data-search="$httpremoveheader[] bdscript functions added $httpremoveheader[]" href="./bdscript/httpRemoveHeader.html"><code>$httpRemoveHeader[]</code></a></div></div><div class="changelog-function-group" data-type="Improved" data-search="bdscript functions improved $editmessage[] made it possible to edit embeds in"><span class="changelog-type-tag changelog-type-improved" data-type="Improved">Improved</span><p class="changelog-function-context">Made it possible to edit embeds in</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$editmessage[] bdscript functions made it possible to edit embeds in made it possible to edit embeds in $editmessage[]" href="./bdscript/editMessage.html"><code>$editMessage[]</code></a></div></div></section><section class="changelog-topic-group" data-search="product updates"><h4>Product updates</h4><div class="changelog-function-group" data-type="New" data-search="product updates new $try  $catch  $error[]  $eval[]  $optoff[]  $stop  $var[] "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$try product updates $try, $catch and $error" href="./bdscript/try.html"><code>$try</code></a><a class="changelog-function-chip" data-search="$catch product updates $try, $catch and $error" href="./bdscript/catch.html"><code>$catch</code></a><a class="changelog-function-chip" data-search="$error[] product updates $try, $catch and $error" href="./bdscript/error.html"><code>$error[]</code></a><a class="changelog-function-chip" data-search="$eval[] product updates $eval[]" href="./bdscript/eval.html"><code>$eval[]</code></a><a class="changelog-function-chip" data-search="$optoff[] product updates $optoff[]" href="./bdscript/optOff.html"><code>$optOff[]</code></a><a class="changelog-function-chip" data-search="$stop product updates $stop[]" href="./bdscript/stop.html"><code>$stop</code></a><a class="changelog-function-chip" data-search="$var[] product updates $var[]" href="./bdscript/var.html"><code>$var[]</code></a></div></div></section><ul class="changelog-entry-list"><li class="changelog-entry" data-type="New" data-search="product updates bdscript 2 script language added bdscript 2 script language"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><span class="changelog-entry-copy">BDScript 2 script language</span></li><li class="changelog-entry" data-type="New" data-search="product updates to bdscript 2 added to bdscript 2:"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><span class="changelog-entry-copy">to BDScript 2</span></li><li class="changelog-entry" data-type="New" data-search="product updates customizable code highlighting added customizable code highlighting"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><span class="changelog-entry-copy">customizable code highlighting</span></li><li class="changelog-entry" data-type="Improved" data-search="product updates made it possible to add 5 buttons per row made it possible to add 5 buttons per row"><span class="changelog-type-tag changelog-type-improved" data-type="Improved">Improved</span><span class="changelog-entry-copy">Made it possible to add 5 buttons per row</span></li><li class="changelog-entry" data-type="Fix" data-search="product updates url in buttons fixed url in buttons"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">URL in buttons</span></li><li class="changelog-entry" data-type="Fix" data-search="product updates buttons in dms fixed buttons in dms"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">buttons in DMs</span></li><li class="changelog-entry" data-type="Fix" data-search="product updates problems with custom prefixes fixed problems with custom prefixes"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">problems with custom prefixes</span></li><li class="changelog-entry" data-type="New" data-search="product updates support for multiple embeds added support for multiple embeds"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><span class="changelog-entry-copy">support for multiple embeds</span></li></ul>
+</section>
+
+### May {#month-2021-05}
+<section class="changelog-month" data-date="2021-05" data-year="2021">
+<section class="changelog-topic-group" data-search="bdscript functions"><h4>BDScript functions</h4><div class="changelog-function-group" data-type="Fix" data-search="bdscript functions fix $isuserdmenabled[] "><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$isuserdmenabled[] bdscript functions fixed $isuserdmenabled[]" href="./bdscript/isUserDMEnabled.html"><code>$isUserDMEnabled[]</code></a></div></div><div class="changelog-function-group" data-type="New" data-search="bdscript functions new $addbutton[]  $editbutton[]  $removebuttons  $c[] "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$addbutton[] bdscript functions added $addbutton[]" href="./bdscript/addButton.html"><code>$addButton[]</code></a><a class="changelog-function-chip" data-search="$editbutton[] bdscript functions added $editbutton[]" href="./bdscript/editButton.html"><code>$editButton[]</code></a><a class="changelog-function-chip" data-search="$removebuttons bdscript functions added $removebuttons and $removebuttons[]" href="./bdscript/removeButtons.html"><code>$removeButtons</code></a><a class="changelog-function-chip" data-search="$c[] bdscript functions added $c[]" href="./bdscript/c.html"><code>$c[]</code></a></div></div></section><section class="changelog-topic-group" data-search="callbacks"><h4>Callbacks</h4><div class="changelog-function-group" data-type="New" data-search="callbacks new $oninteraction callback"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><p class="changelog-function-context">callback</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$oninteraction callbacks callback added $oninteraction[] callback" href="./callbacks/onInteraction.html"><code>$onInteraction</code></a></div></div></section><ul class="changelog-entry-list"><li class="changelog-entry" data-type="Fix" data-search="product updates a bug which allowed executing certain types of callbacks as normal commands fixed a bug which allowed executing certain types of callbacks as normal commands"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">a bug which allowed executing certain types of callbacks as normal commands</span></li><li class="changelog-entry" data-type="Fix" data-search="product updates member caching issue fixed member caching issue"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">member caching issue</span></li><li class="changelog-entry" data-type="Fix" data-search="product updates caching bots fixed caching bots"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">caching bots</span></li><li class="changelog-entry" data-type="Fix" data-search="product updates changing tokens in the webapp fixed changing tokens in the webapp"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">changing tokens in the webapp</span></li><li class="changelog-entry" data-type="Fix" data-search="product updates some issues with slash commands fixed some issues with slash commands"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">some issues with slash commands</span></li></ul>
+</section>
+
+### April {#month-2021-04}
+<section class="changelog-month" data-date="2021-04" data-year="2021">
+<section class="changelog-topic-group" data-search="bdscript functions"><h4>BDScript functions</h4><div class="changelog-function-group" data-type="New" data-search="bdscript functions new $httpget[]  $httppost[]  $httpput[]  $httpdelete[]  $httppatch[]  $httpresult[] "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$httpget[] bdscript functions added $httpget[], $httppost[], $httpput[], $httpdelete[] and $httppatch[]" href="./bdscript/httpGet.html"><code>$httpGet[]</code></a><a class="changelog-function-chip" data-search="$httppost[] bdscript functions added $httpget[], $httppost[], $httpput[], $httpdelete[] and $httppatch[]" href="./bdscript/httpPost.html"><code>$httpPost[]</code></a><a class="changelog-function-chip" data-search="$httpput[] bdscript functions added $httpget[], $httppost[], $httpput[], $httpdelete[] and $httppatch[]" href="./bdscript/httpPut.html"><code>$httpPut[]</code></a><a class="changelog-function-chip" data-search="$httpdelete[] bdscript functions added $httpget[], $httppost[], $httpput[], $httpdelete[] and $httppatch[]" href="./bdscript/httpDelete.html"><code>$httpDelete[]</code></a><a class="changelog-function-chip" data-search="$httppatch[] bdscript functions added $httpget[], $httppost[], $httpput[], $httpdelete[] and $httppatch[]" href="./bdscript/httpPatch.html"><code>$httpPatch[]</code></a><a class="changelog-function-chip" data-search="$httpresult[] bdscript functions added $httpresult[]" href="./bdscript/httpResult.html"><code>$httpResult[]</code></a></div></div></section><ul class="changelog-entry-list"><li class="changelog-entry" data-type="Improved" data-search="product updates overall caching improved overall caching"><span class="changelog-type-tag changelog-type-improved" data-type="Improved">Improved</span><span class="changelog-entry-copy">overall caching</span></li><li class="changelog-entry" data-type="Improved" data-search="product updates made command execution faster made command execution faster"><span class="changelog-type-tag changelog-type-improved" data-type="Improved">Improved</span><span class="changelog-entry-copy">Made command execution faster</span></li></ul>
+</section>
+
+### March {#month-2021-03}
+<section class="changelog-month" data-date="2021-03" data-year="2021">
+<section class="changelog-topic-group" data-search="bdscript functions"><h4>BDScript functions</h4><div class="changelog-function-group" data-type="New" data-search="bdscript functions new $croptext[]  $awaitfunc[] userid field to $removelinks  $slowmode[]  $checkuserperms[]  $isnsfw[]  $editmessage[]  $slashcommandscount  $botid  $servercooldown[] "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><p class="changelog-function-context">userID field to</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$croptext[] bdscript functions added $croptext[]" href="./bdscript/cropText.html"><code>$cropText[]</code></a><a class="changelog-function-chip" data-search="$awaitfunc[] bdscript functions userid field to added userid field to $awaitfunc[]" href="./bdscript/awaitFunc.html"><code>$awaitFunc[]</code></a><a class="changelog-function-chip" data-search="$removelinks bdscript functions added $removelinks[]" href="./bdscript/removeLinks.html"><code>$removeLinks</code></a><a class="changelog-function-chip" data-search="$slowmode[] bdscript functions added $slowmode[]" href="./bdscript/slowmode.html"><code>$slowmode[]</code></a><a class="changelog-function-chip" data-search="$checkuserperms[] bdscript functions added $checkuserperms[]" href="./bdscript/checkUserPerms.html"><code>$checkUserPerms[]</code></a><a class="changelog-function-chip" data-search="$isnsfw[] bdscript functions added $isnsfw[]" href="./bdscript/isNSFW.html"><code>$isNSFW[]</code></a><a class="changelog-function-chip" data-search="$editmessage[] bdscript functions added $editmessage[]" href="./bdscript/editMessage.html"><code>$editMessage[]</code></a><a class="changelog-function-chip" data-search="$slashcommandscount bdscript functions added $slashcommandscount" href="./bdscript/slashCommandsCount.html"><code>$slashCommandsCount</code></a><a class="changelog-function-chip" data-search="$botid bdscript functions added $botid" href="./bdscript/botID.html"><code>$botID</code></a><a class="changelog-function-chip" data-search="$servercooldown[] bdscript functions added $servercooldown[]" href="./bdscript/serverCooldown.html"><code>$serverCooldown[]</code></a></div></div><div class="changelog-function-group" data-type="App" data-search="bdscript functions app $finduser[] made returning authorid optional in"><span class="changelog-type-tag changelog-type-app" data-type="App">App</span><p class="changelog-function-context">Made returning authorID optional in</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$finduser[] bdscript functions made returning authorid optional in made returning authorid optional in $finduser[]" href="./bdscript/findUser.html"><code>$findUser[]</code></a></div></div><div class="changelog-function-group" data-type="Fix" data-search="bdscript functions fix $modifychannel[] setting nsfw in $userjoined[]  $userjoineddiscord[] "><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><p class="changelog-function-context">setting NSFW in</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$modifychannel[] bdscript functions setting nsfw in fixed setting nsfw in $modifychannel[]" href="./bdscript/modifyChannel.html"><code>$modifyChannel[]</code></a><a class="changelog-function-chip" data-search="$userjoined[] bdscript functions fixed $userjoined[] and $userjoineddiscord[]" href="./bdscript/userJoined.html"><code>$userJoined[]</code></a><a class="changelog-function-chip" data-search="$userjoineddiscord[] bdscript functions fixed $userjoined[] and $userjoineddiscord[]" href="./bdscript/userJoinedDiscord.html"><code>$userJoinedDiscord[]</code></a></div></div></section><ul class="changelog-entry-list"><li class="changelog-entry" data-type="Fix" data-search="product updates removing normal commands slash commands fixed removing normal commands and slash commands"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">removing normal commands slash commands</span></li><li class="changelog-entry" data-type="Fix" data-search="product updates caching for new members fixed caching for new members."><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">caching for new members</span></li><li class="changelog-entry" data-type="New" data-search="product updates more permissions added more permissions:"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><span class="changelog-entry-copy">more permissions</span></li><li class="changelog-entry" data-type="New" data-search="product updates attachfiles attachfiles"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><span class="changelog-entry-copy">AttachFiles</span></li><li class="changelog-entry" data-type="New" data-search="product updates tts tts"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><span class="changelog-entry-copy">TTS</span></li><li class="changelog-entry" data-type="New" data-search="product updates managewebhooks managewebhooks"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><span class="changelog-entry-copy">ManageWebhooks</span></li><li class="changelog-entry" data-type="New" data-search="product updates embedlinks embedlinks"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><span class="changelog-entry-copy">EmbedLinks</span></li><li class="changelog-entry" data-type="New" data-search="product updates externalemojis externalemojis"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><span class="changelog-entry-copy">ExternalEmojis</span></li><li class="changelog-entry" data-type="Fix" data-search="product updates an issue with not expiring app bans fixed an issue with not expiring app bans"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">an issue with not expiring app bans</span></li><li class="changelog-entry" data-type="Fix" data-search="product updates some issues with [ ] fixed some issues with [ and ]"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">some issues with [ ]</span></li><li class="changelog-entry" data-type="Fix" data-search="product updates problems with slash commands cooldowns fixed problems with slash commands and cooldowns"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">problems with slash commands cooldowns</span></li></ul>
+</section>
+
+### February {#month-2021-02}
+<section class="changelog-month" data-date="2021-02" data-year="2021">
+<section class="changelog-topic-group" data-search="bdscript functions"><h4>BDScript functions</h4><div class="changelog-function-group" data-type="New" data-search="bdscript functions new $sendmessage[]  $reply  $isslash  $message new optional field to"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><p class="changelog-function-context">new optional field to</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$sendmessage[] bdscript functions added $sendmessage[]" href="./bdscript/sendMessage.html"><code>$sendMessage[]</code></a><a class="changelog-function-chip" data-search="$reply bdscript functions added $reply" href="./bdscript/reply.html"><code>$reply</code></a><a class="changelog-function-chip" data-search="$isslash bdscript functions added $isslash" href="./bdscript/isSlash.html"><code>$isSlash</code></a><a class="changelog-function-chip" data-search="$message bdscript functions new optional field to added new optional field to $message[]" href="./bdscript/message.html"><code>$message</code></a></div></div><div class="changelog-function-group" data-type="Fix" data-search="bdscript functions fix $findchannel[] mentions in $channelsendmessage[] semicolons in"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><p class="changelog-function-context">mentions in; semicolons in</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$findchannel[] bdscript functions mentions in fixed mentions in $findchannel[]" href="./bdscript/findChannel.html"><code>$findChannel[]</code></a><a class="changelog-function-chip" data-search="$channelsendmessage[] bdscript functions semicolons in fixed semicolons in $channelsendmessage[]" href="./bdscript/channelSendMessage.html"><code>$channelSendMessage[]</code></a></div></div></section><ul class="changelog-entry-list"><li class="changelog-entry" data-type="New" data-search="product updates slash commands added slash commands"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><span class="changelog-entry-copy">slash commands</span></li><li class="changelog-entry" data-type="Improved" data-search="product updates performance in the command interpreter improved performance in the command interpreter"><span class="changelog-type-tag changelog-type-improved" data-type="Improved">Improved</span><span class="changelog-entry-copy">performance in the command interpreter</span></li><li class="changelog-entry" data-type="Improved" data-search="product updates optimized reaction handlers optimized reaction handlers"><span class="changelog-type-tag changelog-type-improved" data-type="Improved">Improved</span><span class="changelog-entry-copy">Optimized reaction handlers</span></li></ul>
+</section>
+
+### January {#month-2021-01}
+<section class="changelog-month" data-date="2021-01" data-year="2021">
+<section class="changelog-topic-group" data-search="bdscript functions"><h4>BDScript functions</h4><div class="changelog-function-group" data-type="Limits" data-search="bdscript functions limits $deletein[] increased duration to 40 minutes for $editin[] increased duration to 40 minutes for $editembedin[] increased duration to 40 minutes for $replyin[] increased duration to 40 minutes for"><span class="changelog-type-tag changelog-type-limits" data-type="Limits">Limits</span><p class="changelog-function-context">Increased duration to 40 minutes for</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$deletein[] bdscript functions increased duration to 40 minutes for increased duration to 40 minutes for $deletein[], $editin[], $editembedin[], $replyin[]" href="./bdscript/deleteIn.html"><code>$deleteIn[]</code></a><a class="changelog-function-chip" data-search="$editin[] bdscript functions increased duration to 40 minutes for increased duration to 40 minutes for $deletein[], $editin[], $editembedin[], $replyin[]" href="./bdscript/editIn.html"><code>$editIn[]</code></a><a class="changelog-function-chip" data-search="$editembedin[] bdscript functions increased duration to 40 minutes for increased duration to 40 minutes for $deletein[], $editin[], $editembedin[], $replyin[]" href="./bdscript/editEmbedIn.html"><code>$editEmbedIn[]</code></a><a class="changelog-function-chip" data-search="$replyin[] bdscript functions increased duration to 40 minutes for increased duration to 40 minutes for $deletein[], $editin[], $editembedin[], $replyin[]" href="./bdscript/replyIn.html"><code>$replyIn[]</code></a></div></div><div class="changelog-function-group" data-type="New" data-search="bdscript functions new $if[] if statements (, ) $else if statements (, ) $endif if statements (, ) $channeltopic  $findchannel[]  $channelexists[]  $userjoined[]  $userjoineddiscord[] "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><p class="changelog-function-context">if statements (, )</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$if[] bdscript functions if statements (, ) added if statements ($if[], $else, $endif)" href="./bdscript/if.html"><code>$if[]</code></a><a class="changelog-function-chip" data-search="$else bdscript functions if statements (, ) added if statements ($if[], $else, $endif)" href="./bdscript/else.html"><code>$else</code></a><a class="changelog-function-chip" data-search="$endif bdscript functions if statements (, ) added if statements ($if[], $else, $endif)" href="./bdscript/endif.html"><code>$endif</code></a><a class="changelog-function-chip" data-search="$channeltopic bdscript functions added $channeltopic[]" href="./bdscript/channelTopic.html"><code>$channelTopic</code></a><a class="changelog-function-chip" data-search="$findchannel[] bdscript functions added $findchannel[] and $channelexists[]" href="./bdscript/findChannel.html"><code>$findChannel[]</code></a><a class="changelog-function-chip" data-search="$channelexists[] bdscript functions added $findchannel[] and $channelexists[]" href="./bdscript/channelExists.html"><code>$channelExists[]</code></a><a class="changelog-function-chip" data-search="$userjoined[] bdscript functions added $userjoined[] and $userjoineddiscord[]" href="./bdscript/userJoined.html"><code>$userJoined[]</code></a><a class="changelog-function-chip" data-search="$userjoineddiscord[] bdscript functions added $userjoined[] and $userjoineddiscord[]" href="./bdscript/userJoinedDiscord.html"><code>$userJoinedDiscord[]</code></a></div></div><div class="changelog-function-group" data-type="Improved" data-search="bdscript functions improved $lowestrole guildid is now returned instead of everyone in $highestrole guildid is now returned instead of everyone in"><span class="changelog-type-tag changelog-type-improved" data-type="Improved">Improved</span><p class="changelog-function-context">GuildID is now returned instead of everyone in</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$lowestrole bdscript functions guildid is now returned instead of everyone in guildid is now returned instead of everyone in $lowestrole[] and $highestrole[]" href="./bdscript/lowestRole.html"><code>$lowestRole</code></a><a class="changelog-function-chip" data-search="$highestrole bdscript functions guildid is now returned instead of everyone in guildid is now returned instead of everyone in $lowestrole[] and $highestrole[]" href="./bdscript/highestRole.html"><code>$highestRole</code></a></div></div><div class="changelog-function-group" data-type="Removed" data-search="bdscript functions removed $alwaysreply space commands have been removed (you can still use )"><span class="changelog-type-tag changelog-type-removed" data-type="Removed">Removed</span><p class="changelog-function-context">Space commands have been removed (you can still use )</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$alwaysreply bdscript functions space commands have been removed (you can still use ) space commands have been removed (you can still use $alwaysreply)" href="./premium/alwaysReply.html"><code>$alwaysReply</code></a></div></div><div class="changelog-function-group" data-type="Fix" data-search="bdscript functions fix $userid[] the issue with tags/discriminators not working for $finduser[] the issue with tags/discriminators not working for"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><p class="changelog-function-context">the issue with tags/discriminators not working for</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$userid[] bdscript functions the issue with tags/discriminators not working for fixed the issue with tags/discriminators not working for $userid[] and $finduser[]" href="./bdscript/userID.html"><code>$userID[]</code></a><a class="changelog-function-chip" data-search="$finduser[] bdscript functions the issue with tags/discriminators not working for fixed the issue with tags/discriminators not working for $userid[] and $finduser[]" href="./bdscript/findUser.html"><code>$findUser[]</code></a></div></div></section><ul class="changelog-entry-list"><li class="changelog-entry" data-type="Fix" data-search="product updates a problem with statuses not showing up fixed a problem with statuses not showing up"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">a problem with statuses not showing up</span></li><li class="changelog-entry" data-type="Fix" data-search="product updates an issue with mentions not working fixed an issue with mentions not working"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">an issue with mentions not working</span></li><li class="changelog-entry" data-type="Fix" data-search="product updates loading bots from database fixed loading bots from database"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">loading bots from database</span></li><li class="changelog-entry" data-type="Fix" data-search="product updates issues with streaming status fixed issues with streaming status"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">issues with streaming status</span></li></ul>
+</section>
 </details>
 
-<details class="changelog-disclosure"><summary><span class="changelog-title">Emojis, stickers, invites, and webhooks</span><span class="changelog-count">16</span></summary>
+## 2020 {#year-2020}
 
-- Added `$emojiData[]`.
-- Added [`$modifyEmoji[]`](./bdscript/modifyEmoji.md).
-- Added [`$appEmoji[]`](./bdscript/appEmoji.md).
-- Added [`$addAppEmoji[]`](./bdscript/addAppEmoji.md).
-- Added [`$deleteAppEmoji[]`](./bdscript/deleteAppEmoji.md).
-- Added [`$serverStickers[]`](./bdscript/serverStickers.md).
-- Added [`$stickerData[]`](./bdscript/stickerData.md).
-- Added [`$modifySticker[]`](./bdscript/modifySticker.md).
-- Added [`$createInvite[]`](./bdscript/createInvite.md).
-- Added [`$deleteInvite[]`](./bdscript/deleteInvite.md).
-- Added [`$serverInvites[]`](./bdscript/serverInvites.md).
-- Added [`$channelInvites[]`](./bdscript/channelInvites.md).
-- Added [`$webhookModify[]`](./bdscript/webhookModify.md).
-- Added [`$channelWebhooks[]`](./bdscript/channelWebhooks.md).
-- Added [`$webhookEditMessage[]`](./bdscript/webhookEditMessage.md).
-- Added [`$webhookDeleteMessage[]`](./bdscript/webhookDeleteMessage.md).
+### December {#month-2020-12}
+<section class="changelog-month" data-date="2020-12" data-year="2020">
+<section class="changelog-topic-group" data-search="bdscript functions"><h4>BDScript functions</h4><div class="changelog-function-group" data-type="Fix" data-search="bdscript functions fix $time[] timezones in has been fixed $getleaderboardvalue[] for"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><p class="changelog-function-context">Timezones in has been fixed; for</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$time[] bdscript functions timezones in has been fixed timezones in $time[] has been fixed" href="./bdscript/time.html"><code>$time[]</code></a><a class="changelog-function-chip" data-search="$getleaderboardvalue[] bdscript functions for fix for $getleaderboardvalue[]" href="./bdscript/getLeaderboardValue.html"><code>$getLeaderboardValue[]</code></a></div></div><div class="changelog-function-group" data-type="New" data-search="bdscript functions new $botleave  $resetuservar[] userid option to $serverowner serverid option to $premiumexpiretime[] "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><p class="changelog-function-context">userID option to; serverID option to</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$botleave bdscript functions added $botleave[]" href="./bdscript/botLeave.html"><code>$botLeave</code></a><a class="changelog-function-chip" data-search="$resetuservar[] bdscript functions userid option to added userid option to $resetuservar" href="./bdscript/resetUserVar.html"><code>$resetUserVar[]</code></a><a class="changelog-function-chip" data-search="$serverowner bdscript functions serverid option to added serverid option to $serverowner" href="./bdscript/serverOwner.html"><code>$serverOwner</code></a><a class="changelog-function-chip" data-search="$premiumexpiretime[] bdscript functions added $premiumexpiretime" href="./bdscript/premiumExpireTime.html"><code>$premiumExpireTime[]</code></a></div></div></section><ul class="changelog-entry-list"><li class="changelog-entry" data-type="Improved" data-search="product updates discord api version updated discord api version"><span class="changelog-type-tag changelog-type-improved" data-type="Improved">Improved</span><span class="changelog-entry-copy">Discord API version</span></li><li class="changelog-entry" data-type="New" data-search="product updates competing presence added competing presence"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><span class="changelog-entry-copy">Competing presence</span></li></ul>
+</section>
 
+<details class="changelog-year-archive" id="archive-2020">
+<summary>Earlier in 2020<span>11 months</span></summary>
+
+### November {#month-2020-11}
+<section class="changelog-month" data-date="2020-11" data-year="2020">
+<section class="changelog-topic-group" data-search="bdscript functions"><h4>BDScript functions</h4><div class="changelog-function-group" data-type="Fix" data-search="bdscript functions fix $servercount in bot status"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><p class="changelog-function-context">in bot status</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$servercount bdscript functions in bot status fixed $servercount in bot status" href="./bdscript/serverCount.html"><code>$serverCount</code></a></div></div><div class="changelog-function-group" data-type="New" data-search="bdscript functions new $getleaderboardvalue[]  $awaitreactions[] "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$getleaderboardvalue[] bdscript functions added $getleaderboardvalue[]" href="./bdscript/getLeaderboardValue.html"><code>$getLeaderboardValue[]</code></a><a class="changelog-function-chip" data-search="$awaitreactions[] bdscript functions added $awaitreactions[]" href="./premium/awaitReactions.html"><code>$awaitReactions[]</code></a></div></div></section><ul class="changelog-entry-list"><li class="changelog-entry" data-type="Fix" data-search="product updates disappearing bot status fixed disappearing bot status"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">disappearing bot status</span></li><li class="changelog-entry" data-type="Improved" data-search="product updates caching improved caching"><span class="changelog-type-tag changelog-type-improved" data-type="Improved">Improved</span><span class="changelog-entry-copy">caching</span></li><li class="changelog-entry" data-type="App" data-search="product updates functions that require privileged intents are now marked accordingly functions that require privileged intents are now marked accordingly"><span class="changelog-type-tag changelog-type-app" data-type="App">App</span><span class="changelog-entry-copy">Functions that require privileged intents are now marked accordingly</span></li><li class="changelog-entry" data-type="App" data-search="product updates awaited commands are now available for everyone awaited commands are now available for everyone"><span class="changelog-type-tag changelog-type-app" data-type="App">App</span><span class="changelog-entry-copy">Awaited commands are now available for everyone</span></li><li class="changelog-entry" data-type="New" data-search="product updates awaited reactions added awaited reactions"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><span class="changelog-entry-copy">awaited reactions</span></li><li class="changelog-entry" data-type="Fix" data-search="product updates problems with dms fixed problems with dms"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">problems with DMs</span></li></ul>
+</section>
+
+### October {#month-2020-10}
+<section class="changelog-month" data-date="2020-10" data-year="2020">
+<section class="changelog-topic-group" data-search="bdscript functions"><h4>BDScript functions</h4><div class="changelog-function-group" data-type="New" data-search="bdscript functions new $editembedin[]  $awaitreactions[] for premium bots $usedemoji "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><p class="changelog-function-context">for premium bots</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$editembedin[] bdscript functions added $editembedin[]" href="./bdscript/editEmbedIn.html"><code>$editEmbedIn[]</code></a><a class="changelog-function-chip" data-search="$awaitreactions[] bdscript functions for premium bots added $awaitreactions[] for premium bots" href="./premium/awaitReactions.html"><code>$awaitReactions[]</code></a><a class="changelog-function-chip" data-search="$usedemoji bdscript functions added $usedemoji" href="./premium/usedEmoji.html"><code>$usedEmoji</code></a></div></div><div class="changelog-function-group" data-type="Fix" data-search="bdscript functions fix $randommention  $randomuser  $randomuserid  $serververificationlvl not working on very high verification servers"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><p class="changelog-function-context">not working on very high verification servers</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$randommention bdscript functions fixed $randommention, $randomuser and $randomuserid" href="./bdscript/randomMention.html"><code>$randomMention</code></a><a class="changelog-function-chip" data-search="$randomuser bdscript functions fixed $randommention, $randomuser and $randomuserid" href="./bdscript/randomUser.html"><code>$randomUser</code></a><a class="changelog-function-chip" data-search="$randomuserid bdscript functions fixed $randommention, $randomuser and $randomuserid" href="./bdscript/randomUserID.html"><code>$randomUserID</code></a><a class="changelog-function-chip" data-search="$serververificationlvl bdscript functions not working on very high verification servers fixed $serververificationlvl not working on very high verification servers" href="./bdscript/serverVerificationLvl.html"><code>$serverVerificationLvl</code></a></div></div><div class="changelog-function-group" data-type="Improved" data-search="bdscript functions improved $deletecommand sends an error now"><span class="changelog-type-tag changelog-type-improved" data-type="Improved">Improved</span><p class="changelog-function-context">sends an error now</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$deletecommand bdscript functions sends an error now $deletecommand sends an error now" href="./bdscript/deletecommand.html"><code>$deletecommand</code></a></div></div></section><ul class="changelog-entry-list"><li class="changelog-entry" data-type="Improved" data-search="product updates optimized memory usage optimized memory usage"><span class="changelog-type-tag changelog-type-improved" data-type="Improved">Improved</span><span class="changelog-entry-copy">Optimized memory usage</span></li><li class="changelog-entry" data-type="New" data-search="product updates member presence intents added member and presence intents"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><span class="changelog-entry-copy">member presence intents</span></li><li class="changelog-entry" data-type="New" data-search="product updates serverid field to server variables added serverid field to server variables"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><span class="changelog-entry-copy">serverID field to server variables</span></li><li class="changelog-entry" data-type="Improved" data-search="product updates allowed using awaited functions in awaited commands allowed using awaited functions in awaited commands"><span class="changelog-type-tag changelog-type-improved" data-type="Improved">Improved</span><span class="changelog-entry-copy">Allowed using awaited functions in awaited commands</span></li><li class="changelog-entry" data-type="Fix" data-search="product updates leaderboards fixed leaderboards"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">leaderboards</span></li><li class="changelog-entry" data-type="Fix" data-search="product updates reconnecting bots to gateway fixed reconnecting bots to gateway"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">reconnecting bots to gateway</span></li></ul>
+</section>
+
+### September {#month-2020-09}
+<section class="changelog-month" data-date="2020-09" data-year="2020">
+<section class="changelog-topic-group" data-search="bdscript functions"><h4>BDScript functions</h4><div class="changelog-function-group" data-type="New" data-search="bdscript functions new $ignoretriggercase for premium bots"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><p class="changelog-function-context">for premium bots</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$ignoretriggercase bdscript functions for premium bots added $ignoretriggercase for premium bots" href="./premium/ignoreTriggerCase.html"><code>$ignoreTriggerCase</code></a></div></div><div class="changelog-function-group" data-type="Removed" data-search="bdscript functions removed $finduser[] are no longer case sensitive $findrole[] are no longer case sensitive"><span class="changelog-type-tag changelog-type-removed" data-type="Removed">Removed</span><p class="changelog-function-context">are no longer case sensitive</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$finduser[] bdscript functions are no longer case sensitive $finduser[] &amp; $findrole[] are no longer case sensitive" href="./bdscript/findUser.html"><code>$findUser[]</code></a><a class="changelog-function-chip" data-search="$findrole[] bdscript functions are no longer case sensitive $finduser[] &amp; $findrole[] are no longer case sensitive" href="./bdscript/findRole.html"><code>$findRole[]</code></a></div></div><div class="changelog-function-group" data-type="Improved" data-search="bdscript functions improved $finduser[] returns authorid if no user found"><span class="changelog-type-tag changelog-type-improved" data-type="Improved">Improved</span><p class="changelog-function-context">returns authorID if no user found</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$finduser[] bdscript functions returns authorid if no user found $finduser[] returns authorid if no user found" href="./bdscript/findUser.html"><code>$findUser[]</code></a></div></div></section><ul class="changelog-entry-list"><li class="changelog-entry" data-type="Fix" data-search="product updates caching guilds fixed caching guilds"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">caching guilds</span></li><li class="changelog-entry" data-type="New" data-search="product updates awaited commands for premium bots added awaited commands for premium bots"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><span class="changelog-entry-copy">awaited commands for premium bots</span></li><li class="changelog-entry" data-type="Fix" data-search="product updates weird brackets in embeds fixed weird brackets in embeds"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">weird brackets in embeds</span></li><li class="changelog-entry" data-type="New" data-search="product updates trigger list in the app added trigger list in the app"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><span class="changelog-entry-copy">trigger list in the app</span></li></ul>
+</section>
+
+### August {#month-2020-08}
+<section class="changelog-month" data-date="2020-08" data-year="2020">
+<section class="changelog-topic-group" data-search="bdscript functions"><h4>BDScript functions</h4><div class="changelog-function-group" data-type="Fix" data-search="bdscript functions fix $ismentionable[]  $ishoisted[]  $argcount[] "><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$ismentionable[] bdscript functions fixed $ismentionable[]" href="./bdscript/isMentionable.html"><code>$isMentionable[]</code></a><a class="changelog-function-chip" data-search="$ishoisted[] bdscript functions fixed $ishoisted[]" href="./bdscript/isHoisted.html"><code>$isHoisted[]</code></a><a class="changelog-function-chip" data-search="$argcount[] bdscript functions fixed $argcount[]" href="./bdscript/argCount.html"><code>$argCount[]</code></a></div></div><div class="changelog-function-group" data-type="New" data-search="bdscript functions new $removesplittextelement[]  $finduser[]  $findrole[]  $disablespecialescaping "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$removesplittextelement[] bdscript functions added $removesplittextelement[]" href="./bdscript/removeSplitTextElement.html"><code>$removeSplitTextElement[]</code></a><a class="changelog-function-chip" data-search="$finduser[] bdscript functions added $finduser[]" href="./bdscript/findUser.html"><code>$findUser[]</code></a><a class="changelog-function-chip" data-search="$findrole[] bdscript functions added $findrole[]" href="./bdscript/findRole.html"><code>$findRole[]</code></a><a class="changelog-function-chip" data-search="$disablespecialescaping bdscript functions added $disablespecialescaping" href="./bdscript/disableSpecialEscaping.html"><code>$disableSpecialEscaping</code></a></div></div><div class="changelog-function-group" data-type="Removed" data-search="bdscript functions removed $useravatar[] no longer stops code execution"><span class="changelog-type-tag changelog-type-removed" data-type="Removed">Removed</span><p class="changelog-function-context">no longer stops code execution</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$useravatar[] bdscript functions no longer stops code execution $useravatar[] no longer stops code execution" href="./bdscript/userAvatar.html"><code>$userAvatar[]</code></a></div></div></section><ul class="changelog-entry-list"><li class="changelog-entry" data-type="App" data-search="product updates migrated to the new infrastructure (new database api) migrated to the new infrastructure (new database and api)"><span class="changelog-type-tag changelog-type-app" data-type="App">App</span><span class="changelog-entry-copy">Migrated to the new infrastructure (new database API)</span></li><li class="changelog-entry" data-type="App" data-search="product updates premium released premium released"><span class="changelog-type-tag changelog-type-app" data-type="App">App</span><span class="changelog-entry-copy">Premium released</span></li></ul>
+</section>
+
+### July {#month-2020-07}
+<section class="changelog-month" data-date="2020-07" data-year="2020">
+<section class="changelog-topic-group" data-search="bdscript functions"><h4>BDScript functions</h4><div class="changelog-function-group" data-type="Improved" data-search="bdscript functions improved $splittext[] renamed to to avoid confusion _( still works)_ $getsplittext[] renamed to to avoid confusion _( still works)_"><span class="changelog-type-tag changelog-type-improved" data-type="Improved">Improved</span><p class="changelog-function-context">Renamed to to avoid confusion _( still works)_</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$splittext[] bdscript functions renamed to to avoid confusion _( still works)_ renamed $splittext[] to $getsplittext[] to avoid confusion _($splittext[] still works)_" href="./bdscript/splitText.html"><code>$splitText[]</code></a><span class="changelog-function-chip is-unlinked" aria-label="$getSplitText[]; no wiki page is available" data-search="$getsplittext[] bdscript functions renamed to to avoid confusion _( still works)_ renamed $splittext[] to $getsplittext[] to avoid confusion _($splittext[] still works)_" title="No wiki page is available"><code>$getSplitText[]</code></span></div></div><div class="changelog-function-group" data-type="New" data-search="bdscript functions new $joinsplittext[]  $getinviteinfo[]  $guildid  $gettextsplitlength "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$joinsplittext[] bdscript functions added $joinsplittext[]" href="./bdscript/joinSplitText.html"><code>$joinSplitText[]</code></a><a class="changelog-function-chip" data-search="$getinviteinfo[] bdscript functions added $getinviteinfo[]" href="./bdscript/getInviteInfo.html"><code>$getInviteInfo[]</code></a><a class="changelog-function-chip" data-search="$guildid bdscript functions added $guildid[]" href="./bdscript/guildID.html"><code>$guildID</code></a><a class="changelog-function-chip" data-search="$gettextsplitlength bdscript functions added $gettextsplitlength" href="./bdscript/getTextSplitLength.html"><code>$getTextSplitLength</code></a></div></div><div class="changelog-function-group" data-type="Fix" data-search="bdscript functions fix $numberseparator[] in the bot&#39;s status"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><p class="changelog-function-context">in the bot&#39;s status</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$numberseparator[] bdscript functions in the bot&#39;s status fixed $numberseparator[] in the bot&#39;s status" href="./bdscript/numberSeparator.html"><code>$numberSeparator[]</code></a></div></div><div class="changelog-function-group" data-type="Removed" data-search="bdscript functions removed $roleid[] no longer stop code execution $channelid no longer stop code execution"><span class="changelog-type-tag changelog-type-removed" data-type="Removed">Removed</span><p class="changelog-function-context">no longer stop code execution</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$roleid[] bdscript functions no longer stop code execution $roleid[] and $channelid[] no longer stop code execution" href="./bdscript/roleID.html"><code>$roleID[]</code></a><a class="changelog-function-chip" data-search="$channelid bdscript functions no longer stop code execution $roleid[] and $channelid[] no longer stop code execution" href="./bdscript/channelID.html"><code>$channelID</code></a></div></div></section><ul class="changelog-entry-list"><li class="changelog-entry" data-type="App" data-search="product updates enabled bdscript unstable for callbacks enabled bdscript unstable for callbacks"><span class="changelog-type-tag changelog-type-app" data-type="App">App</span><span class="changelog-entry-copy">Enabled BDScript Unstable for callbacks</span></li></ul>
+</section>
+
+### June {#month-2020-06}
+<section class="changelog-month" data-date="2020-06" data-year="2020">
+<section class="changelog-topic-group" data-search="bdscript functions"><h4>BDScript functions</h4><div class="changelog-function-group" data-type="Fix" data-search="bdscript functions fix $getreactions[] in bdscript unstable $modifychannel[] (random slowmodes added on channels)"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><p class="changelog-function-context">in BDScript Unstable; (random slowmodes added on channels)</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$getreactions[] bdscript functions in bdscript unstable fixed $getreactions[] in bdscript unstable" href="./bdscript/getReactions.html"><code>$getReactions[]</code></a><a class="changelog-function-chip" data-search="$modifychannel[] bdscript functions (random slowmodes added on channels) fixed $modifychannel[] (random slowmodes added on channels)" href="./bdscript/modifyChannel.html"><code>$modifyChannel[]</code></a></div></div></section><ul class="changelog-entry-list"><li class="changelog-entry" data-type="Fix" data-search="product updates bracket escaping for some commands in bdscript unstable fixed bracket escaping for some commands in bdscript unstable"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">bracket escaping for some commands in BDScript Unstable</span></li></ul>
+</section>
+
+### May {#month-2020-05}
+<section class="changelog-month" data-date="2020-05" data-year="2020">
+<section class="changelog-topic-group" data-search="callbacks"><h4>Callbacks</h4><div class="changelog-function-group" data-type="Fix" data-search="callbacks fix $onlybotperms[] "><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$onlybotperms[] callbacks fixed $onlybotperms[]" href="./bdscript/onlyBotPerms.html"><code>$onlyBotPerms[]</code></a></div></div></section><section class="changelog-topic-group" data-search="bdscript functions"><h4>BDScript functions</h4><div class="changelog-function-group" data-type="New" data-search="bdscript functions new $botlistdescription[]  $botlisthide "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$botlistdescription[] bdscript functions added $botlistdescription[] and $botlisthide" href="./bdscript/botListDescription.html"><code>$botListDescription[]</code></a><a class="changelog-function-chip" data-search="$botlisthide bdscript functions added $botlistdescription[] and $botlisthide" href="./bdscript/botListHide.html"><code>$botListHide</code></a></div></div><div class="changelog-function-group" data-type="Fix" data-search="bdscript functions fix $servernames brackets issue in"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><p class="changelog-function-context">brackets issue in</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$servernames bdscript functions brackets issue in fixed brackets issue in $servernames" href="./bdscript/serverNames.html"><code>$serverNames</code></a></div></div></section><ul class="changelog-entry-list"><li class="changelog-entry" data-type="App" data-search="product updates bot designer list open beta bot designer list open beta"><span class="changelog-type-tag changelog-type-app" data-type="App">App</span><span class="changelog-entry-copy">Bot Designer List Open Beta</span></li><li class="changelog-entry" data-type="Fix" data-search="product updates other bug fixing for bot designer bot designer list other bug fixing for bot designer and bot designer list"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">Other bug fixing for Bot Designer Bot Designer List</span></li></ul>
+</section>
+
+### April {#month-2020-04}
+<section class="changelog-month" data-date="2020-04" data-year="2020">
+<section class="changelog-topic-group" data-search="bdscript functions"><h4>BDScript functions</h4><div class="changelog-function-group" data-type="Fix" data-search="bdscript functions fix $servericon  $addfield[]  $getservervar[] error message in when provided variable does not exist $userid[] to not stop code execution, if user is not found $isadmin[] "><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><p class="changelog-function-context">error message in when provided variable does not exist; to not stop code execution, if user is not found</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$servericon bdscript functions fixed $servericon" href="./bdscript/serverIcon.html"><code>$serverIcon</code></a><a class="changelog-function-chip" data-search="$addfield[] bdscript functions fixed $addfield[]" href="./bdscript/addField.html"><code>$addField[]</code></a><a class="changelog-function-chip" data-search="$getservervar[] bdscript functions error message in when provided variable does not exist added error message in $getservervar[] when provided variable does not exist" href="./bdscript/getServerVar.html"><code>$getServerVar[]</code></a><a class="changelog-function-chip" data-search="$userid[] bdscript functions to not stop code execution, if user is not found fixed $userid[] to not stop code execution, if user is not found" href="./bdscript/userID.html"><code>$userID[]</code></a><a class="changelog-function-chip" data-search="$isadmin[] bdscript functions fixed $isadmin[]" href="./bdscript/isAdmin.html"><code>$isAdmin[]</code></a></div></div><div class="changelog-function-group" data-type="New" data-search="bdscript functions new $changecooldowntime[]  $botleave "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$changecooldowntime[] bdscript functions added $changecooldowntime[]" href="./bdscript/changeCooldownTime.html"><code>$changeCooldownTime[]</code></a><a class="changelog-function-chip" data-search="$botleave bdscript functions added $botleave" href="./bdscript/botLeave.html"><code>$botLeave</code></a></div></div><div class="changelog-function-group" data-type="Removed" data-search="bdscript functions removed $clear permission check from command"><span class="changelog-type-tag changelog-type-removed" data-type="Removed">Removed</span><p class="changelog-function-context">permission check from command</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$clear bdscript functions permission check from command removed permission check from $clear command." href="./bdscript/clear.html"><code>$clear</code></a></div></div></section><section class="changelog-topic-group" data-search="callbacks"><h4>Callbacks</h4><div class="changelog-function-group" data-type="App" data-search="callbacks app $randomuserid disabled, in $deletein[] disabled, in $dm disabled, in $onmessagedelete[] disabled, in"><span class="changelog-type-tag changelog-type-app" data-type="App">App</span><p class="changelog-function-context">Disabled, in</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$randomuserid callbacks disabled, in disabled $randomuserid, $&#39;randomuserid, $deletein and $dm in $onmessagedelete" href="./bdscript/randomUserID.html"><code>$randomUserID</code></a><a class="changelog-function-chip" data-search="$deletein[] callbacks disabled, in disabled $randomuserid, $&#39;randomuserid, $deletein and $dm in $onmessagedelete" href="./bdscript/deleteIn.html"><code>$deleteIn[]</code></a><a class="changelog-function-chip" data-search="$dm callbacks disabled, in disabled $randomuserid, $&#39;randomuserid, $deletein and $dm in $onmessagedelete" href="./bdscript/dm.html"><code>$dm</code></a><a class="changelog-function-chip" data-search="$onmessagedelete[] callbacks disabled, in disabled $randomuserid, $&#39;randomuserid, $deletein and $dm in $onmessagedelete" href="./callbacks/onMessageDelete.html"><code>$onMessageDelete[]</code></a></div></div></section>
+</section>
+
+### March {#month-2020-03}
+<section class="changelog-month" data-date="2020-03" data-year="2020">
+<section class="changelog-topic-group" data-search="bdscript functions"><h4>BDScript functions</h4><div class="changelog-function-group" data-type="New" data-search="bdscript functions new $getreactions[]  $userreacted[]  $charcount[]  $clearreactions[]  $getmessage[] new options to $checkcontains[]  $addemoji[]  $unbanid  $hasrole[] "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><p class="changelog-function-context">new options to</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$getreactions[] bdscript functions added $getreactions[] and $userreacted[]" href="./bdscript/getReactions.html"><code>$getReactions[]</code></a><a class="changelog-function-chip" data-search="$userreacted[] bdscript functions added $getreactions[] and $userreacted[]" href="./bdscript/userReacted.html"><code>$userReacted[]</code></a><a class="changelog-function-chip" data-search="$charcount[] bdscript functions added $charcount[]" href="./bdscript/charCount.html"><code>$charCount[]</code></a><a class="changelog-function-chip" data-search="$clearreactions[] bdscript functions added $clearreactions[]" href="./bdscript/clearReactions.html"><code>$clearReactions[]</code></a><a class="changelog-function-chip" data-search="$getmessage[] bdscript functions new options to added new options to $getmessage[]" href="./bdscript/getMessage.html"><code>$getMessage[]</code></a><a class="changelog-function-chip" data-search="$checkcontains[] bdscript functions added $checkcontains[]" href="./bdscript/checkContains.html"><code>$checkContains[]</code></a><a class="changelog-function-chip" data-search="$addemoji[] bdscript functions added $addemoji[]" href="./bdscript/addEmoji.html"><code>$addEmoji[]</code></a><a class="changelog-function-chip" data-search="$unbanid bdscript functions added $unbanid[]" href="./bdscript/unbanID.html"><code>$unbanID</code></a><a class="changelog-function-chip" data-search="$hasrole[] bdscript functions added $hasrole[]" href="./bdscript/hasRole.html"><code>$hasRole[]</code></a></div></div><div class="changelog-function-group" data-type="Fix" data-search="bdscript functions fix $getmessage[] brackets in $modifychannel[] adding slowmode when using $nomentionmessage the bug with $ command prefix $message the bug with $ command prefix"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><p class="changelog-function-context">brackets in; adding slowmode when using; the bug with $ command prefix</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$getmessage[] bdscript functions brackets in fixed brackets in $getmessage[]" href="./bdscript/getMessage.html"><code>$getMessage[]</code></a><a class="changelog-function-chip" data-search="$modifychannel[] bdscript functions adding slowmode when using fixed adding slowmode when using $modifychannel[]" href="./bdscript/modifyChannel.html"><code>$modifyChannel[]</code></a><a class="changelog-function-chip" data-search="$nomentionmessage bdscript functions the bug with $ command prefix fixed the bug with $ command prefix and $nomentionmessage" href="./bdscript/noMentionMessage.html"><code>$noMentionMessage</code></a><a class="changelog-function-chip" data-search="$message bdscript functions the bug with $ command prefix fixed the bug with $ command prefix and $message" href="./bdscript/message.html"><code>$message</code></a></div></div></section><section class="changelog-topic-group" data-search="product updates"><h4>Product updates</h4><div class="changelog-function-group" data-type="New" data-search="product updates new $random  $randomtext[]  $randomuser  $randommention  $randomuserid  $randomstring[] "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$random product updates $&#39;random[] and $&#39;random" href="./bdscript/random.html"><code>$random</code></a><a class="changelog-function-chip" data-search="$randomtext[] product updates $&#39;randomtext[]" href="./bdscript/randomText.html"><code>$randomText[]</code></a><a class="changelog-function-chip" data-search="$randomuser product updates $&#39;randomuser" href="./bdscript/randomUser.html"><code>$randomUser</code></a><a class="changelog-function-chip" data-search="$randommention product updates $&#39;randommention" href="./bdscript/randomMention.html"><code>$randomMention</code></a><a class="changelog-function-chip" data-search="$randomuserid product updates $&#39;randomuserid" href="./bdscript/randomUserID.html"><code>$randomUserID</code></a><a class="changelog-function-chip" data-search="$randomstring[] product updates $&#39;randomstring[]" href="./bdscript/randomString.html"><code>$randomString[]</code></a></div></div></section><section class="changelog-topic-group" data-search="callbacks"><h4>Callbacks</h4><div class="changelog-function-group" data-type="App" data-search="callbacks app $onlyperms[] changed behaviour of command"><span class="changelog-type-tag changelog-type-app" data-type="App">App</span><p class="changelog-function-context">Changed behaviour of command</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$onlyperms[] callbacks changed behaviour of command changed behaviour of $onlyperms[] command" href="./bdscript/onlyPerms.html"><code>$onlyPerms[]</code></a></div></div><div class="changelog-function-group" data-type="Fix" data-search="callbacks fix $onlyperms[] "><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$onlyperms[] callbacks fixed $onlyperms[]" href="./bdscript/onlyPerms.html"><code>$onlyPerms[]</code></a></div></div></section><ul class="changelog-entry-list"><li class="changelog-entry" data-type="App" data-search="product updates new command interpreter new command interpreter"><span class="changelog-type-tag changelog-type-app" data-type="App">App</span><span class="changelog-entry-copy">New command interpreter</span></li><li class="changelog-entry" data-type="New" data-search="product updates to new parser added to new parser:"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><span class="changelog-entry-copy">to new parser</span></li><li class="changelog-entry" data-type="Improved" data-search="product updates optimized the leaderboard commands optimized the leaderboard commands"><span class="changelog-type-tag changelog-type-improved" data-type="Improved">Improved</span><span class="changelog-entry-copy">Optimized the leaderboard commands</span></li><li class="changelog-entry" data-type="Fix" data-search="product updates permissions in some commands fixed permissions in some commands"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">permissions in some commands</span></li></ul>
+</section>
+
+### February {#month-2020-02}
+<section class="changelog-month" data-date="2020-02" data-year="2020">
+<section class="changelog-topic-group" data-search="bdscript functions"><h4>BDScript functions</h4><div class="changelog-function-group" data-type="Fix" data-search="bdscript functions fix $addfield[] errors in $replacetext[] bug with inside $description[] bug with inside $changeusernamewithid[] stopping command when throws an exception $changeusername[] stopping command when throws an exception $message brackets issue in $nomentionmessage brackets issue in $globaluserleaderboard[] "><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><p class="changelog-function-context">errors in; bug with inside; stopping command when throws an exception; brackets issue in</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$addfield[] bdscript functions errors in fixed errors in $addfield" href="./bdscript/addField.html"><code>$addField[]</code></a><a class="changelog-function-chip" data-search="$replacetext[] bdscript functions bug with inside fixed bug with $replacetext[] inside $description" href="./bdscript/replaceText.html"><code>$replaceText[]</code></a><a class="changelog-function-chip" data-search="$description[] bdscript functions bug with inside fixed bug with $replacetext[] inside $description" href="./bdscript/description.html"><code>$description[]</code></a><a class="changelog-function-chip" data-search="$changeusernamewithid[] bdscript functions stopping command when throws an exception fixed stopping command when $changeusernamewithid[] or $changeusername[] throws an exception" href="./bdscript/changeUsernameWithID.html"><code>$changeUsernameWithID[]</code></a><a class="changelog-function-chip" data-search="$changeusername[] bdscript functions stopping command when throws an exception fixed stopping command when $changeusernamewithid[] or $changeusername[] throws an exception" href="./bdscript/changeUsername.html"><code>$changeUsername[]</code></a><a class="changelog-function-chip" data-search="$message bdscript functions brackets issue in fixed brackets issue in $message and $nomentionmessage" href="./bdscript/message.html"><code>$message</code></a><a class="changelog-function-chip" data-search="$nomentionmessage bdscript functions brackets issue in fixed brackets issue in $message and $nomentionmessage" href="./bdscript/noMentionMessage.html"><code>$noMentionMessage</code></a><a class="changelog-function-chip" data-search="$globaluserleaderboard[] bdscript functions fixed $globaluserleaderboard[]" href="./bdscript/globalUserLeaderboard.html"><code>$globalUserLeaderboard[]</code></a></div></div><div class="changelog-function-group" data-type="New" data-search="bdscript functions new $serverregion  $serverowner  $emotecount  $ismentionable[]  $ishoisted[]  $servericon  $isvalidhex[]  $isadmin[]  $serververificationlvl  $modifyroleperms[]  $isuserdmenabled[]  $mentioned[] new option to $argcount[]  $roleexists[]  $varexisterror[] "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><p class="changelog-function-context">new option to</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$serverregion bdscript functions added $serverregion" href="./bdscript/serverRegion.html"><code>$serverRegion</code></a><a class="changelog-function-chip" data-search="$serverowner bdscript functions added $serverowner" href="./bdscript/serverOwner.html"><code>$serverOwner</code></a><a class="changelog-function-chip" data-search="$emotecount bdscript functions added $emotecount" href="./bdscript/emoteCount.html"><code>$emoteCount</code></a><a class="changelog-function-chip" data-search="$ismentionable[] bdscript functions added $ismentionable[]" href="./bdscript/isMentionable.html"><code>$isMentionable[]</code></a><a class="changelog-function-chip" data-search="$ishoisted[] bdscript functions added $ishoisted[]" href="./bdscript/isHoisted.html"><code>$isHoisted[]</code></a><a class="changelog-function-chip" data-search="$servericon bdscript functions added $servericon[]" href="./bdscript/serverIcon.html"><code>$serverIcon</code></a><a class="changelog-function-chip" data-search="$isvalidhex[] bdscript functions added $isvalidhex[]" href="./bdscript/isValidHex.html"><code>$isValidHex[]</code></a><a class="changelog-function-chip" data-search="$isadmin[] bdscript functions added $isadmin[]" href="./bdscript/isAdmin.html"><code>$isAdmin[]</code></a><a class="changelog-function-chip" data-search="$serververificationlvl bdscript functions added $serververificationlvl" href="./bdscript/serverVerificationLvl.html"><code>$serverVerificationLvl</code></a><a class="changelog-function-chip" data-search="$modifyroleperms[] bdscript functions added $modifyroleperms[]" href="./bdscript/modifyRolePerms.html"><code>$modifyRolePerms[]</code></a><a class="changelog-function-chip" data-search="$isuserdmenabled[] bdscript functions added $isuserdmenabled[]" href="./bdscript/isUserDMEnabled.html"><code>$isUserDMEnabled[]</code></a><a class="changelog-function-chip" data-search="$mentioned[] bdscript functions new option to added new option to $mentioned[]" href="./bdscript/mentioned.html"><code>$mentioned[]</code></a><a class="changelog-function-chip" data-search="$argcount[] bdscript functions added $argcount[]" href="./bdscript/argCount.html"><code>$argCount[]</code></a><a class="changelog-function-chip" data-search="$roleexists[] bdscript functions added $roleexists[] and $roleexists[]" href="./bdscript/roleExists.html"><code>$roleExists[]</code></a><a class="changelog-function-chip" data-search="$varexisterror[] bdscript functions added $varexisterror[]" href="./bdscript/varExistError.html"><code>$varExistError[]</code></a></div></div><div class="changelog-function-group" data-type="Improved" data-search="bdscript functions improved $userid[] does not require discriminator now"><span class="changelog-type-tag changelog-type-improved" data-type="Improved">Improved</span><p class="changelog-function-context">does not require discriminator now</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$userid[] bdscript functions does not require discriminator now $userid[] does not require discriminator now" href="./bdscript/userID.html"><code>$userID[]</code></a></div></div><div class="changelog-function-group" data-type="App" data-search="bdscript functions app $discriminator[] when userid is not provided in, the author&#39;s id will be used $repeatmessage[] won&#39;t send an error when there is 0 provided"><span class="changelog-type-tag changelog-type-app" data-type="App">App</span><p class="changelog-function-context">When userID is not provided in, the author&#39;s ID will be used; won&#39;t send an error when there is 0 provided</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$discriminator[] bdscript functions when userid is not provided in, the author&#39;s id will be used when userid is not provided in $discriminator[], the author&#39;s id will be used" href="./bdscript/discriminator.html"><code>$discriminator[]</code></a><a class="changelog-function-chip" data-search="$repeatmessage[] bdscript functions won&#39;t send an error when there is 0 provided $repeatmessage[] won&#39;t send an error when there is 0 provided" href="./bdscript/repeatMessage.html"><code>$repeatMessage[]</code></a></div></div><div class="changelog-function-group" data-type="Removed" data-search="bdscript functions removed $kick permissions check for function"><span class="changelog-type-tag changelog-type-removed" data-type="Removed">Removed</span><p class="changelog-function-context">permissions check for function</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$kick bdscript functions permissions check for function removed permissions check for $kick[] function" href="./bdscript/kick.html"><code>$kick</code></a></div></div></section><ul class="changelog-entry-list"><li class="changelog-entry" data-type="Fix" data-search="product updates suppressing errors in some variable commands fixed suppressing errors in some variable commands"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">suppressing errors in some variable commands</span></li></ul>
+</section>
+
+### January {#month-2020-01}
+<section class="changelog-month" data-date="2020-01" data-year="2020">
+<section class="changelog-topic-group" data-search="bdscript functions"><h4>BDScript functions</h4><div class="changelog-function-group" data-type="New" data-search="bdscript functions new $isnumber[]  $embedsuppresserrors[]  $getservervar[] in command&#39;s name for premium bots $numberseparator[] custom separators to $isbot[]  $takerole[] userid option to $replacetext[] multi-line support for $touppercase[]  $tolowercase[]  $modifychannelperms[] roleid userid to $authorofmessage[]  $userid[]  $textsplit[] multi-line support for"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><p class="changelog-function-context">in command&#39;s name for premium bots; custom separators to; userID option to; multi-line support for; roleID userID to</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$isnumber[] bdscript functions added $isnumber[]" href="./bdscript/isNumber.html"><code>$isNumber[]</code></a><a class="changelog-function-chip" data-search="$embedsuppresserrors[] bdscript functions added $embedsuppresserrors[]" href="./bdscript/embedSuppressErrors.html"><code>$embedSuppressErrors[]</code></a><a class="changelog-function-chip" data-search="$getservervar[] bdscript functions in command&#39;s name for premium bots added $getservervar[] in command&#39;s name for premium bots" href="./bdscript/getServerVar.html"><code>$getServerVar[]</code></a><a class="changelog-function-chip" data-search="$numberseparator[] bdscript functions custom separators to added custom separators to $numberseparator[]" href="./bdscript/numberSeparator.html"><code>$numberSeparator[]</code></a><a class="changelog-function-chip" data-search="$isbot[] bdscript functions added $isbot[]" href="./bdscript/isBot.html"><code>$isBot[]</code></a><a class="changelog-function-chip" data-search="$takerole[] bdscript functions userid option to added userid option to $takerole[]" href="./bdscript/takeRole.html"><code>$takeRole[]</code></a><a class="changelog-function-chip" data-search="$replacetext[] bdscript functions multi-line support for added multi-line support for $replacetext[]" href="./bdscript/replaceText.html"><code>$replaceText[]</code></a><a class="changelog-function-chip" data-search="$touppercase[] bdscript functions added $touppercase[] and $tolowercase[]" href="./bdscript/toUppercase.html"><code>$toUppercase[]</code></a><a class="changelog-function-chip" data-search="$tolowercase[] bdscript functions added $touppercase[] and $tolowercase[]" href="./bdscript/toLowercase.html"><code>$toLowercase[]</code></a><a class="changelog-function-chip" data-search="$modifychannelperms[] bdscript functions roleid userid to added roleid and userid to $modifychannelperms[]" href="./bdscript/modifyChannelPerms.html"><code>$modifyChannelPerms[]</code></a><a class="changelog-function-chip" data-search="$authorofmessage[] bdscript functions added $authorofmessage[]" href="./bdscript/authorOfMessage.html"><code>$authorOfMessage[]</code></a><a class="changelog-function-chip" data-search="$userid[] bdscript functions added $userid[]" href="./bdscript/userID.html"><code>$userID[]</code></a><a class="changelog-function-chip" data-search="$textsplit[] bdscript functions multi-line support for added multi-line support for $textsplit[]" href="./bdscript/textSplit.html"><code>$textSplit[]</code></a></div></div><div class="changelog-function-group" data-type="App" data-search="bdscript functions app $replacetext[] better description for"><span class="changelog-type-tag changelog-type-app" data-type="App">App</span><p class="changelog-function-context">Better description for</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$replacetext[] bdscript functions better description for better description for $replacetext[]" href="./bdscript/replaceText.html"><code>$replaceText[]</code></a></div></div><div class="changelog-function-group" data-type="Removed" data-search="bdscript functions removed $getrolecolor[] # from"><span class="changelog-type-tag changelog-type-removed" data-type="Removed">Removed</span><p class="changelog-function-context"># from</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$getrolecolor[] bdscript functions # from removed # from $getrolecolor[]" href="./bdscript/getRoleColor.html"><code>$getRoleColor[]</code></a></div></div><div class="changelog-function-group" data-type="Fix" data-search="bdscript functions fix $suppresserrors possibility of adding custom error message to $numberseparator[] issue with + - in $roleid[] no errors in $setservervar[] issues with $setuservar[] issues with $username brackets in"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><p class="changelog-function-context">possibility of adding custom error message to; issue with + - in; no errors in; issues with; brackets in</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$suppresserrors bdscript functions possibility of adding custom error message to added possibility of adding custom error message to $suppresserrors[]" href="./bdscript/suppressErrors.html"><code>$suppressErrors</code></a><a class="changelog-function-chip" data-search="$numberseparator[] bdscript functions issue with + - in fixed issue with + and - in $numberseparator[]" href="./bdscript/numberSeparator.html"><code>$numberSeparator[]</code></a><a class="changelog-function-chip" data-search="$roleid[] bdscript functions no errors in fixed no errors in $roleid[]" href="./bdscript/roleID.html"><code>$roleID[]</code></a><a class="changelog-function-chip" data-search="$setservervar[] bdscript functions issues with fixed issues with $setservervar[] and $setuservar[]" href="./bdscript/setServerVar.html"><code>$setServerVar[]</code></a><a class="changelog-function-chip" data-search="$setuservar[] bdscript functions issues with fixed issues with $setservervar[] and $setuservar[]" href="./bdscript/setUserVar.html"><code>$setUserVar[]</code></a><a class="changelog-function-chip" data-search="$username bdscript functions brackets in fixed brackets in $username" href="./bdscript/username.html"><code>$username</code></a></div></div><div class="changelog-function-group" data-type="Improved" data-search="bdscript functions improved $highestrole @everyone role shows up now when it&#39;s a highest/lowest role in / $lowestrole @everyone role shows up now when it&#39;s a highest/lowest role in / $roleposition[] @everyone role now works in"><span class="changelog-type-tag changelog-type-improved" data-type="Improved">Improved</span><p class="changelog-function-context">@everyone role shows up now when it&#39;s a highest/lowest role in /; @everyone role now works in</p><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$highestrole bdscript functions @everyone role shows up now when it&#39;s a highest/lowest role in / @everyone role shows up now when it&#39;s a highest/lowest role in $highestrole/$lowestrole" href="./bdscript/highestRole.html"><code>$highestRole</code></a><a class="changelog-function-chip" data-search="$lowestrole bdscript functions @everyone role shows up now when it&#39;s a highest/lowest role in / @everyone role shows up now when it&#39;s a highest/lowest role in $highestrole/$lowestrole" href="./bdscript/lowestRole.html"><code>$lowestRole</code></a><a class="changelog-function-chip" data-search="$roleposition[] bdscript functions @everyone role now works in @everyone role now works in $roleposition[]" href="./bdscript/rolePosition.html"><code>$rolePosition[]</code></a></div></div></section><ul class="changelog-entry-list"><li class="changelog-entry" data-type="App" data-search="product updates final premium preparations final premium preparations"><span class="changelog-type-tag changelog-type-app" data-type="App">App</span><span class="changelog-entry-copy">Final premium preparations</span></li><li class="changelog-entry" data-type="App" data-search="product updates space commands for premium bots space commands for premium bots"><span class="changelog-type-tag changelog-type-app" data-type="App">App</span><span class="changelog-entry-copy">Space commands for premium bots</span></li><li class="changelog-entry" data-type="New" data-search="product updates sendchannelmessage() to js added sendchannelmessage() to js"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><span class="changelog-entry-copy">sendChannelMessage() to JS</span></li><li class="changelog-entry" data-type="App" data-search="product updates ios release ios release"><span class="changelog-type-tag changelog-type-app" data-type="App">App</span><span class="changelog-entry-copy">iOS release</span></li><li class="changelog-entry" data-type="Fix" data-search="product updates problems with timezones fixed problems with timezones"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">problems with timezones</span></li><li class="changelog-entry" data-type="Improved" data-search="product updates servers response time by over 10x improved servers response time by over 10x"><span class="changelog-type-tag changelog-type-improved" data-type="Improved">Improved</span><span class="changelog-entry-copy">servers response time by over 10x</span></li></ul>
+</section>
 </details>
 
-<details class="changelog-disclosure"><summary><span class="changelog-title">Interactions, AutoMod, and events</span><span class="changelog-count">17</span></summary>
+## 2019 {#year-2019}
 
-- Added [`$interactionData[]`](./bdscript/interactionData.md).
-- Added [`$followUp[]`](./bdscript/followUp.md).
-- Added [`$editFollowUp[]`](./bdscript/editFollowUp.md).
-- Added [`$deleteFollowUp[]`](./bdscript/deleteFollowUp.md).
-- Added [`$newAutoModRule[]`](./bdscript/newAutoModRule.md).
-- Added [`$addAutoModKeyword[]`](./bdscript/addAutoModKeyword.md).
-- Added [`$addAutoModAction[]`](./bdscript/addAutoModAction.md).
-- Added [`$autoModExempt[]`](./bdscript/autoModExempt.md).
-- Added [`$createAutoModRule[]`](./bdscript/createAutoModRule.md).
-- Added [`$autoModRules[]`](./bdscript/autoModRules.md).
-- Added [`$deleteAutoModRule[]`](./bdscript/deleteAutoModRule.md).
-- Added [`$createEvent[]`](./bdscript/createEvent.md).
-- Added [`$modifyEvent[]`](./bdscript/modifyEvent.md).
-- Added [`$deleteEvent[]`](./bdscript/deleteEvent.md).
-- Added [`$eventData[]`](./bdscript/eventData.md).
-- Added [`$eventUsers[]`](./bdscript/eventUsers.md).
-- Added [`$serverEvents[]`](./bdscript/serverEvents.md).
+### December {#month-2019-12}
+<section class="changelog-month" data-date="2019-12" data-year="2019">
+<section class="changelog-topic-group" data-search="bdscript functions"><h4>BDScript functions</h4><div class="changelog-function-group" data-type="Fix" data-search="bdscript functions fix $banid "><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$banid bdscript functions fixed $banid[]" href="./bdscript/banID.html"><code>$banID</code></a></div></div></section><ul class="changelog-entry-list"><li class="changelog-entry" data-type="Fix" data-search="product updates high ping issues fixed high ping issues"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">high ping issues</span></li><li class="changelog-entry" data-type="Fix" data-search="product updates whole bunch of other issues fixed whole bunch of other issues"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">whole bunch of other issues</span></li><li class="changelog-entry" data-type="New" data-search="product updates to js added to js:"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><span class="changelog-entry-copy">to JS</span></li><li class="changelog-entry" data-type="New" data-search="product updates authorid authorid,"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><span class="changelog-entry-copy">authorId</span></li><li class="changelog-entry" data-type="New" data-search="product updates channelid channelid,"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><span class="changelog-entry-copy">channelId</span></li><li class="changelog-entry" data-type="New" data-search="product updates usermentions usermentions,"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><span class="changelog-entry-copy">userMentions</span></li><li class="changelog-entry" data-type="New" data-search="product updates rolementions rolementions,"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><span class="changelog-entry-copy">roleMentions</span></li><li class="changelog-entry" data-type="New" data-search="product updates unban() unban(),"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><span class="changelog-entry-copy">unban()</span></li><li class="changelog-entry" data-type="New" data-search="product updates takerole() takerole(),"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><span class="changelog-entry-copy">takeRole()</span></li><li class="changelog-entry" data-type="New" data-search="product updates giverole() giverole(),"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><span class="changelog-entry-copy">giveRole()</span></li><li class="changelog-entry" data-type="New" data-search="product updates channeltyping() channeltyping(),"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><span class="changelog-entry-copy">channelTyping()</span></li><li class="changelog-entry" data-type="New" data-search="product updates createchannel() createchannel(),"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><span class="changelog-entry-copy">createChannel()</span></li><li class="changelog-entry" data-type="New" data-search="product updates removechannel() removechannel(),"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><span class="changelog-entry-copy">removeChannel()</span></li><li class="changelog-entry" data-type="New" data-search="product updates unpinmessage() unpinmessage(),"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><span class="changelog-entry-copy">unpinMessage()</span></li><li class="changelog-entry" data-type="New" data-search="product updates banwithreason() banwithreason(),"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><span class="changelog-entry-copy">banWithReason()</span></li><li class="changelog-entry" data-type="New" data-search="product updates kickwithreason() kickwithreason(),"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><span class="changelog-entry-copy">kickWithReason()</span></li><li class="changelog-entry" data-type="New" data-search="product updates removerole() removerole(),"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><span class="changelog-entry-copy">removeRole()</span></li><li class="changelog-entry" data-type="New" data-search="product updates createrole() createrole()"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><span class="changelog-entry-copy">createRole()</span></li><li class="changelog-entry" data-type="New" data-search="product updates status website https://status.botdesignerdiscord.com created status website https://status.botdesignerdiscord.com"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><span class="changelog-entry-copy">status website https://status.botdesignerdiscord.com</span></li><li class="changelog-entry" data-type="App" data-search="product updates web version of *bot designer for discord* has been moved to new address https://botdesignerdiscord.com web version of *bot designer for discord* has been moved to new address https://botdesignerdiscord.com"><span class="changelog-type-tag changelog-type-app" data-type="App">App</span><span class="changelog-entry-copy">Web version of *Bot Designer for Discord* has been moved to new address https://botdesignerdiscord.com</span></li><li class="changelog-entry" data-type="Fix" data-search="product updates some issues in web version fixed some issues in web version"><span class="changelog-type-tag changelog-type-fix" data-type="Fix">Fix</span><span class="changelog-entry-copy">some issues in web version</span></li><li class="changelog-entry" data-type="App" data-search="product updates preparations for premium points preparations for premium points"><span class="changelog-type-tag changelog-type-app" data-type="App">App</span><span class="changelog-entry-copy">Preparations for premium points</span></li></ul>
+</section>
 
+<details class="changelog-year-archive" id="archive-2019">
+<summary>Earlier in 2019<span>1 month</span></summary>
+
+### November {#month-2019-11}
+<section class="changelog-month" data-date="2019-11" data-year="2019">
+<section class="changelog-topic-group" data-search="bdscript functions"><h4>BDScript functions</h4><div class="changelog-function-group" data-type="New" data-search="bdscript functions new $roleposition[] "><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><div class="changelog-function-chips"><a class="changelog-function-chip" data-search="$roleposition[] bdscript functions added $roleposition[]" href="./bdscript/rolePosition.html"><code>$rolePosition[]</code></a></div></div></section><ul class="changelog-entry-list"><li class="changelog-entry" data-type="App" data-search="product updates translation strings to volunteers released translation strings to volunteers"><span class="changelog-type-tag changelog-type-app" data-type="App">App</span><span class="changelog-entry-copy">translation strings to volunteers</span></li><li class="changelog-entry" data-type="New" data-search="product updates kick() ban() to js added kick() and ban() to js"><span class="changelog-type-tag changelog-type-new" data-type="New">New</span><span class="changelog-entry-copy">kick() ban() to JS</span></li><li class="changelog-entry" data-type="App" data-search="product updates new stable version released new stable version"><span class="changelog-type-tag changelog-type-app" data-type="App">App</span><span class="changelog-entry-copy">new stable version</span></li></ul>
+</section>
 </details>
 
-<details class="changelog-disclosure"><summary><span class="changelog-title">Bot and monetization</span><span class="changelog-count">6</span></summary>
-
-- Added [`$setBotStatus[]`](./bdscript/setBotStatus.md).
-- Added [`$modifyBotMember[]`](./bdscript/modifyBotMember.md).
-- Added [`$hasEntitlement[]`](./bdscript/hasEntitlement.md).
-- Added [`$userEntitlements[]`](./bdscript/userEntitlements.md).
-- Added [`$consumeEntitlement[]`](./bdscript/consumeEntitlement.md).
-- Added [`$skus[]`](./bdscript/skus.md).
-
-</details>
-
-<details class="changelog-disclosure"><summary><span class="changelog-title">Expanded functions</span><span class="changelog-count">8</span></summary>
-
-- Updated [`$getMessage[]`](./bdscript/getMessage.md).
-- Updated [`$createChannel[]`](./bdscript/createChannel.md).
-- Updated [`$startThread[]`](./bdscript/startThread.md).
-- Updated [`$banID[]`](./bdscript/banID.md).
-- Updated [`$webhookSend[]`](./bdscript/webhookSend.md).
-- Updated [`$getReactions[]`](./bdscript/getReactions.md).
-- Updated `$reactionCount[]`.
-- Updated [`$getInviteInfo[]`](./bdscript/getInviteInfo.md).
-
-</details>
-
-<details class="changelog-disclosure"><summary><span class="changelog-title">math and utility functions</span><span class="changelog-count">28</span></summary>
-
-<details class="changelog-disclosure"><summary><span class="changelog-title">Numbers</span><span class="changelog-count">8</span></summary>
-
-- Added [`$abs[]`](./bdscript/abs.md).
-- Added [`$pow[]`](./bdscript/pow.md).
-- Added [`$clamp[]`](./bdscript/clamp.md).
-- Added [`$average[]`](./bdscript/average.md).
-- Added [`$median[]`](./bdscript/median.md).
-- Added [`$truncate[]`](./bdscript/truncate.md).
-- Added [`$percentage[]`](./bdscript/percentage.md).
-- Added [`$sign[]`](./bdscript/sign.md).
-
-</details>
-
-<details class="changelog-disclosure"><summary><span class="changelog-title">Display</span><span class="changelog-count">5</span></summary>
-
-- Added [`$abbreviateNumber[]`](./bdscript/abbreviateNumber.md).
-- Added [`$toOrdinal[]`](./bdscript/toOrdinal.md).
-- Added [`$progressBar[]`](./bdscript/progressBar.md).
-- Added [`$formatDuration[]`](./bdscript/formatDuration.md).
-- Added [`$romanNumeral[]`](./bdscript/romanNumeral.md).
-
-</details>
-
-<details class="changelog-disclosure"><summary><span class="changelog-title">Random</span><span class="changelog-count">2</span></summary>
-
-- Added `$randomInt[]`.
-- Added [`$randomWeighted[]`](./bdscript/randomWeighted.md).
-
-</details>
-
-<details class="changelog-disclosure"><summary><span class="changelog-title">Lists</span><span class="changelog-count">2</span></summary>
-
-- Added [`$listSum[]`](./bdscript/listSum.md).
-- Added [`$jsonArraySum[]`](./bdscript/jsonArraySum.md).
-
-</details>
-
-<details class="changelog-disclosure"><summary><span class="changelog-title">Advanced</span><span class="changelog-count">11</span></summary>
-
-- Added [`$convertBase[]`](./bdscript/convertBase.md).
-- Added [`$gcd[]`](./bdscript/gcd.md).
-- Added [`$lcm[]`](./bdscript/lcm.md).
-- Added [`$isPrime[]`](./bdscript/isPrime.md).
-- Added [`$factorial[]`](./bdscript/factorial.md).
-- Added `$bitwise[]`.
-- Added [`$logarithm[]`](./bdscript/logarithm.md).
-- Added [`$sine[]`](./bdscript/sine.md).
-- Added [`$cosine[]`](./bdscript/cosine.md).
-- Added [`$tangent[]`](./bdscript/tangent.md).
-- Added [`$mathConstant[]`](./bdscript/mathConstant.md).
-
-</details>
-
-<details class="changelog-disclosure"><summary><span class="changelog-title">Improved functions</span><span class="changelog-count">5</span></summary>
-
-- Improved [`$sqrt[]`](./bdscript/sqrt.md).
-- Improved [`$calculate[]`](./bdscript/calculate.md).
-- Improved [`$modulo[]`](./bdscript/modulo.md).
-- Improved [`$numberSeparator[]`](./bdscript/numberSeparator.md).
-- Improved [`$random[]`](./bdscript/random.md).
-
-</details>
-
-</details>
-
-<details class="changelog-disclosure"><summary><span class="changelog-title">BDScript 2 Canvas functions</span><span class="changelog-count">14</span></summary>
-
-- Added [`$canvasCreate[]`](./bdscript/canvasCreate.md).
-- Added [`$canvasAttach[]`](./bdscript/canvasAttach.md).
-- Added [`$canvasRect[]`](./bdscript/canvasRect.md).
-- Added [`$canvasCircle[]`](./bdscript/canvasCircle.md).
-- Added [`$canvasLine[]`](./bdscript/canvasLine.md).
-- Added [`$canvasProgressBar[]`](./bdscript/canvasProgressBar.md).
-- Added [`$canvasGradient[]`](./bdscript/canvasGradient.md).
-- Added [`$canvasImage[]`](./bdscript/canvasImage.md).
-- Added [`$canvasAvatar[]`](./bdscript/canvasAvatar.md).
-- Added [`$canvasEmoji[]`](./bdscript/canvasEmoji.md).
-- Added [`$canvasBlur[]`](./bdscript/canvasBlur.md).
-- Added [`$canvasText[]`](./bdscript/canvasText.md).
-- Added [`$canvasWrapText[]`](./bdscript/canvasWrapText.md).
-- Added [`$canvasMeasureText[]`](./bdscript/canvasMeasureText.md).
-
-</details>
-
-<details class="changelog-disclosure"><summary><span class="changelog-title">JSON, date, text, and role functions</span><span class="changelog-count">9</span></summary>
-
-<details class="changelog-disclosure"><summary><span class="changelog-title">JSON</span><span class="changelog-count">1</span></summary>
-
-- Added [`$jsonKeys[]`](./bdscript/jsonKeys.md).
-
-</details>
-
-<details class="changelog-disclosure"><summary><span class="changelog-title">Dates</span><span class="changelog-count">3</span></summary>
-
-- Added `$weekday[]`.
-- Added `$calendarWeek[]`.
-- Added `$parseDate[]`.
-
-</details>
-
-<details class="changelog-disclosure"><summary><span class="changelog-title">Text</span><span class="changelog-count">3</span></summary>
-
-- Added `$startsWith[]`.
-- Added `$endsWith[]`.
-- Added `$reverseText[]`.
-
-</details>
-
-<details class="changelog-disclosure"><summary><span class="changelog-title">Roles</span><span class="changelog-count">2</span></summary>
-
-- Added `$hasAllRoles[]`.
-- Added `$hasAnyRoles[]`.
-
-</details>
-
-</details>
-
-</details>
-
-<details class="changelog-disclosure"><summary><span class="changelog-title">Callbacks</span><span class="changelog-count">32</span></summary>
-
-<details class="changelog-disclosure"><summary><span class="changelog-title">Messages</span><span class="changelog-count">5</span></summary>
-
-- Added [`$onMessageUpdate`](./callbacks/onMessageUpdate.md).
-- Added [`$onBulkDelete`](./callbacks/onBulkDelete.md).
-- Added [`$onPinsUpdate`](./callbacks/onPinsUpdate.md).
-- Added [`$onPollVote`](./callbacks/onPollVote.md).
-- Added [`$onPollVoteRemove`](./callbacks/onPollVoteRemove.md).
-
-</details>
-
-<details class="changelog-disclosure"><summary><span class="changelog-title">Premium reactions</span><span class="changelog-count">2</span></summary>
-
-- Added [`$onReactionAdd`](./callbacks/onReactionAdd.md).
-- Added [`$onReactionRemove`](./callbacks/onReactionRemove.md).
-
-</details>
-
-<details class="changelog-disclosure"><summary><span class="changelog-title">Members</span><span class="changelog-count">2</span></summary>
-
-- Added [`$onMemberUpdate`](./callbacks/onMemberUpdate.md).
-- Added [`$onBoost`](./callbacks/onBoost.md).
-- [`$onMemberUpdate`](./callbacks/onMemberUpdate.md) and [`$onBoost`](./callbacks/onBoost.md) require the Server Members Intent.
-
-</details>
-
-<details class="changelog-disclosure"><summary><span class="changelog-title">Voice</span><span class="changelog-count">4</span></summary>
-
-- Added [`$onVoiceJoin`](./callbacks/onVoiceJoin.md).
-- Added [`$onVoiceLeave`](./callbacks/onVoiceLeave.md).
-- Added [`$onVoiceMove`](./callbacks/onVoiceMove.md).
-- Added [`$onVoiceUpdate`](./callbacks/onVoiceUpdate.md).
-
-</details>
-
-<details class="changelog-disclosure"><summary><span class="changelog-title">Channels</span><span class="changelog-count">3</span></summary>
-
-- Added [`$onChannelCreate`](./callbacks/onChannelCreate.md).
-- Added [`$onChannelUpdate`](./callbacks/onChannelUpdate.md).
-- Added [`$onChannelDelete`](./callbacks/onChannelDelete.md).
-
-</details>
-
-<details class="changelog-disclosure"><summary><span class="changelog-title">Threads and forum posts</span><span class="changelog-count">3</span></summary>
-
-- Added [`$onThreadCreate`](./callbacks/onThreadCreate.md).
-- Added [`$onThreadUpdate`](./callbacks/onThreadUpdate.md).
-- Added [`$onThreadDelete`](./callbacks/onThreadDelete.md).
-
-</details>
-
-<details class="changelog-disclosure"><summary><span class="changelog-title">Roles</span><span class="changelog-count">3</span></summary>
-
-- Added [`$onRoleCreate`](./callbacks/onRoleCreate.md).
-- Added [`$onRoleUpdate`](./callbacks/onRoleUpdate.md).
-- Added [`$onRoleDelete`](./callbacks/onRoleDelete.md).
-
-</details>
-
-<details class="changelog-disclosure"><summary><span class="changelog-title">Server and bot</span><span class="changelog-count">5</span></summary>
-
-- Added [`$onServerUpdate`](./callbacks/onServerUpdate.md).
-- Added [`$onInviteCreate`](./callbacks/onInviteCreate.md).
-- Added [`$onInviteDelete`](./callbacks/onInviteDelete.md).
-- Added [`$onBotJoin`](./callbacks/onBotJoin.md).
-- Added [`$onBotLeave`](./callbacks/onBotLeave.md).
-
-</details>
-
-<details class="changelog-disclosure"><summary><span class="changelog-title">Moderation</span><span class="changelog-count">2</span></summary>
-
-- Added [`$onAuditLog`](./callbacks/onAuditLog.md).
-- Added [`$onAutoModAction`](./callbacks/onAutoModAction.md).
-
-</details>
-
-<details class="changelog-disclosure"><summary><span class="changelog-title">Scheduled events</span><span class="changelog-count">3</span></summary>
-
-- Added [`$onEventCreate`](./callbacks/onEventCreate.md).
-- Added [`$onEventUpdate`](./callbacks/onEventUpdate.md).
-- Added [`$onEventDelete`](./callbacks/onEventDelete.md).
-
-</details>
-
-<details class="changelog-disclosure"><summary><span class="changelog-title">Related trigger functions</span><span class="changelog-count">2</span></summary>
-
-- Added [`$onInteractionPrefix[]`](./callbacks/onInteractionPrefix.md).
-- Added [`$triggerData[]`](./bdscript/triggerData.md).
-
-</details>
-
-</details>
-
-<details><summary>Previous Updates</summary>
-
-## November
-- Released BDFD app v2.13.1 with multi-command AI drafts, suggested variables, per-command diffs, safety flags, and an option to ask AI to fix compilation errors. Redesigned hosting status checks, added Interactions Endpoint URL detection and clearing, added dashboard pull-to-refresh, and improved free-time countdowns.
-- Added modal functions `$addLabel[]`, `$addFileUpload[]`, `$addImageUpload[]`, `$addRadioGroup[]`, `$addRadioGroupOption[]`, `$addCheckboxGroup[]`, `$addCheckboxGroupOption[]`, `$addCheckbox[]`, and `$inputValues[]`.
-- Updated `$input[]`, `$addTextInput[]`, and `$addTextDisplay[]`, and enabled select functions inside modal labels.
-- Added premium custom-image functions `$saveUploadedImage[]`, `$customImageURL[]`, `$customImageExists[]`, `$customImageCount`, and `$deleteCustomImage[]`; updated `$customImage[]`.
-- Added `$addAttachment[]`, `$addFile[]`, and `$addSelectDefaultValue[]`; updated `$addButtonCV2[]` and `$addStringSelectOption[]`.
-- Added utility functions `$banCount[]`, `$botCount[]`, `$findGuild[]`, `$channelPerms[]`, `$cloneChannel[]`, `$addSticker[]`, `$deleteStickers[]`, `$deleteEmojis[]`, `$reactionCount[]`, `$emojisFromMessage[]`, and `$findNumbers[]`.
-- Improved modal validation and error messages.
-
-## October
-- Released BDFD app v2.13.0 with an AI command builder for creating and editing commands and live BDScript syntax-error highlighting.
-- Added `$getCreationDateTimestamp[]`, `$checkChannelPermissions[]`, and `$roleMembersList[]`.
-
-## August
-- Released BDFD app v2.11.6 with restored Android Discord login, improved handling of large command previews, preserved syntax highlighting when autocomplete is unavailable, and account-screen refinements.
-- Released v2.12.0 with an app-wide visual refresh, updated Discord permissions, improved default invite permissions, and a faster code editor.
-
-## July
-- Released BDFD app v2.11.0 with a faster code editor featuring syntax highlighting, autocomplete, and line numbers; added configurable hosting-time reminders and fixed command saving and link-opening issues.
-- Released v2.11.1 with a refreshed editor, code wrapping, interface density settings, and stability fixes.
-- Released v2.11.2 with an offline-ready token tutorial, token input validation, a legacy editor shortcut, and fixes for editor selection and hosting reminders.
-- Released v2.11.3 with 14 additional app languages, slash-command option reordering, a BDScript 1 notice, and stability fixes.
-
-## June
-- Released BDFD app v2.10.1 with clearer hosting status when hosting time expires, slash-command duplicate validation, a safer command deletion dialog, and stability fixes.
-
-## April
-- Launched BDScript Store, a platform for sharing and browsing commands; script search was added later in the month.
-- Added `$aiWithCtx[]`, `$aiDecide[]`, and `$aiDecideWithCtx[]`.
-- Added `$aiAgent[]` for AI-assisted BDScript tool calls and `$listVar[]` to list a bot's variable names.
-
-## February
-- Released BDFD app v2.9.0 with editor options to hide line numbers and stay in the command editor after saving, a function-list scroll-to-top button, a copy-function button, and update notifications.
-- Fixed commands exceeding the allowed length, development guild settings validation, and iOS notifications.
-- Improved Components V2 error messages, then rolled them out to all bots.
-- Updated permission functions for Discord's new permissions.
-
-## January
-Added Components V2 functions:
-- Added `$addTextDisplay[]`
-- Added `$addSeparator[]`
-- Added `$addContainer[]`
-- Added `$addSection[]`
-- Added `$addThumbnail[]`
-- Added `$addMediaGallery[]`
-- Added `$addMediaGalleryItem[]`
-- Added `$addActionRow[]`
-- Added `$addButtonCV2[]`
-- Added `$addMentionableSelect[]`
-- Added `$getMentionableSelectUserID[]`
-- Added `$getMentionableSelectUserIDs[]`
-- Added `$getMentionableSelectUserCount`
-- Added `$addUserSelect`
-- Added `$getUserSelectUserID`
-- Added `$getUserSelectUserIDs`
-- Added `$getUserSelectUserCount`
-- Added `$addRoleSelect`
-- Added `$getRoleSelectRoleID`
-- Added `$getRoleSelectRoleIDs`
-- Added `$getRoleSelectRoleCount`
-- Added `$addStringSelect[]`
-- Added `$addStringSelectOption[]`
-- Added `$getStringSelectValue[]`
-- Added `$getStringSelectValues[]`
-- Added `$getStringSelectCount`
-- Added `$addChannelSelect[]`
-- Added `$getChannelSelectChannelID[]`
-- Added `$getChannelSelectChannelIDs[]`
-- Added `$getChannelSelectChannelCount`
-
-</details>
-
-# 2025
-
-## December
-- Added "Sign out other sessions" button
-- Smoother animations in the app
-- Redesigned Premium Points shop 
-- A lot of app bug fixes
-- HTTP Timeout Limit: 5s > 35s
-- Fixed `$ceil[]`
-- Fixed `$floor[]`
-- Fixed `$getLeaderboardPosition[]`
-- AI Quota: 5000 > 10000
-- Log Quota: 1500 > 3000
-- Updated BDFD App icon for Android
-
-<details><summary>Previous Updates</summary>
-
-## November
-- Major improvements to hosting infrastructure 
-- Reworked bot status preview
-- HTTP Timeout Limit: 15s > 5s
-
-## October
-- Added setting to disable code highlighting in the command editor
-
-## September
-- Updated BDFD App icon for iOS 26
-- Reworked bot list
-
-## July
-- BDScript bug fixes
-
-## February
-- Fixed app crashing during premium points purchases
-
-## January
-- Added `$afkChannelID`
-- Added `$afkTimeout[]`
-- Added `$boostLevel`
-- Added `$byteCount[]`
-- Added `$commandFolder`
-- Added `$commandName`
-- Added `$commandTrigger`
-- Added `$emojiExists[]`
-- Added `$emojiName[]`
-- Added `$getAttachments[]`
-- Added `$getSlowmode[]`
-- Added `$guildBanner[]`
-- Added `$isEmojiAnimated[]`
-- Added `$isMessageEdited[]`
-- Added `$lastMessageID`
-- Added `$lastPinTimestamp`
-- Added `$linesCount[]`
-- Added `$messageEditedTimestamp[]`
-- Added `$rolePerms[]`
-- Added `$rulesChannelID[]`
-- Added `$systemChannelID`
-- Added `$threadMessageCount`
-- Added `$threadUserCount`
-- Added `$voiceUserLimit[]`
-
-</details>
-
-# 2024
-   
-## August
-- Added `$log[]`
-- Added `$logQuota`
-- Added `$suppressErrorLogging`
-- Added `$ceil[]`
-- Added `$floor[]`
-- Added `$sqrt[]`
-- Added `$isInteger[]`
-
-<details><summary>Previous Updates</summary>
-
-## July
-- Added `$setUserRoles[]`
-- Added `$getLeaderboardPosition[]`
-- Added `$isBooster[]`
-
-## June
-- Added `$ai[]`
-- Added `$aiQuota`
-
-## March
-- Fixed the bot sometimes duplicating its answer
-- Fixed `$onlyForIDs[]` not working correctly on big nodes
-
-</details>
-
-# 2023
-
-## June
-- Fixed custom images not always being displayed
-- Allowed for empty string values in `$jsonSetString[]`
-- Added `$jsonArraySort[]`
-- Added `$jsonArrayReverse[]`
-- JSON Array function now can interact with JSON root
-- Emoji argument now allows for emoji aliases
-- Added `$nodeVersion[]`
-- Added `$removeEmoji[]`
-- Added `$addMessageReactions[]`
-- Fixed `$nickname[]` to work with the new Discord username system
-- Added `$displayName[]`
-- Added `$userBadges[]`
-- Added `$userBannerColor[]`
-
-<details><summary>Previous Updates</summary>
-
-## May
-- Fixed `$min[]` and `$max[]` not working with floats
-
-## April
-- Fixed caching timeout information
-
-## March
-- Fixed callbacks not always getting detected
-- Fixed JSON functions inability to correctly return an object
-- Fixed `$jsonArrayPop[]` and `$jsonArrayShift[]` only working once on an array
-- Fixed a bug where `$jsonArrayPop[]` and `$jsonArrayShift[]` would stop execution when trying to operate on an empty array
-- Fixed `$round[]` adding trailing zeros
-- Added `$removeAllComponents`
-
-## February
-- Fixed caching issues for leaderboards
-- Added `$jsonArrayShift[]`
-- Added `$jsonArrayUnshift[]`
-- Added `$jsonArrayPop[]`
-- Added `$jsonJoinArray[]`
-
-## January
-- Added `$jsonParse[]`
-- Added `$jsonClear`
-- Added `$jsonStringify`
-- Added `$jsonPretty[]`
-- Added `$json[]`
-- Added `$jsonExists[]`
-- Added `$jsonSet[]`
-- Added `$jsonArray[]`
-- Added `$jsonArrayAppend[]`
-- Added `$jsonArrayCount[]`
-- Added `$jsonUnset[]`
-- Added `$disableInnerSpaceRemoval`
-- Fixed big numbers not working in leaderboard functions
-- Added Emoji argument type
-- Added `$isTicket[]`
-- Added `$userBanner[]`
-- Added `$randomGuildID`
-- Added `$randomRoleID[]`
-- Added `$randomCategoryID[]`
-- Added `$channelNames[]`
-- Added `$categoryChannels[]`
-- Fixed `$allowUserMentions[]` not working on slash commands
-- Fixed `$addTextInput[]` not working with empty values
-- Added `$jsonSetString[]`
-- Added `$jsonArrayIndex[]`
-
-</details>
-
-# 2022
-
-## December
-- Added limit on input numbers to 2<sup>128</sup> on the basic math functions
-- Fixed BDScript 2 having problems with handling unicode characters
-- Fixed `$stop` causing undefined behaviour
-- Added `$getBanReason[]`
-- Fixed caching issues for the text splitting functions
-- Fixed issues with custom images
-
-<details><summary>Previous Updates</summary>
-
-## November
-- Deprecated `$userJoinedDiscord[]` in favor of `$creationDate[]`
-- Added `Format` argument to `$creationDate[]`
-- Added `$editSplitText[]`
-- Added `$serverEmojis[]`
-- Added `$setChannelVar[]`
-- Added `$getChannelVar[]`
-- Added `$resetChannelVar[]`
-- Added `channel` option to `$variablesCount[]`
-- Fixed BDScript 2's escaping not working in some cases
-
-## October
-- Added `$publishMessage[]`
-- Made `$useChannel[]` work with message components
-- Added `$channelPosition[]`
-- Added `$categoryID`
-- Added `$varExists[]`
-- Added `$boostCount`
-- Added `$categoryCount`
-- Added `$isTimedOut[]`
-- Added `stage` and `forum` channel types to `$createChannel[]`
-- Added `stage`, `announcement`, and `forum` channel types to `$channelType[]`
-- `$enableDecimals[]` now works with `$calculate[]`
-- Added `$getCustomStatus[]`
-- Added `$httpStatus`
-- Added `$httpGetHeader[]`
-- Added `$botOwnerID`
-- Added `$repliedMessageID`
-- Fixed the guild list fetching issue
-- Added `$parentID`
-
-## September
-- Added `channelID` field to `$awaitFunc[]`
-- Added `$trimContent`
-- Fixed fetching guilds not always working in the app
-- Added `$slashID`
-- Fixed slash command reordering
-- Added intent autodetection 
-- Added `globaluser` option to `$variablesCount[]`
-- Added support for big numbers in the math functions
-- Added new text tutorial
-- Fixed `$checkUserPerms[]` ignoring channel permissions
-- Fixed `$addReactions[]` not working on slash commands
-- Fixed `Ticket number` argument not working in `$newTicket[]`
-- Fixed `$httpAddHeader[]`
-- Fixed some callbacks not being detected as callbacks
-- Fixed attachments not working in slash commands
-
-## August
-- Added `$scriptLanguage`
-- Fixed `$stop` breaking `$if[]`
-- Renamed `$customImage[]` argument to `Custom image tag`
-- Added `$hypesquad[]`
-- Added `$dmChannelID[]`
-- Fixed the app's max choices limit
-- Fixed `$registerGuildCommands[]` removing previously registered commands
-- Fixed `$reply` not working in DMs
-- Made it possible to return milliseconds and nanoseconds in `$getTimestamp[]`
-- Fixed `$addTextInput[]` not verifying max length
-- Fixed `$url[]` returning an error when no input was provided
-- Added `$userServerAvatar[]`
-- Fixed `$cropText[]` not supporting unicode
-- Not putting required slash command options on top no longer breaks the commands
-
-## July
-- Added hex to the color picker
-- Fixed `$executionTime` not working inside embed fields
-- App now sends notification when bot hosting is expired
-- Added `$sendNotification[]` for premium bots
-- Made it possible to use only one option in a select menu
-- Fixed `$editChannelPerms[]`
-- Fixed verification of slash command names
-- Fixed `$sort` not working with `-1` as return amount
-
-## June
-- Fixed `$onlyBotChannelPerms[]`
-- Fixed description verification in `$addSelectMenuOption[]` and `$editSelectMenuOption[]`
-- Updated limits of select menu options
-- Fixed updating components which are refering to `$messageID`
-
-## May
-- Fixed token issues
-- Fixed disappearing slash command options
-- `AllowedMentions` field is now used in `$channelSendMessage[]`, `$sendEmbedMessage[]` and `$sendMessage[]`
-- Fixed black screen after bot creation
-- Fixed in-app tutorial
-- Fixed escaping response in interactions
-- Fixed cooldown error messages
-- Fixed empty values in variables not getting saved
-- Fixed userID being ignored when guildID is passed to `$getUserVar[]`
-
-## April
-- Added `"return ID of the ticket message"` argument to `$newTicket[]`
-- Fixed disappearing slash commands from the app's state
-
-## March
-- Added `$toTitleCase[]`
-- Fixed invite permission calculator
-- Fixed `$suppressErrors[]` and `$embedSuppressErrors[]` getting ignored by components errors
-- Fixed updating some components
-- Added `$registerGuildCommands[]`
-- Added `$unregisterGuildCommands[]`
-- Added `/callback_list`, `/callback_tag_list`, and `/callback/:callback_tag` endpoints to public BDFD API
-
-## February
-- `$httpResult[]` can return JSON now
-- Fixed `$httpResult[]` not working with multiple requests
-- Saving a command in the webapp no longer restarts the bots
-- Optimized slash commands resynchronization
-- Fixed custom images not working after saving a command
-- Made it possible to escape `\` by using `\\`
-- Removed user permission check for `$ban[]`, `$banID[]`, `$unban[]` and `$unbanID[]`
-- Added `$newModal[]`
-- Added `$addTextInput[]`
-- Added `$input[]`
-- Deprecated `$channelIDFromName[]`, use `$channelID[]` instead
-- Added `$onlyForCategories[]`
-- Fixed `$modifyChannelPerms[]` ignoring last permission
-- Added `$onAutoComplete[]` callback
-- Added `$autoCompleteOptionName`
-- Added `$autoCompleteOptionValue`
-- Added `$appendOptionSuggestion[]`
-
-## January
-- Added `$unescape[]`
-- Added a neutral permission (`/<perm>`) to `$modifyChannelPerms[]`
-- Added stop bot button in the app
-- Added restart bot button in the app
-- Added `$editChannelPerms[]` (replacement for the deprecated `$modifyChannelPerms[]`)
-- Added `$roleGrant[]` (replacement for the deprecated `$giveRole[]` and `$takeRole[]`)
-- Fixed component functions inside `$async[]` scope
-- Increased the limit of http functions in one command to `5`
-- Fixed `$userPerms[]`
-- Fixed some bugs regarding math commands
-- Added public BDFD API
-- Added `$serverDescription[]`
-
-</details>
-
-# 2021
-
-## December
-- Saving a command no longer causes the bot to restart
-- Fixed `$noMentionMessage[]` in BDScript 2
-- Added `$timeout[]` and `$untimeout[]`
-- `$mute[]` and `$unmute[]` has been marked as deprecated
-- Added `guildID` argument to `$getUserVar[]` and `$setUserVar[]`
-- Fixed the issue with some bots not starting with invalid intents enabled
-- Fixed the role cache
-- Slash command's option description is now required
-- Added `$shardID[]`
-- Added sharding
-- Improved interaction handling
-- Added `$defer`
-- Fixed getting invites
-- Added debug information inside the app for translators
-- Fixed `$serverNames`
-- Added `%` *(modulo)* to `$calculate[]`
-- Fixed removing custom images
-- Added missing permissions
-- Fixed unintentional server restarts
-- The last argument in `$replaceText[]` is now optional
-
-<details><summary>Previous Updates</summary>
-
-## November
-- Added `$reply[]`
-- Added `$trimSpace[]`
-- Added `$url[]`
-- Upgraded the database
-- Sped up the node starting time
-- Added `$botCommands[]`
-- Added `$unpinMessage[]`
-- Added `$pinMessage[]`
-- Fixed `$isUserDMEnabled[]` not returning false in some cases
-- `$addReactions[]` now works in slash commands
-- `$dm[]` now can dm to more than one mention and can be used multiple times
-- `$dm` now can be used with `$dm[]`
-- `$random[]` now can use decimals
-- Added `$'randomChannelID` (BDScript Unstable only)
-- Fixed `$textSplit[]` removing space
-
-## October
-- Added `$deleteMessage[]`
-- Added `$hostingExpireTime[]`
-- Added timestamp option to `$premiumExpireTime`
-- Fixed `$isUserDMEnabled[]`
-- Fixed `image` parameter in `$sendEmbedMessage[]` and `$webhookSend[]`
-- Fixed caching issue for `$serverIcon`
-- Made it possible to use empty labels in the buttons
-- New UI
-- Added search bar in the variables section
-- Made it possible to use `https://youtu.be/` URL in the streaming statuses
-- Added `$getTextSplitIndex[]`
-- Added `$serverChannelExists[]`
-- Fixed `$changeUsername[]` and `$changeUsernameWithID[]` not working on the current bot
-- Made `$ephemeral` work with the buttons
-- Fixed global variables not getting saved
-- Fixed `$deletecommand` not getting catched by `$try` block
-- Made it possible to open function's wiki article from the functions list
-
-## September
-- Updated ToS
-- Fixed `$executionTime` not working in embeds
-- Added `$botNode`
-- Added `$isBanned[]`
-- Fixed a problem with `$charCount[]` having problems with unicode
-- Added `$channelType[]`
-- Added `$async[]` block function and `$endasync`
-- Added `$await[]`
-- Added `$sort[]`
-- Added `$userPerms[]`
-- Added `$serverNames[]`
-- Improved variables lookup time
-
-## August
-- Added `$webhookTitle[]`
-- Added `$webhookDescription[]`
-- Added `$webhookFooter[]`
-- Added `$webhookContent[]`
-- Added `$webhookUsername[]`
-- Added `$webhookAvatarURL[]`
-- Added `$webhookCreate[]`
-- Removed permission check from `$deleteChannelsByName[]`
-- Removed permission check from `$deleteChannels[]`
-- Removed permission check from `$createChannel[]`
-- Fixed the issue with bots not working in threads
-- Added `$startThread[]`
-- Added `$webhookColor[]`
-- Fixed optional field in `$getServerVar[]`
-- Fixed floating points in `$onlyIf[]` conditions
-- Added `$webhookDelete[]`
-- Added `$webhookSend[]`
-- Removed permission check from `$modifyChannelPerms[]`
-- Made it possible to use multiple `$onInteraction[]`s
-- Added `$onInteraction` callback (without `[]`)
-- Added `$customID`
-- Made it possible to use different scripting languages in callbacks
-- Added `$editThread[]`
-- Added `$threadAddMember[]`
-- Added `$threadRemoveMember[]`
-- Added `$getEmbedData[]`
-- Made it possible to use block functions (`$if[]`, `$try`, etc.) inside function arguments in BDScript 2
-- Fixed preprocessor failures in some corner cases in BDScript 2
-- Fixed a bug with block-functions adding extra new line in BDScript 2
-- Fixed and optimised `$setVar[]`
-- Added `$sendEmbedMessage[]`
-- Fixed condition parsing in `$if[]` for the normal BDScript and BDScript Unstable (BDScript 2 didn't have any issues)
-- Made command saving faster
-
-## July
-- Added `$getTimestamp`
-- Added support for decimals in the math functions
-- Added `$newSelectMenu[]`
-- Added `$addSelectMenuOption[]`
-- Added `$editSelectMenu[]`
-- Added `$editSelectMenuOption[]`
-- Added `$removeComponent[]`
-- Added `$calculate[]`
-- Added `$round[]`
-- Added `$enableDecimals[]`
-- Added `$nickname`
-- Added row and column information in BDScript 2 errors
-- Fixed an issue with BDScript 2 not requiring `]`
-- Adjusted the optimizer in BDScript 2
-- Added `$onlyForRoleIDs[]`
-- Added `$getCooldown[]`
-- Fixed problems with `]` in some functions
-- Fixed component functions inside `$eval[]` function
-- Fixed minor bugs inside BDScript 2 parser
-- Fixed author ID not showing up in `$mentioned[..;yes]`
-- Fixed `$serverNames` which removed two last characters
-- Fixed `$addTimestamp[]` when used for multiple embeds
-- Added limits for the `$round[]` function *(max decimal place)*
-- Added `$and[]`
-- Added `$or[]`
-- Added `$allowRoleMentions[]`
-- Added `$allowUserMentions[]`
-- Added `$guildExists[]`
-- Fixed `$serverVerificationLvl`
-
-## June
-- Fixed `$sendMessage[]` not working in normal BDScript
-- Fixed `$checkUserPerms[]`
-- Added BDScript 2 script language
-- Added to BDScript 2:
-   - `$try`, `$catch` and `$error`
-   - `$eval[]`
-   - `$optOff[]`
-   - `$stop[]`
-   - `$var[]`
-- Added customizable code highlighting
-- Fixed `$lowestRole` and `$highestRole`
-- Added `$isBoolean[]`
-- Made it possible to add 5 buttons per row
-- Added optional field `return type` to `$getLeaderboardValue[]`
-- Added `$deleteRole[]`
-- Added `$ephemeral`
-- Added `$elseif[]` to BDScript 2
-- Fixed URL in buttons
-- Fixed buttons in DMs
-- Fixed problems with custom prefixes
-- Added `$getUserStatus[]`
-- Added `$min[]`
-- Added `$max[]`
-- Fixed `$customEmoji[]`
-- Made it possible to edit embeds in `$editMessage[]`
-- Added support for multiple embeds
-- Added `$httpAddHeader[]`
-- Added `$httpRemoveHeader[]`
-
-## May
-- Fixed a bug which allowed executing certain types of callbacks as normal commands
-- Fixed member caching issue
-- Fixed caching bots
-- Fixed changing tokens in the webapp
-- Fixed `$isUserDMEnabled[]`
-- Added `$addButton[]`
-- Added `$editButton[]`
-- Added `$removeButtons` and `$removeButtons[]`
-- Added `$onInteraction[]` callback
-- Fixed some issues with slash commands
-- Added `$c[]`
-
-## April
-- Added `$httpGet[]`, `$httpPost[]`, `$httpPut[]`, `$httpDelete[]` and `$httpPatch[]`
-- Improved overall caching
-- Added `$httpResult[]`
-- Made command execution faster
-
-## March
-- Added `$cropText[]`
-- Added `userID` field to `$awaitFunc[]`
-- Fixed removing normal commands and slash commands
-- Added `$removeLinks[]`
-- Made returning authorID optional in `$findUser[]`
-- Added `$slowmode[]`
-- Added `$checkUserPerms[]`
-- Added `$isNSFW[]`
-- Fixed setting NSFW in `$modifyChannel[]`
-- Fixed `$userJoined[]` and `$userJoinedDiscord[]`
-- Added `$editMessage[]`
-- Fixed caching for new members.
-- Added `$slashCommandsCount`
-- Added `$botID`
-- Added more permissions:
-   - `AttachFiles`
-   - `TTS`
-   - `ManageWebhooks`
-   - `EmbedLinks`
-   - `ExternalEmojis`
-- Added `$serverCooldown[]`
-- Fixed an issue with not expiring app bans
-- Fixed some issues with `[` and `]`
-- Fixed problems with slash commands and cooldowns
-
-## February
-- Added `$sendMessage[]`
-- Added `$reply`
-- Added slash commands
-- Fixed mentions in `$findChannel[]`
-- Improved performance in the command interpreter
-- Optimized reaction handlers
-- Added `$isSlash`
-- Added new optional field to `$message[]`
-- Fixed semicolons in `$channelSendMessage[]`
-
-## January
-- Fixed a problem with statuses not showing up
-- Fixed an issue with mentions not working
-- Fixed loading bots from database
-- Increased duration to 40 minutes for `$deleteIn[]`, `$editIn[]`, `$editEmbedIn[]`, `$replyIn[]`
-- Added if statements (`$if[]`, `$else`, `$endif`)
-- GuildID is now returned instead of `everyone` in `$lowestRole[]` and `$highestRole[]`
-- Space commands have been removed (you can still use `$alwaysReply`)
-- Added `$channelTopic[]`
-- Fixed issues with streaming status
-- Fixed the issue with tags/discriminators not working for `$userID[]` and `$findUser[]` 
-- Added `$findChannel[]` and `$channelExists[]`
-- Added `$userJoined[]` and `$userJoinedDiscord[]`
-
-</details>
-
-# 2020
-
-## December
-- Timezones in `$time[]` has been fixed
-- Updated Discord API version
-- Added Competing presence
-- Added `$botLeave[]`
-- Fix for `$getLeaderboardValue[]`
-- Added `userID` option to `$resetUserVar`
-- Added `serverID` option to `$serverOwner`
-- Added `$premiumExpireTime`
-
-<details><summary>Previous Updates</summary>
-
-## November
-- Fixed disappearing bot status
-- Fixed `$serverCount` in bot status
-- Improved caching
-- Functions that require privileged intents are now marked accordingly 
-- Added `$getLeaderboardValue[]`
-- Added `$awaitReactions[]`
-- Awaited commands are now available for everyone
-- Added awaited reactions
-- Fixed problems with DMs
-
-## October
-- Optimized memory usage
-- Added member and presence intents
-- Added `$editEmbedIn[]`
-- Added `serverID` field to server variables
-- Allowed using awaited functions in awaited commands
-- Fixed leaderboards
-- Fixed `$randomMention`, `$randomUser` and `$randomUserID`
-- Added `$awaitReactions[]` for premium bots
-- Added `$usedEmoji`
-- `$deletecommand` sends an error now
-- Fixed `$serverVerificationLvl` not working on very high verification servers
-- Fixed reconnecting bots to gateway
-
-## September
-- Added `$ignoreTriggerCase` for premium bots
-- Fixed caching guilds
-- `$findUser[]` & `$findRole[]` are no longer case sensitive
-- `$findUser[]` returns authorID if no user found
-- Added awaited commands for premium bots
-- Fixed weird brackets in embeds
-- Added trigger list in the app
-
-## August
-- Migrated to the new infrastructure (new database and API)
-- Premium released
-- Fixed `$isMentionable[]`
-- Fixed `$isHoisted[]`
-- Added `$removeSplitTextElement[]`
-- `$userAvatar[]` no longer stops code execution
-- Fixed `$argCount[]`
-- Added `$findUser[]`
-- Added `$findRole[]`
-- Added `$disableSpecialEscaping`
-
-## July
-- Renamed `$splitText[]` to `$getSplitText[]` to avoid confusion _(`$splitText[]` still works)_
-- Added `$joinSplitText[]`
-- Added `$getInviteInfo[]`
-- Added `$guildID[]`
-- Fixed `$numberSeparator[]` in the bot's status
-- `$roleID[]` and `$channelID[]` no longer stop code execution
-- Enabled BDScript Unstable for callbacks
-- Added `$getTextSplitLength`
-
-## June
-- Fixed `$getReactions[]` in BDScript Unstable
-- Fixed bracket escaping for some commands in BDScript Unstable
-- Fixed `$modifyChannel[]` (random slowmodes added on channels)
-
-## May
-- Fixed `$onlyBotPerms[]`
-- Bot Designer List Open Beta
-- Added `$botListDescription[]` and `$botListHide`
-- Fixed brackets issue in `$serverNames`
-- Other bug fixing for Bot Designer and Bot Designer List
-
-## April
-- Fixed `$serverIcon`
-- Added `$changeCooldownTime[]`
-- Disabled `$randomUserID`, `$'randomUserID`, `$deleteIn` and `$dm` in `$onMessageDelete`
-- Fixed `$addField[]`
-- Added error message in `$getServerVar[]` when provided variable does not exist
-- Fixed `$userID[]` to not stop code execution, if user is not found
-- Added `$botLeave`
-- Removed permission check from `$clear` command.
-- Fixed `$isAdmin[]`
-
-## March
-- Added `$getReactions[]` and `$userReacted[]`
-- New command interpreter
-- Added to new parser:
-    - `$'random[]` and `$'random`
-    - `$'randomText[]`
-    - `$'randomUser`
-    - `$'randomMention`
-    - `$'randomUserID`
-    - `$'randomString[]`
-- Fixed brackets in `$getMessage[]`
-- Changed behaviour of `$onlyPerms[]` command
-- Added `$charCount[]`
-- Added `$clearReactions[]`
-- Added new options to `$getMessage[]`
-- Fixed adding slowmode when using `$modifyChannel[]`
-- Added `$checkContains[]`
-- Added `$addEmoji[]`
-- Fixed the bug with `$` command prefix and `$noMentionMessage`
-- Added `$unbanID[]`
-- Added `$hasRole[]`
-- Optimized the leaderboard commands
-- Fixed permissions in some commands
-- Fixed `$onlyPerms[]`
-- Fixed the bug with `$` command prefix and `$message`
-
-## February
-- Fixed errors in `$addField`
-- Added `$serverRegion`
-- Added `$serverOwner`
-- Added `$emoteCount`
-- Added `$isMentionable[]`
-- Added `$isHoisted[]`
-- Added `$serverIcon[]`
-- Fixed suppressing errors in some variable commands
-- Fixed bug with `$replaceText[]` inside `$description`
-- Added `$isValidHex[]`
-- Added `$isAdmin[]`
-- `$userID[]` does not require discriminator now
-- Added `$serverVerificationLvl`
-- Fixed stopping command when `$changeUsernameWithID[]` or `$changeUsername[]` throws an exception
-- Added `$modifyRolePerms[]`
-- Added `$isUserDMEnabled[]`
-- Added new option to `$mentioned[]`
-- When `userID` is not provided in `$discriminator[]`, the author's ID will be used
-- Added `$argCount[]`
-- Added `$roleExists[]` and `$roleExists[]` 
-- Added `$varExistError[]`
-- Removed permissions check for `$kick[]` function
-- Fixed brackets issue in `$message` and `$noMentionMessage`
-- Fixed `$globalUserLeaderboard[]`
-- `$repeatMessage[]` won't send an error when there is `0` provided
-
-## January
-- Final premium preparations
-- Space commands for premium bots
-- Added `sendChannelMessage()` to JS
-- Added `$isNumber[]`
-- Better description for` $replaceText[]`
-- Removed `#` from `$getRoleColor[]`
-- Added possibility of adding custom error message to `$suppressErrors[]`
-- Added `$embedSuppressErrors[]`
-- Added `$getServerVar[]` in command's name for premium bots
-- Added custom separators to `$numberSeparator[]`
-- Fixed issue with `+` and `-` in `$numberSeparator[]`
-- iOS release
-- Added `$isBot[]`
-- Added `userID` option to `$takeRole[]`
-- Fixed problems with timezones
-- `@everyone` role shows up now when it's a highest/lowest role in `$highestRole/$lowestRole`
-- `@everyone` role now works in `$rolePosition[]`
-- Added multi-line support for `$replaceText[]`
-- Fixed no errors in `$roleID[]`
-- Added `$toUppercase[]` and `$toLowercase[]`
-- Added `roleID` and `userID` to `$modifyChannelPerms[]`
-- Added `$authorOfMessage[]`
-- Added `$userID[]`
-- Improved servers response time by over 10x
-- Fixed issues with `$setServerVar[]` and `$setUserVar[]`
-- Added multi-line support for `$textSplit[]`
-- Fixed brackets in `$username`
-
-</details>
-
-# 2019
-
-## December
-- Fixed high ping issues
-- Fixed whole bunch of other issues
-- Added to JS:
-    - authorId,
-    - channelId,
-    - userMentions,
-    - roleMentions,
-    - unban(),
-    - takeRole(),
-    - giveRole(),
-    - channelTyping(),
-    - createChannel(),
-    - removeChannel(),
-    - unpinMessage(),
-    - banWithReason(),
-    - kickWithReason(),
-    - removeRole(),
-    - createRole()
-- Created status website <https://status.botdesignerdiscord.com>
-- Web version of *Bot Designer for Discord* has been moved to new address <https://botdesignerdiscord.com>
-- Fixed some issues in web version
-- Fixed `$banID[]`
-- Preparations for premium points
-
-<details><summary>Previous Updates</summary>
-
-## November
-- Added `$rolePosition[]`
-- Released translation strings to volunteers
-- Added `kick()` and `ban()` to JS
-- Released new stable version
-</details>
-
-```admonish abstract title="Flowchart Changelog"
-If you want to see the BDScript changelog, [click here](./FLOWCHART_CHANGELOG.md).
-```
-
-```admonish tip
-If you want to access this changelog externally, we have a [JSON version](https://raw.githubusercontent.com/NilPointer-Software/bdfd-wiki/dev/external/CHANGELOG.json) of the changelog to which you can send a GET request and work with a JSON document further.
-```
-
-
-
+<p class="changelog-json-note">The <a href="https://raw.githubusercontent.com/NilPointer-Software/bdfd-wiki/dev/external/CHANGELOG.json">public JSON changelog</a> keeps its original year/month arrays and also exposes the structured <code>_entries</code> data.</p>

@@ -3,6 +3,7 @@
 [Home](./foreword.md)
 [Settings](./settings.md)
 [Changelog](./CHANGELOG.md)
+[Recently added wiki pages](./DOCS_CHANGELOG.md)
 [Flowchart Changelog](./FLOWCHART_CHANGELOG.md)
 [Terms & Privacy](./termsAndPrivacy.md)
 

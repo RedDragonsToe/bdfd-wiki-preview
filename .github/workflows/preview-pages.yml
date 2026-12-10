@@ -69,7 +69,9 @@ jobs:
           PY
 
       - name: Build wiki
-        run: mdbook build
+        run: |
+          node scripts/build-changelog.mjs
+          mdbook build
 
       - uses: actions/upload-pages-artifact@v3
         with:

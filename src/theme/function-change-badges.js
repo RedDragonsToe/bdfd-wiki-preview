@@ -8,84 +8,58 @@
 	}
 
 	const changelogUrl = new URL("CHANGELOG.html", brandLink.href);
+	const changelogDataUrl = new URL("CHANGELOG.json", changelogUrl);
 
 	function getFunctionSlug(href, baseUrl) {
 		if (!href) {
 			return null;
 		}
 
-		const functionUrl = new URL(href, baseUrl);
-		return functionUrl.pathname.match(/\/bdscript\/([^/]+)\.html$/)?.[1] ?? null;
+		const htmlHref = href.replace(/\.md(?=[?#]|$)/, ".html");
+		const functionUrl = new URL(htmlHref, baseUrl);
+		return functionUrl.pathname.match(/\/(?:bdscript|callbacks|premium)\/([^/]+)\.html$/)?.[1] ?? null;
 	}
 
 	async function loadRecentFunctionChanges() {
-		let sourceDocument = document;
-
-		if (window.location.pathname.toLowerCase() !== changelogUrl.pathname.toLowerCase()) {
-			const response = await fetch(changelogUrl);
-			if (!response.ok) {
-				throw new Error(`The changelog request failed with status ${response.status}.`);
-			}
-
-			const html = await response.text();
-			sourceDocument = new DOMParser().parseFromString(html, "text/html");
+		const response = await fetch(changelogDataUrl);
+		if (!response.ok) {
+			throw new Error(`The changelog data request failed with status ${response.status}.`);
 		}
 
-		const functionsSection = Array.from(
-			sourceDocument.querySelectorAll(".changelog-disclosure"),
-		).find(
-			(section) =>
-				section.querySelector(":scope > summary .changelog-title")?.textContent.trim() ===
-				"BDScript functions",
-		);
-
-		if (!functionsSection) {
-			throw new Error("The latest BDScript functions section was not found in the changelog.");
+		const data = await response.json();
+		if (!Array.isArray(data._entries) || !data._entries.length) {
+			throw new Error("The changelog JSON does not contain structured _entries.");
 		}
 
 		const functionStatuses = new Map();
-		for (const item of functionsSection.querySelectorAll("li")) {
-			const change = item.textContent.trim().match(/^(Added|Updated)\s/);
-			if (!change) {
+		const entries = data._entries
+			.map((entry, order) => ({ entry, order }))
+			.filter(({ entry }) => entry.function && entry.href)
+			.sort(
+				(left, right) =>
+					right.entry.date.localeCompare(left.entry.date) || left.order - right.order,
+			);
+
+		for (const { entry } of entries) {
+			const slug = getFunctionSlug(entry.href, changelogUrl);
+			if (!slug || functionStatuses.has(slug)) {
 				continue;
 			}
-
-			const link = item.querySelector("a[href]");
-			if (!link) {
-				continue;
-			}
-
-			const slug = getFunctionSlug(link.getAttribute("href"), changelogUrl);
-			if (slug) {
-				if (!functionStatuses.has(slug) || change[1] === "Added") {
-					functionStatuses.set(slug, change[1]);
-				}
-			}
+			functionStatuses.set(
+				slug,
+				entry.type === "New" ? "New" : entry.type === "Improved" ? "Updated" : null,
+			);
 		}
 
 		if (!functionStatuses.size) {
-			throw new Error("No added or updated BDScript function links were found in the latest changelog section.");
+			throw new Error("No function records with documentation links were found in the changelog JSON.");
 		}
 
-		return { functionStatuses, functionsSection };
+		return functionStatuses;
 	}
 
 	loadRecentFunctionChanges()
-		.then(({ functionStatuses, functionsSection }) => {
-			if (window.location.pathname.toLowerCase() === changelogUrl.pathname.toLowerCase()) {
-				for (const item of functionsSection.querySelectorAll("li")) {
-					const change = item.textContent.trim().match(/^(Added|Updated)\s/);
-					if (!change || item.querySelector(".function-change-changelog-badge")) {
-						continue;
-					}
-
-					const badge = document.createElement("span");
-					badge.className = "function-change-badge function-change-changelog-badge";
-					badge.textContent = change[1] === "Added" ? "New" : "Updated";
-					item.append(document.createTextNode(" "), badge);
-				}
-			}
-
+		.then((functionStatuses) => {
 			function markSidebarLinks() {
 				for (const link of sidebar.querySelectorAll("a[href]")) {
 					const slug = getFunctionSlug(link.href, window.location.href);
@@ -103,7 +77,7 @@
 
 					const badge = document.createElement("span");
 					badge.className = "function-change-badge";
-					badge.textContent = status === "Added" ? "New" : "Updated";
+					badge.textContent = status;
 					link.append(label, document.createTextNode(" "), badge);
 				}
 			}
