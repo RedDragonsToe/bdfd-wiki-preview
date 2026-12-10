@@ -7078,7 +7078,7 @@
       "topic": "BDScript functions",
       "function": "$userJoinedDiscord[]",
       "href": "./bdscript/userJoinedDiscord.md",
-      "text": "in favor of",
+      "text": "in favor of `$creationDate[]`",
       "sourceId": "e2349e17f664",
       "sourceText": "Deprecated `$userJoinedDiscord[]` in favor of `$creationDate[]`",
       "legacyText": "Deprecated $userJoinedDiscord[] in favor of $creationDate[]",
@@ -7091,21 +7091,6 @@
           "text": "Deprecated `$userJoinedDiscord[]` in favor of `$creationDate[]`",
           "order": 0
         }
-      ]
-    },
-    {
-      "date": "2022-11",
-      "type": "Deprecated",
-      "topic": "BDScript functions",
-      "function": "$creationDate[]",
-      "href": "./bdscript/creationDate.md",
-      "text": "in favor of",
-      "sourceId": "e2349e17f664",
-      "sourceText": "Deprecated `$userJoinedDiscord[]` in favor of `$creationDate[]`",
-      "legacyText": "Deprecated $userJoinedDiscord[] in favor of $creationDate[]",
-      "functionKind": "bdscript",
-      "legacyVariants": [
-        "Deprecated `$userJoinedDiscord[]` in favor of `$creationDate[]`"
       ]
     },
     {
@@ -9147,7 +9132,7 @@
       "topic": "BDScript functions",
       "function": "$channelIDFromName[]",
       "href": "./bdscript/channelIDFromName.md",
-      "text": "use instead",
+      "text": "use `$channelID[]` instead",
       "sourceId": "b700ce096aa4",
       "sourceText": "Deprecated `$channelIDFromName[]`, use `$channelID[]` instead",
       "legacyText": "Deprecated $channelIDFromName[], use $channelID[] instead",
@@ -9160,21 +9145,6 @@
           "text": "Deprecated `$channelIDFromName[]`, use `$channelID[]` instead",
           "order": 10
         }
-      ]
-    },
-    {
-      "date": "2022-02",
-      "type": "Deprecated",
-      "topic": "BDScript functions",
-      "function": "$channelID",
-      "href": "./bdscript/channelID.md",
-      "text": "use instead",
-      "sourceId": "b700ce096aa4",
-      "sourceText": "Deprecated `$channelIDFromName[]`, use `$channelID[]` instead",
-      "legacyText": "Deprecated $channelIDFromName[], use $channelID[] instead",
-      "functionKind": "bdscript",
-      "legacyVariants": [
-        "Deprecated `$channelIDFromName[]`, use `$channelID[]` instead"
       ]
     },
     {
