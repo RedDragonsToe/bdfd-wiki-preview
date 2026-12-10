@@ -1036,6 +1036,7 @@
       "Improved",
       "Fix",
       "Removed",
+      "Deprecated",
       "Limits",
       "App"
     ],
@@ -7073,7 +7074,7 @@
     },
     {
       "date": "2022-11",
-      "type": "Removed",
+      "type": "Deprecated",
       "topic": "BDScript functions",
       "function": "$userJoinedDiscord[]",
       "href": "./bdscript/userJoinedDiscord.md",
@@ -7094,7 +7095,7 @@
     },
     {
       "date": "2022-11",
-      "type": "Removed",
+      "type": "Deprecated",
       "topic": "BDScript functions",
       "function": "$creationDate[]",
       "href": "./bdscript/creationDate.md",
@@ -9142,7 +9143,7 @@
     },
     {
       "date": "2022-02",
-      "type": "Removed",
+      "type": "Deprecated",
       "topic": "BDScript functions",
       "function": "$channelIDFromName[]",
       "href": "./bdscript/channelIDFromName.md",
@@ -9163,7 +9164,7 @@
     },
     {
       "date": "2022-02",
-      "type": "Removed",
+      "type": "Deprecated",
       "topic": "BDScript functions",
       "function": "$channelID",
       "href": "./bdscript/channelID.md",
@@ -9382,7 +9383,7 @@
     },
     {
       "date": "2022-01",
-      "type": "Removed",
+      "type": "New",
       "topic": "BDScript functions",
       "function": "$editChannelPerms[]",
       "href": "./bdscript/editChannelPerms.md",
@@ -9403,7 +9404,7 @@
     },
     {
       "date": "2022-01",
-      "type": "Removed",
+      "type": "Deprecated",
       "topic": "BDScript functions",
       "function": "$modifyChannelPerms[]",
       "href": "./bdscript/modifyChannelPerms.md",
@@ -9418,7 +9419,7 @@
     },
     {
       "date": "2022-01",
-      "type": "Removed",
+      "type": "New",
       "topic": "BDScript functions",
       "function": "$roleGrant[]",
       "href": "./bdscript/roleGrant.md",
@@ -9439,7 +9440,7 @@
     },
     {
       "date": "2022-01",
-      "type": "Removed",
+      "type": "Deprecated",
       "topic": "BDScript functions",
       "function": "$giveRole[]",
       "href": "./bdscript/giveRole.md",
@@ -9454,7 +9455,7 @@
     },
     {
       "date": "2022-01",
-      "type": "Removed",
+      "type": "Deprecated",
       "topic": "BDScript functions",
       "function": "$takeRole[]",
       "href": "./bdscript/takeRole.md",
@@ -9661,7 +9662,7 @@
     },
     {
       "date": "2021-12",
-      "type": "Removed",
+      "type": "Deprecated",
       "topic": "BDScript functions",
       "function": "$mute[]",
       "href": "./bdscript/mute.md",
@@ -9682,7 +9683,7 @@
     },
     {
       "date": "2021-12",
-      "type": "Removed",
+      "type": "Deprecated",
       "topic": "BDScript functions",
       "function": "$unmute[]",
       "href": "./bdscript/unmute.md",

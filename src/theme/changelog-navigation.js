@@ -58,7 +58,7 @@
 	const typeSelect = document.createElement("select");
 	typeSelect.id = "changelog-type-filter";
 	typeSelect.setAttribute("aria-label", "Filter by update type");
-	for (const [value, label] of [["", "All types"], ["New", "New"], ["Improved", "Improved"], ["Fix", "Fix"], ["Removed", "Removed"], ["Limits", "Limits"], ["App", "App"]]) {
+	for (const [value, label] of [["", "All types"], ["New", "New"], ["Improved", "Improved"], ["Fix", "Fix"], ["Removed", "Removed"], ["Deprecated", "Deprecated"], ["Limits", "Limits"], ["App", "App"]]) {
 		const option = document.createElement("option");
 		option.value = value;
 		option.textContent = label;

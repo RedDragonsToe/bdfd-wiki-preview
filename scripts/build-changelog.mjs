@@ -20,7 +20,7 @@ const monthNames = [
 	"November",
 	"December",
 ];
-const changeTypes = ["New", "Improved", "Fix", "Removed", "Limits", "App"];
+const changeTypes = ["New", "Improved", "Fix", "Removed", "Deprecated", "Limits", "App"];
 const schema = {
 	_sourceOfTruth: "Edit _entries, then run node scripts/build-changelog.mjs to regenerate the markdown and public projection.",
 	_legacyFormat: "Year/month arrays remain available; underscore-prefixed keys are metadata for newer consumers.",

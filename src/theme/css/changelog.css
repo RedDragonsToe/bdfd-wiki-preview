@@ -240,6 +240,10 @@
 	--changelog-type-color: color-mix(in srgb, var(--text-secondary) 72%, var(--card-bg));
 }
 
+.changelog-type-deprecated {
+	--changelog-type-color: var(--warning, var(--link-color));
+}
+
 .changelog-type-limits {
 	--changelog-type-color: color-mix(in srgb, var(--link-color) 48%, var(--text-primary));
 }

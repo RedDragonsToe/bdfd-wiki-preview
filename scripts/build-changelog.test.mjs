@@ -79,6 +79,28 @@ test("rejects dates or change types outside the published schema", () => {
 	assert.throws(() => renderChangelog([entry("2026-12", { type: "Updated" })]), /unsupported type/);
 });
 
+test("renders Deprecated independently from Removed", () => {
+	const markdown = renderChangelog([
+		entry("2026-12", {
+			function: undefined,
+			type: "Removed",
+			topic: "BDScript functions",
+			text: "The function was removed.",
+			sourceId: "removed-function",
+			sourceText: "Removed the function.",
+		}),
+		entry("2026-11", {
+			type: "Deprecated",
+			text: "The function was deprecated.",
+			sourceId: "deprecated-function",
+			sourceText: "Deprecated the function.",
+		}),
+	]);
+
+	assert.match(markdown, /class="changelog-type-tag changelog-type-removed" data-type="Removed">Removed<\/span>/);
+	assert.match(markdown, /class="changelog-type-tag changelog-type-deprecated" data-type="Deprecated">Deprecated<\/span>/);
+});
+
 test("keeps matched public JSON rows in their original month order", () => {
 	const publicJson = projectLegacyFormat([
 		entry("2026-12", {
