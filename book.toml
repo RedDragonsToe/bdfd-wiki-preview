@@ -1,0 +1,116 @@
+[book]
+title = "Bot Designer For Discord - Wiki"
+authors = ["NilPointer Software"]
+description = "The official documentation of BDFD. It covers guides, examples related to BDScript, BDJS and as well features too."
+
+[build]
+create-missing = false
+
+[output.html]
+theme = "src/theme"
+default-theme = "bdfd"
+preferred-dark-theme = "bdfd"
+smart-punctuation = true
+git-repository-url = "https://github.com/NilPointer-Software/bdfd-wiki"
+edit-url-template = "https://github.com/NilPointer-Software/bdfd-wiki/edit/dev/{path}"
+no-section-label = true
+input-404 = "404.md"
+site-url = "/"
+additional-css = ["./src/theme/mdbook-admonish.css"]
+
+[output.html.fold]
+enable = true
+
+[output.html.code]
+hidelines = { bdscript = "{$hide}" }
+
+[output.html.search]
+boost-title = 4  
+
+[preprocessor.mdbook-discord-components]
+after = ["links"]
+command = "mdbook-discord-components"
+embed-script = false
+
+[preprocessor.admonish]
+on_failure = "bail"
+command = "mdbook-admonish"
+assets_version = "3.0.2" # do not edit: managed by `mdbook-admonish install`
+
+# Redirects old wiki URL paths used by the app to new ones.
+# TODO: Remove URLs when old paths gets updated in the app.
+[output.html.redirect]
+"/guides/ifStatements.html" = "./general/ifStatements.html"
+"/guides/async.html" = "./general/bds2/asyncScopes.html"
+"/guides/buttons.html" = "./general/interactions/buttons/aboutButtons.html"
+"/guides/selectmenu.html" = "./general/interactions/selectMenus/aboutSelectMenu.html"
+"/guides/try.html" = "./general/bds2/errorHandling.html"
+"/guides/trycatch.html" = "./general/bds2/errorHandling.html"
+
+"/bdscript/httpAddHeader.html" = "../guides/general/httpRequests.html"
+"/bdscript/httpDelete.html" = "../guides/general/httpRequests.html"
+"/bdscript/httpGet.html" = "../guides/general/httpRequests.html"
+"/bdscript/httpGetHeader.html" = "../guides/general/httpRequests.html"
+"/bdscript/httpPatch.html" = "../guides/general/httpRequests.html"
+"/bdscript/httpPost.html" = "../guides/general/httpRequests.html"
+"/bdscript/httpPut.html" = "../guides/general/httpRequests.html"
+"/bdscript/httpRemoveHeader.html" = "../guides/general/httpRequests.html"
+"/bdscript/httpResult.html" = "../guides/general/httpRequests.html"
+"/bdscript/httpResultComplex.html" = "../guides/general/httpRequests.html"
+"/bdscript/httpStatus.html" = "../guides/general/httpRequests.html"
+
+"/bdscript/json.html" = "../guides/general/jsonFunctions.html#json"
+"/bdscript/jsonArray.html" = "../guides/general/jsonFunctions.html#jsonarray"
+"/bdscript/jsonArrayAppend.html" = "../guides/general/jsonFunctions.html#jsonarrayappend"
+"/bdscript/jsonArrayAppendJSON.html" = "../guides/general/jsonFunctions.html#jsonarrayappendjson"
+"/bdscript/jsonArrayCount.html" = "../guides/general/jsonFunctions.html#jsonarraycount"
+"/bdscript/jsonArrayFind.html" = "../guides/general/jsonFunctions.html#jsonarrayfind"
+"/bdscript/jsonArrayFindIndex.html" = "../guides/general/jsonFunctions.html#jsonarrayfindindex"
+"/bdscript/jsonArrayIndex.html" = "../guides/general/jsonFunctions.html#jsonarrayindex"
+"/bdscript/jsonArrayPop.html" = "../guides/general/jsonFunctions.html#jsonarraypop"
+"/bdscript/jsonArrayRemove.html" = "../guides/general/jsonFunctions.html#jsonarrayremove"
+"/bdscript/jsonArrayReverse.html" = "../guides/general/jsonFunctions.html#jsonarrayreverse"
+"/bdscript/jsonArrayShift.html" = "../guides/general/jsonFunctions.html#jsonarrayshift"
+"/bdscript/jsonArraySort.html" = "../guides/general/jsonFunctions.html#jsonarraysort"
+"/bdscript/jsonArraySum.html" = "../guides/general/jsonFunctions.html#jsonarraysum"
+"/bdscript/jsonArrayUnshift.html" = "../guides/general/jsonFunctions.html#jsonarrayunshift"
+"/bdscript/jsonArrayUnshiftJSON.html" = "../guides/general/jsonFunctions.html#jsonarrayunshiftjson"
+"/bdscript/jsonArrayUpdate.html" = "../guides/general/jsonFunctions.html#jsonarrayupdate"
+"/bdscript/jsonArrayUpdateJSON.html" = "../guides/general/jsonFunctions.html#jsonarrayupdatejson"
+"/bdscript/jsonArrayUpsert.html" = "../guides/general/jsonFunctions.html#jsonarrayupsert"
+"/bdscript/jsonClear.html" = "../guides/general/jsonFunctions.html#jsonclear"
+"/bdscript/jsonExists.html" = "../guides/general/jsonFunctions.html#jsonexists"
+"/bdscript/jsonJoinArray.html" = "../guides/general/jsonFunctions.html#jsonjoinarray"
+"/bdscript/jsonKeys.html" = "../guides/general/jsonFunctions.html#jsonkeys"
+"/bdscript/jsonParse.html" = "../guides/general/jsonFunctions.html#jsonparse"
+"/bdscript/jsonPretty.html" = "../guides/general/jsonFunctions.html#jsonpretty"
+"/bdscript/jsonSet.html" = "../guides/general/jsonFunctions.html#jsonset"
+"/bdscript/jsonSetJSON.html" = "../guides/general/jsonFunctions.html#jsonsetjson"
+"/bdscript/jsonSetString.html" = "../guides/general/jsonFunctions.html#jsonsetstring"
+"/bdscript/jsonStringify.html" = "../guides/general/jsonFunctions.html#jsonstringify"
+"/bdscript/jsonUnset.html" = "../guides/general/jsonFunctions.html#jsonunset"
+
+"/bdscript/appendOptionSuggestion.html" = "../guides/general/interactions/slashCommands/autoComplete.html"
+"/bdscript/autoCompleteOptionName.html" = "../guides/general/interactions/slashCommands/autoComplete.html"
+"/bdscript/autoCompleteOptionValue.html" = "../guides/general/interactions/slashCommands/autoComplete.html"
+
+# Premium functions - Don't touch!
+"/bdscript/ai.html" = "../premium/ai.html"
+"/bdscript/aiAgent.html" = "../premium/aiAgent.html"
+"/bdscript/aiDecide.html" = "../premium/aiDecide.html"
+"/bdscript/aiDecideWithCtx.html" = "../premium/aiDecideWithCtx.html"
+"/bdscript/aiQuota.html" = "../premium/aiQuota.html"
+"/bdscript/aiWithCtx.html" = "../premium/aiWithCtx.html"
+"/bdscript/awaitReactions.html" = "../premium/awaitReactions.html"
+"/bdscript/customImage.html" = "../premium/customImage.html"
+"/bdscript/customImageCount.html" = "../premium/customImageCount.html"
+"/bdscript/customImageExists.html" = "../premium/customImageExists.html"
+"/bdscript/customImageURL.html" = "../premium/customImageURL.html"
+"/bdscript/deleteCustomImage.html" = "../premium/deleteCustomImage.html"
+"/bdscript/ignoreTriggerCase.html" = "../premium/ignoreTriggerCase.html"
+"/bdscript/log.html" = "../premium/log.html"
+"/bdscript/logQuota.html" = "../premium/logQuota.html"
+"/bdscript/saveUploadedImage.html" = "../premium/saveUploadedImage.html"
+"/bdscript/sendNotification.html" = "../premium/sendNotification.html"
+"/bdscript/suppressErrorLogging.html" = "../premium/suppressErrorLogging.html"
+"/bdscript/usedEmoji.html" = "../premium/usedEmoji.html"
