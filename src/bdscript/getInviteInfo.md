@@ -14,6 +14,11 @@ $getInviteInfo[Invite code;Invite property]
   - `inviter` - The ID of the user who created this invite.
   - `isTemporary` - Whether or not this invite is temporary.
   - `uses` - How many times this invite has been used.
+  - `maxUses` - The maximum number of times this invite can be used.
+  - `expiresAt` - The expiration time as a Unix timestamp in seconds. Empty if the invite never expires.
+  - `maxAge` - The maximum age of this invite.
+  - `guildID` - The ID of the server this invite is for.
+  - `memberCount` - The server's member count.
 
 ## Example
 ```

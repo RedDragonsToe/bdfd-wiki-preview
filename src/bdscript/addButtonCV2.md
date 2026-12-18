@@ -10,7 +10,13 @@ $addButtonCV2[Button ID/URL/SKU ID;Label;Style;Disabled;Emoji;Action row ID / Se
 ### Parameters
 - `Button ID/URL/SKU ID` `(Type: String, URL || Flag: Required)`: Button ID/URL. ID is used in the command trigger, see the wiki for details. Premium buttons take the ID of the SKU they sell and can't have a label or emoji.
 - `Label` `(Type: String || Flag: Emptiable)`
-- `Style` `(Type: Enum || Flag: Emptiable)`: Check the wiki for details
+- `Style` `(Type: Enum || Flag: Emptiable)`: The button style. Available styles:
+  - `primary`
+  - `secondary`
+  - `success`
+  - `danger`
+  - `link`
+  - `premium`
 - `Disabled` `(Type: Bool || Flag: Emptiable)`
 - `Emoji` `(Type: Emoji || Flag: Emptiable)`
 - `Action row ID / Section ID` `(Type: String || Flag: Required)`
